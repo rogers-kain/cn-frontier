@@ -8,7 +8,7 @@ import {
   autoEvidenceCheck, bareStamp, stampForReviewResult, workspaceFingerprint,
   type DeliveryStamp,
 } from '../../core/src/delivery.js';
-import { BARE_GUIDE, currentMode } from '../../core/src/mode.js';
+import { BARE_GUIDE, currentMode, readMode, setMode, type ModeStatus } from '../../core/src/mode.js';
 
 export const name = 'cn-frontier';
 export const inject = ['tools', 'systemPrompt'];
@@ -45,6 +45,9 @@ interface WorkspaceService {
 interface AgentsService {
   currentInitiator?: () => { readonly session?: unknown } | undefined;
 }
+interface SessionsService {
+  get?: (id: string) => unknown;
+}
 interface PromptSection {
   name: string;
   order: number;
@@ -60,6 +63,7 @@ interface Context {
   on?: (event: string, handler: (...args: never[]) => unknown, options?: { prepend?: boolean }) => unknown;
   webServer?: WebServerService;
   connection?: ConnectionService;
+  sessions?: SessionsService;
 }
 
 interface WebRequest { url?: string; method?: string }
@@ -76,6 +80,22 @@ interface SessionLike { id?: unknown }
 interface TurnRecord { stamp: DeliveryStamp; fingerprint: string | null }
 
 const DELIVERY_PATH = '/cn-frontier/delivery';
+const MODE_PATH = '/cn-frontier/mode';
+
+function sendJson(res: WebResponse, status: number, payload: unknown) {
+  res.statusCode = status;
+  res.setHeader('content-type', 'application/json; charset=utf-8');
+  res.setHeader('cache-control', 'no-store');
+  res.end(JSON.stringify(payload));
+}
+
+function modePayload(status: ModeStatus) {
+  // Never expose the absolute state-file path over the browser route.
+  return {
+    ok: true, mode: status.mode, source: status.source, envOverride: status.envOverride,
+    canSwitch: status.envOverride === null, detail: status.detail,
+  };
+}
 
 function trusted(cwd: string) {
   const root = process.env.CN_FRONTIER_TRUSTED_ROOT;
@@ -106,6 +126,7 @@ export function apply(ctx: Context) {
   const agents = service<AgentsService>(ctx, 'agents');
   const webServer = service<WebServerService>(ctx, 'webServer');
   const connection = service<ConnectionService>(ctx, 'connection');
+  const sessions = service<SessionsService>(ctx, 'sessions');
   const sessionBound = Boolean(workspace && typeof workspace.get === 'function');
   // Per-session turn evidence for the desktop badge. This is intentionally
   // in-memory: a host restart starts with no stamp for an old answer, and the
@@ -271,14 +292,64 @@ export function apply(ctx: Context) {
             const sessionId = url.searchParams.get('session') ?? '';
             const turn = Number(url.searchParams.get('turn'));
             const stamp = sessionId && Number.isSafeInteger(turn) ? stamps.get(`${sessionId}:${turn}`) : undefined;
-            res.statusCode = 200;
-            res.setHeader('content-type', 'application/json; charset=utf-8');
-            res.setHeader('cache-control', 'no-store');
-            res.end(JSON.stringify({ ok: true, stamp: stamp ?? bareStamp('no_evidence_generated') }));
+            sendJson(res, 200, { ok: true, stamp: stamp ?? bareStamp('no_evidence_generated') });
           } catch {
-            res.statusCode = 500;
-            res.setHeader('content-type', 'application/json; charset=utf-8');
-            res.end(JSON.stringify({ ok: false, stamp: bareStamp('no_workspace') }));
+            sendJson(res, 500, { ok: false, stamp: bareStamp('no_workspace') });
+          }
+        },
+      }));
+      scoped(ctx, 'cn-frontier: mode route', () => webServer.register({
+        kind: 'exact', path: MODE_PATH,
+        handler: (req: WebRequest, res: WebResponse) => {
+          try {
+            const rejection = typeof connection?.requestRejection === 'function' ? connection.requestRejection(req) : undefined;
+            if (rejection !== undefined) { res.statusCode = typeof rejection === 'number' ? rejection : 403; res.end(); return; }
+            const method = (req.method ?? 'GET').toUpperCase();
+            if (method !== 'GET' && method !== 'POST') {
+              res.statusCode = 405; res.setHeader('allow', 'GET, POST'); res.end(); return;
+            }
+            const url = new URL(req.url ?? MODE_PATH, 'http://127.0.0.1');
+            const sessionId = url.searchParams.get('session') ?? '';
+            let session: unknown;
+            try { session = sessionId && typeof sessions?.get === 'function' ? sessions.get(sessionId) : undefined; }
+            catch { session = undefined; }
+            // Resolve through the host's live session registry. A caller-supplied
+            // path is never accepted, and remote workspaces are not local files.
+            const cwd = session ? sessionCwd({ session }) : null;
+            if (!cwd) { sendJson(res, 404, { ok: false, error: 'session_unavailable' }); return; }
+            if (method === 'GET') { sendJson(res, 200, modePayload(readMode(cwd))); return; }
+            const requested = url.searchParams.get('mode');
+            if (requested !== 'bare' && requested !== 'guarded') {
+              sendJson(res, 400, { ok: false, error: 'invalid_mode' }); return;
+            }
+            const before = readMode(cwd);
+            let status: ModeStatus;
+            try { status = setMode(cwd, requested); }
+            catch (error) {
+              const locked = before.envOverride !== null;
+              sendJson(res, locked ? 409 : 500, {
+                ok: false, error: locked ? 'mode_locked' : 'mode_unavailable',
+                detail: error instanceof Error ? error.message : 'Mode could not be changed.',
+                ...(locked ? { mode: before.mode, canSwitch: false } : {}),
+              });
+              return;
+            }
+            // Switch the current answer immediately: bare always shows 裸答,
+            // and returning to guarded never resurrects an older stamp.
+            const currentTurnId = currentTurn.get(sid(session));
+            if (currentTurnId !== undefined) {
+              const key = `${sid(session)}:${currentTurnId}`;
+              if (status.mode === 'bare') {
+                turnRecords.set(key, { stamp: bareStamp('bare_mode'), fingerprint: workspaceFingerprint(cwd) });
+                stamps.set(key, bareStamp('bare_mode'));
+              } else {
+                turnRecords.delete(key);
+                stamps.delete(key);
+              }
+            }
+            sendJson(res, 200, { ...modePayload(status), changed: before.mode !== status.mode });
+          } catch {
+            sendJson(res, 500, { ok: false, error: 'mode_unavailable' });
           }
         },
       }));

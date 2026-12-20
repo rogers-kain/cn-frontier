@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "cn-frontier · Team Routing & Delivery Evidence (Desktop)",
-    "description": "Provides seven routing, contract, review and delivery-evidence tools per DSH session workspace, runs evidence checks at turn end, and labels every answer: 裸答 / 单族自查 / 跨族盲审 / 带证据哈希.",
+    "description": "Provides eight routing, contract, review and delivery-evidence tools per DSH session workspace, runs evidence checks at turn end, labels every answer: 裸答 / 单族自查 / 跨族盲审 / 带证据哈希, and adds a one-click guarded/bare switch beside the input box.",
     "detail": "docs/DETAIL.md"
   }
 }

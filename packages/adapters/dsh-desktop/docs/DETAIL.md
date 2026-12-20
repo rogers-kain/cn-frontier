@@ -28,6 +28,8 @@ DSH Desktop 是一个长驻进程，多个会话共享同一个宿主进程；`p
 
 读取失败、未知等级或没有回执时，客户端保守显示 `裸答 · 未复核`。客户端自己不会升级等级。`data-cn-frontier-delivery` 属性带当前等级，`title` 含完整说明。
 
+输入框左侧还有会话级的一键模式按钮（`conversation.input.left` 槽位）：正常显示 **模式：复核**，点击后切换为本会话工作区的 `bare`，按钮变为 **模式：只裸答**；再点一次恢复复核。切换请求为 `POST /cn-frontier/mode?session=…&mode=bare|guarded`，服务端通过 `workingDirectory.get(session)` 解析会话自己的项目并写入 `.cn-frontier/mode.json`。若 `CN_FRONTIER_MODE` 锁定了进程树，按钮置灰并说明被锁定；请求失败时按钮保留旧模式并显示「切换失败」及原因，不会假装切换成功。切换成功后广播 `cn-frontier:mode-changed`，本会话的交付徽标立即刷新为当前模式对应的 **裸答 / 未复核**（恢复时重新按证据计算）。
+
 ## 只裸答模式（省额度）
 
 每个项目可在 `.cn-frontier/mode.json` 保存 `guarded`（默认复核流程）或 `bare`（只直接回答）。用 `cn-frontier mode bare|guarded|status` 或会话中的 `frontier_mode` 工具切换，`CN_FRONTIER_MODE=bare|guarded` 可临时覆盖单个进程树。该设置与 WorkBuddy 共用。
@@ -35,7 +37,7 @@ DSH Desktop 是一个长驻进程，多个会话共享同一个宿主进程；`p
 - `bare` 时系统提示只要求直接作答，不注入路由、复核或证据检查流程；`frontier_route_task` / `frontier_compile_profile` 返回模式说明且不编译复核契约，`frontier_review_gate` / `frontier_evidence_check` 直接拒绝（不跑测试、不调用模型、不写回执），付费 live 操作同样拒绝；离线计算器仍可用。
 - `frontier_delivery_stamp` 与界面路由始终返回 **裸答 · 未复核**（`reason: bare_mode`），即使旧代码版本留有更高等级的回执也不升级。
 - 回合末钩子检测到 bare 时不运行自动证据检查，直接记裸答；会话中调用 `frontier_mode` 切到 bare 的当轮也会以裸答覆盖本轮记录。恢复 `guarded` 后从下一轮重新按正常流程记录，旧回执是否有效仍由原有代码/测试绑定校验决定。
-- `tests/mode.test.ts` 与 `tests/dsh.test.ts` 覆盖切换、拦截、旧回执不升级与回合钩子；2026-12-21 桌面热重载后已确认 8 个工具出现且 `frontier_mode(status)` 返回 `guarded / default`，*逐回合 bare/guarded 界面状态切换未在真实桌面目测*。
+- `tests/mode.test.ts`、`tests/dsh.test.ts` 与 `tests/dshDesktop.test.ts` 覆盖切换、拦截、旧回执不升级、回合钩子，以及一键按钮的读取 / 点击 / 失败 / 锁定 / 广播行为。2026-12-21 桌面热重载后已确认 8 个工具与 `/cn-frontier/mode` 会话路由可用；*逐回合 bare/guarded 界面状态切换未在真实桌面目测*。
 
 ## 安装与构建
 

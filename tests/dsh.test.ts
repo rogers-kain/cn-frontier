@@ -230,6 +230,7 @@ test('DSH delivery hooks run evidence only for changed turns, keep unverified tu
     },
     webServer: { register: (route: unknown) => { routes.push(route as typeof routes[number]); } },
     connection: { requestRejection: (req: unknown) => (req as { blocked?: boolean }).blocked ? 403 : undefined },
+    sessions: { get: (id: string) => id === 'session-a' ? sessionA : id === 'session-b' ? sessionB : undefined },
   };
   apply(host as unknown as Context);
   const emit = async (event: string, payload: unknown) => {
@@ -253,11 +254,11 @@ test('DSH delivery hooks run evidence only for changed turns, keep unverified tu
       end(chunk?: string) { body = chunk ?? ''; },
     };
     const req = { url, method, blocked };
-    routes[0].handler(req, res);
+    routes.find(route => route.path === '/cn-frontier/delivery')!.handler(req, res);
     return { statusCode: res.statusCode, headers: res.headers, body: body ? JSON.parse(body) : null };
   };
-  assert.equal(routes.length, 1);
-  assert.equal(routes[0].path, '/cn-frontier/delivery');
+  assert.equal(routes.length, 2);
+  assert.deepEqual(routes.map(route => route.path).sort(), ['/cn-frontier/delivery', '/cn-frontier/mode']);
 
   // Turn 1, session A: edit, run the explicit evidence tool, get a hashed 单族自查 badge.
   await actualStart(sessionA, 1);
@@ -352,7 +353,8 @@ test('DSH bare mode skips automatic review, shows 裸答 and switching back rest
       listeners.set(event, list);
     },
     webServer: { register: (route: unknown) => { routes.push(route as typeof routes[number]); } },
-    connection: { requestRejection: () => undefined },
+    connection: { requestRejection: (req: unknown) => (req as { blocked?: boolean }).blocked ? 403 : undefined },
+    sessions: { get: (id: string) => id === session.id ? session : undefined },
   };
   apply(host as unknown as Context);
   const start = async (turn: number) => {
@@ -377,8 +379,19 @@ test('DSH bare mode skips automatic review, shows 裸答 and switching back rest
       setHeader(name: string, value: string) { this.headers[name] = value; },
       end(chunk?: string) { body = chunk ?? ''; },
     };
-    routes[0].handler({ url: `/cn-frontier/delivery?session=bare-session&turn=${turn}`, method: 'GET' }, res);
+    routes.find(route => route.path === '/cn-frontier/delivery')!.handler({ url: `/cn-frontier/delivery?session=bare-session&turn=${turn}`, method: 'GET' }, res);
     return (JSON.parse(body) as { stamp: { tier: string; label: string; reason: string } }).stamp;
+  };
+  const modeRequest = (method: string, mode?: string, blocked = false) => {
+    let body = '';
+    const res = {
+      statusCode: 0, headers: {} as Record<string, string>,
+      setHeader(name: string, value: string) { this.headers[name] = value; },
+      end(chunk?: string) { body = chunk ?? ''; },
+    };
+    const query = `/cn-frontier/mode?session=bare-session` + (mode !== undefined ? `&mode=${mode}` : '');
+    routes.find(route => route.path === '/cn-frontier/mode')!.handler({ url: query, method, blocked }, res);
+    return { statusCode: res.statusCode, headers: res.headers, body: body ? JSON.parse(body) as Record<string, unknown> : null };
   };
 
   await start(1);
@@ -386,6 +399,29 @@ test('DSH bare mode skips automatic review, shows 裸答 and switching back rest
   const switched = await call('frontier_mode', { mode: 'bare' });
   assert.deepEqual({ mode: switched.mode, changed: switched.changed }, { mode: 'bare', changed: true });
   assert.match(rendered(sections[0], session), /当前为「裸答」模式/);
+  // The desktop button reads and changes the same workspace mode over the
+  // session-bound host route; the badge refreshes immediately in both directions.
+  const modeBare = modeRequest('GET');
+  assert.deepEqual([modeBare.statusCode, modeBare.body?.mode, modeBare.body?.source, modeBare.body?.canSwitch], [200, 'bare', 'workspace', true]);
+  assert.equal(Object.prototype.hasOwnProperty.call(modeBare.body, 'path'), false);
+  const backToGuarded = modeRequest('POST', 'guarded');
+  assert.deepEqual([backToGuarded.statusCode, backToGuarded.body?.mode, backToGuarded.body?.changed], [200, 'guarded', true]);
+  assert.deepEqual({ tier: badge(1).tier, label: badge(1).label, reason: badge(1).reason }, { tier: 'bare', label: '裸答', reason: 'no_evidence_generated' });
+  const backToBare = modeRequest('POST', 'bare');
+  assert.deepEqual([backToBare.statusCode, backToBare.body?.mode, backToBare.body?.changed], [200, 'bare', true]);
+  assert.deepEqual({ tier: badge(1).tier, label: badge(1).label, reason: badge(1).reason }, { tier: 'bare', label: '裸答', reason: 'bare_mode' });
+  assert.equal(modeRequest('POST', 'always').statusCode, 400);
+  assert.equal(modeRequest('DELETE').statusCode, 405);
+  assert.equal(modeRequest('GET', undefined, true).statusCode, 403);
+  let unknownBody = '';
+  const unknownRes = {
+    statusCode: 0, headers: {} as Record<string, string>,
+    setHeader(name: string, value: string) { this.headers[name] = value; },
+    end(chunk?: string) { unknownBody = chunk ?? ''; },
+  };
+  routes.find(route => route.path === '/cn-frontier/mode')!.handler({ url: '/cn-frontier/mode?session=missing', method: 'GET' }, unknownRes);
+  assert.equal(unknownRes.statusCode, 404);
+  assert.deepEqual(JSON.parse(unknownBody), { ok: false, error: 'session_unavailable' });
   const skipped = await call('frontier_evidence_check', {});
   assert.equal(skipped.ran, false);
   assert.equal((skipped.stamp as { tier: string }).tier, 'bare');
@@ -398,6 +434,15 @@ test('DSH bare mode skips automatic review, shows 裸答 and switching back rest
   const restored = await call('frontier_mode', { mode: 'guarded' });
   assert.deepEqual({ mode: restored.mode, changed: restored.changed }, { mode: 'guarded', changed: true });
   assert.match(rendered(sections[0], session), /frontier_review_gate/);
+  // An environment override locks the switch: the route refuses and leaves the
+  // effective mode untouched instead of pretending the click worked.
+  process.env.CN_FRONTIER_MODE = 'bare';
+  const lockedGet = modeRequest('GET');
+  assert.deepEqual([lockedGet.body?.mode, lockedGet.body?.source, lockedGet.body?.canSwitch], ['bare', 'environment', false]);
+  const lockedPost = modeRequest('POST', 'guarded');
+  assert.deepEqual([lockedPost.statusCode, lockedPost.body?.ok, lockedPost.body?.error, lockedPost.body?.mode, lockedPost.body?.canSwitch], [409, false, 'mode_locked', 'bare', false]);
+  delete process.env.CN_FRONTIER_MODE;
+  assert.equal(modeRequest('GET').body?.mode, 'guarded');
   appendFileSync(join(repo, 'src', 'calc.js'), '// guarded change\n');
   const checked = await call('frontier_evidence_check', {});
   assert.equal(checked.ran, true);
