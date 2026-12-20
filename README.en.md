@@ -114,14 +114,16 @@ Family identity is independent of the endpoint, alias size and key. Discovery ca
 
 | Host | Entry |
 | --- | --- |
-| dsh | [Native bundle and isolated host smoke](docs/DSH_E2E_CHECKLIST.md) |
+| dsh | [Official desktop bundle, per-session gates and four-level delivery badge](packages/adapters/dsh-desktop/docs/DETAIL.md); [isolated host smoke and checks](docs/DSH_E2E_CHECKLIST.md) |
 | WorkBuddy | `pnpm cn-frontier compile --target workbuddy --dry-run` |
 | OpenCode, Cline, Claude Code | `pnpm cn-frontier compile --target opencode --out .cn-frontier/open` or choose `cline` or `claude-code` |
 | Generic, Cursor, Trae, Qoder | `pnpm cn-frontier compile --target generic` |
-| MCP stdio | `node dist/packages/adapters/src/cli.js mcp` exposes seven tools and five prompts |
+| MCP stdio | `node dist/packages/adapters/src/cli.js mcp` exposes nine tools and five prompts |
 | Trusted Git / CI | `cn-frontier review --mode live --base HEAD --requirement "Preserve invoice totals"` |
 
 Run `pnpm cn-frontier update --dry-run` to inspect the offline release. Drop the flag to activate a supported profile pack. Use `rollback` to restore the previous version. Unknown host majors produce drafts only.
+
+For the DSH desktop bundle, run `pnpm build`, then `dsh plugin --profile desktop add ./packages/adapters/dsh-desktop --offline --ignore-scripts`. `pnpm cn-frontier doctor --target dsh` separates installed bundle, configured keys and connectivity; only `--probe` makes one minimal live chat completion and may incur a small charge. Each completed turn is labelled 裸答 / 单族自查 / 跨族盲审 / 带证据哈希 from its bound evidence receipt; a fixture never counts as cross-family review.
 
 Paid calls require explicit live execution or budgeted probes. Review executes trusted repository tests and can transmit a redacted diff. Use a trusted loopback deployment without cloud forwarding for confidential work. The dsh smoke uses a real host with synthetic model responses. Run `pnpm check:desktop` to audit saved desktop results offline. See [compatibility](docs/COMPATIBILITY.md) for remaining host and UI checks.
 

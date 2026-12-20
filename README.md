@@ -24,7 +24,7 @@
 - **“‘大肥鱼’自信地说修好了，一跑全崩”** → 代码任务锁住测试基线防偷改断言，必须交真实退出码、测试命中数与文件哈希，再换**另一家底层家族**只看「需求 + 实际 diff + 测试日志」盲审。
 - **“模型装了一堆，全叫来吵架又慢又贵”** → **集各家所长，多家精挑 3 家**：配 7 家甚至更多国产模型时，路由器按 7 类专长（代码/工具/长文/抽取/核数/写作/视觉）自动挑出最合适的 **`主答 + 异源复核 + 备用裁判`**，不拖速度、不烧冤枉钱。
 - **“我就一个国产账号 / 一个聚合 Key”** → 1 个 Key（Tier 1）照样享受方言补丁 + 隔离实算 + 独立新会话自查；同一个聚合网关里只要映射不同 `family`，一样解锁真跨家族盲审（Tier 2/3）。
-- **“我不想再学第 101 个新软件”** → 提供 CLI、原生 `dsh` 插件、7 个 MCP Tools + 5 个 Prompts，以及 `WorkBuddy` / `OpenCode` / `Cline` / `Claude Code` / 通用导出器——**你继续用顺手的，它只在背后把关。**
+- **“我不想再学第 101 个新软件”** → 提供 CLI、原生 `dsh` 桌面/无头插件、9 个 MCP Tools + 5 个 Prompts，以及 `WorkBuddy` / `OpenCode` / `Cline` / `Claude Code` / 通用导出器——**你继续用顺手的，它只在背后把关。**
 
 ---
 
@@ -171,11 +171,11 @@ pnpm cn-frontier bench run --mode fixture # 离线演练 15 道工程微题
 
 ## 接入已有 Harness
 
-通过**通用标准层（CLI + 7 个 MCP Tools + 5 个 MCP Prompts + Markdown Rules）+ 宿主导出器**适配现有生态：
+通过**通用标准层（CLI + 9 个 MCP Tools + 5 个 MCP Prompts + Markdown Rules）+ 宿主导出器**适配现有生态：
 
 | 宿主 | 从项目根执行 | 接入范围 |
 | --- | --- | --- |
-| **DeepSeek Harness (`dsh`)** | `node scripts/verify-dsh-host.mjs` | [原生插件与隔离验收](docs/DSH_E2E_CHECKLIST.md) |
+| **DeepSeek Harness (`dsh`)** | `node scripts/verify-dsh-host.mjs` | [桌面端 bundle、自检、回合证据检查与界面四档标注](packages/adapters/dsh-desktop/docs/DETAIL.md) · [宿主验收记录](docs/DSH_E2E_CHECKLIST.md) |
 | **WorkBuddy** | `pnpm cn-frontier compile --target workbuddy --dry-run` | [连接器、Rules、`models.json` 增量补丁](docs/WORKBUDDY.md)（默认不改用户目录） |
 | **OpenCode** | `pnpm cn-frontier compile --target opencode --out .cn-frontier/open` | `AGENTS.md` 与 `opencode.jsonc` |
 | **Cline** | `pnpm cn-frontier compile --target cline --out .cn-frontier/cline` | `.clinerules` 与 MCP 配置 |
@@ -185,6 +185,16 @@ pnpm cn-frontier bench run --mode fixture # 离线演练 15 道工程微题
 | **Git Hook / GitHub / GitLab / Gitee CI** | `cn-frontier review --mode live --base HEAD --requirement "..."` | 锁定测试基线 + 真实退出码 + 异源盲审 |
 
 [客户端加载路径](docs/CLIENTS.md) · [实际联调范围](docs/COMPATIBILITY.md) · [更新与回滚](docs/UPDATE.md)（`update --dry-run` / `rollback`，无后台联网）。
+
+**DeepSeek Harness 桌面端**：先 `pnpm build`，再安装官方桌面 bundle：
+
+```sh
+dsh plugin --profile desktop add ./packages/adapters/dsh-desktop --offline --ignore-scripts
+pnpm cn-frontier doctor --target dsh                       # 分开报告：已安装 / 已配置 Key / 尚未探测
+pnpm cn-frontier doctor --target dsh --probe               # 仅此命令发起 1 次最小真实请求，可能产生少量费用
+```
+
+桌面端按**调用会话自己的工作区**绑定工具、提示段与回合证据检查，不再依赖宿主进程目录。回合结束时若工作区代码有变化且存在关联的 Node 测试，会自动跑一次证据检查；交付时每个回合下方标注**裸答 / 单族自查 / 跨族盲审 / 带证据哈希**（带哈希时同时标明复核等级）。离线 fixture 永远不算跨族盲审；没有证据或代码/测试已变化但未重验时按裸答显示。详见 [桌面端说明](packages/adapters/dsh-desktop/docs/DETAIL.md)。
 
 ---
 
@@ -217,7 +227,7 @@ LIVE · 2026-12-19T20:15:53.363Z · SHA-256 8eb7a2c963f6076551a6d8958ec2d56534e8
 ## 已知边界（实话实说）
 
 - **WorkBuddy 内置会员额度未测**：当前所有 WorkBuddy 实测均通过**自备厂商 API Key 经本地回环桥转发**；如目标是直接增强会员内置模型，需单独验收原生路径。
-- **`dsh` 接入路径**：648 组与偏难场景评测均通过独立驱动加载 `dsh` 插件运行，`0.4.0` 的 `host-run` CLI 当前直接内置 `workbuddy` / `opencode` 两个目标。
+- **`dsh` 接入路径**：648 组与偏难场景评测均通过独立驱动加载 `dsh` 插件运行，`0.4.0` 的 `host-run` CLI 当前直接内置 `workbuddy` / `opencode` 两个目标。桌面端目前按 Windows + DSH 0.3.0-rc.4 验证了隔离安装、三层自检、真实模型连通探测与工具/提示注册；完整跨族 live 复核、界面目视与其他版号/平台仍待单独验收。
 - **题目覆盖范围**：现有实测聚焦**可精确验算的封闭任务与 15 道工程微题**，尚未覆盖大型遗留代码仓重构、桌面 GUI 操控与开放式长文创作。
 - **画像状态**：未在全量真实生产场景复核的画像保持 `verified: false`；`v2`（7 组）与 `v3`（`dsh/R3-single` 1 组）定向复验仅覆盖受影响任务，不能视作新全量基线。
 - **费用口径**：报告中所有金额均为按保守价卡估算的人民币上界，实际扣款以各厂商账单为准。

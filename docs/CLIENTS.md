@@ -20,14 +20,14 @@ cn-frontier compile --client generic --task code --out .cn-frontier/generic
 | Claude Code | `CLAUDE.md` | 合并项目 `.mcp.json`，核对启动路径后在客户端确认项目级服务 |
 | 通用 MCP | `cn-frontier.rules.md` | 合并 `mcp.json` 的 `mcpServers` 对象。`--client mcp` 输出这两份文件 |
 | Cursor、Trae、未知宿主 | `cn-frontier.rules.md` | 回退到通用导出，另附 `CHECKLIST.md`。按客户端实际设置位置合并，未声称原生联调 |
-| dsh | `cn-frontier.rules.md` | 同时导出可读 JSON 补丁；原生插件见 [dsh 宿主验收](DSH_E2E_CHECKLIST.md) |
+| dsh | `cn-frontier.rules.md` | 同时导出可读 JSON 补丁；桌面端首选官方 bundle `packages/adapters/dsh-desktop`（按会话工作区绑定，含回合证据检查与界面四档标注），用法见 [桌面端说明](../packages/adapters/dsh-desktop/docs/DETAIL.md) 与 [宿主验收](DSH_E2E_CHECKLIST.md) |
 | CI | `cn-frontier.rules.md` | `cn-frontier.rules.json` 提供提示词、参数和路由策略供现有流水线消费，门禁仍由 `review` 的退出码决定 |
 
 原有规则请保留并检查是否存在冲突。OpenCode 工作区若已有 `opencode.json`，请合并到原有文件。Cline 不会自动加载工作区根目录的 MCP 配置，单独指定 CLI 配置时也要保留现有服务。
 
 ## 接线检查
 
-1. 先运行 `cn-frontier doctor`，核对模型、Tier、数据分级与复核模式。确认客户端的 MCP 子进程工作目录是预期的 Git 项目根目录。
+1. 先运行 `cn-frontier doctor`，核对模型、Tier、数据分级与复核模式。确认客户端的 MCP 子进程工作目录是预期的 Git 项目根目录。dsh 桌面端另用 `cn-frontier doctor --target dsh` 分开核对「已安装 / 已配置 Key / 是否真实连通」；只有加 `--probe` 才发起一次最小真实请求，可能产生少量费用。
 2. 在客户端列出工具，调用 `frontier_list_profiles` 和 `frontier_route_task`，再检查 `frontier_compile_profile` 返回的任务规则。所选模型与客户端实际运行模型须由宿主或操作者对齐。
 3. 仅在可信工作区授权复核。`frontier_review_gate` 会执行项目测试，客户端不可传入任意 shell 命令。离线夹具不会签发真实云端复核结果。`frontier_run_bench_summary` 仅读取已生成快照。
 4. 未确认兼容版本时，先保留更新草稿。导出文件和 stdio 协议测试的通过范围见 [兼容性记录](COMPATIBILITY.md)。变更部署或权限后，重新检查数据出站与可用凭据。

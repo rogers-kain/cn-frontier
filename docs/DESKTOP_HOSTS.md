@@ -8,7 +8,7 @@
 
 | 安装版本 | 实际入口 | 实测结果 |
 | --- | --- | --- |
-| WorkBuddy 5.13.2 | 安装包自带的 `codebuddy-lite-wb.mjs`，@genie/agent-cli 2.185.0 | 用 `--strict-mcp-config --mcp-config` 分别加载用户和项目连接器，两次均注册 7 个工具和 5 个斜杠命令。用 `--append-system-prompt` 显式附加 RULES.md。真实推理只用项目连接器 |
+| WorkBuddy 5.13.2 | 安装包自带的 `codebuddy-lite-wb.mjs`，@genie/agent-cli 2.185.0 | 用 `--strict-mcp-config --mcp-config` 分别加载用户和项目连接器，两次均注册 9 个工具和 5 个斜杠命令。用 `--append-system-prompt` 显式附加 RULES.md。真实推理只用项目连接器 |
 | OpenCode Desktop 2.6.5 | 同版 `opencode-cli.exe run --standalone --format json` | 真实会话读取项目 opencode.jsonc 和 AGENTS.md，完成 MCP 调用并把结果发回模型。可重复冒烟脚本关闭父目录配置发现，显式指定配置和指令路径 |
 
 没有操作正在运行的桌面会话，未读写真实账户的模型配置。图形界面的连接器导入、自动作用域、斜杠菜单与点击执行、宿主默认模型和完整默认工具集均未验收。WorkBuddy 5.x 的 models.json 自动合并保持草稿模式。两款引擎的核算任务均未运行代码复审。用户或 CI 仍需单独核验高风险变更。
@@ -72,6 +72,6 @@ E. 2024 年 2 月 26 日租入 37 台仪器，3 月 4 日开工前全部归还�
 node scripts/verify-desktop-hosts.mjs --opencode "$env:LOCALAPPDATA\Programs\ai.opencode.desktop\opencode-cli.exe" --workbuddy "C:\workbuddy\versions\5.13.2\resources\app.asar.unpacked\cli\dist\codebuddy-lite-wb.mjs"
 ```
 
-三项均应退出 0 且输出 `mode=loopback_fixture`、`requests=2`、`calculator=28065582.12`，WorkBuddy 还需显示 7 个工具和 5 个提示模板。脚本限定子进程环境、临时配置和回环服务。第三方宿主可能自行发起后台请求，严格断网场景需由操作系统另行隔离。
+三项均应退出 0 且输出 `mode=loopback_fixture`、`requests=2`、`calculator=28065582.12`，WorkBuddy 还需显示 9 个工具和 5 个提示模板。脚本限定子进程环境、临时配置和回环服务。第三方宿主可能自行发起后台请求，严格断网场景需由操作系统另行隔离。
 
 版本依据见 [OpenCode 2.6.5 命令行实现](https://github.com/anomalyco/opencode/blob/v2.6.5/packages/cli/src/run/noninteractive.ts)、[OpenCode Schema](https://opencode.ai/config.json)、[WorkBuddy 连接器](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Connector)、[腾讯 CLI 参考](https://www.codebuddy.cn/docs/cli/cli-reference)、[自定义模型](https://www.codebuddy.cn/docs/cli/models) 和[千问工具调用](https://help.aliyun.com/zh/model-studio/qwen-function-calling)。跨版本使用前请重新核对。

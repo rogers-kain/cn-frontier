@@ -28,6 +28,36 @@ Windows，2026-12-20，DeepSeek Harness Desktop CLI 0.3.0-rc.4，`node scripts/v
 
 宿主进程退出 0 表示会话正常完成。CI 需检查门禁裁决，或直接使用 `cn-frontier review` 的退出码。模型回答由脚本构造，厂商线上推理和费用为 `PENDING_LIVE_RUN`。若本地找不到 dsh，记录 `PENDING_REAL_HOST_SMOKE`，契约单测不能替代本项。
 
+## 桌面端：会话绑定、证据检查与四档标注（2026-12-21）
+
+官方桌面端 bundle 在 `packages/adapters/dsh-desktop`。`pnpm build` 后在可信仓库根安装：
+
+```sh
+dsh plugin --profile desktop add ./packages/adapters/dsh-desktop --offline --ignore-scripts
+pnpm cn-frontier doctor --target dsh
+pnpm cn-frontier doctor --target dsh --probe
+```
+
+`doctor --target dsh [--profile NAME]` 的三层含义：
+
+| 层 | 字段 | 含义 |
+| --- | --- | --- |
+| 已安装 | `installed` | 读 profile 的依赖声明、`dsh.profile.bundles`、已解析包、patch 名称、入口与 web client；不看 Key |
+| 已配置 | `configured` | 只表示读到了可用模型的 Key/本地配置，逐模型标 `configured_not_probed`；不代表连通 |
+| 已真正连通 | `connected` | 仅 `--probe` 时发一次最小 live chat completion；不发正文与密钥，只报模型、族、耗时、调用次数或错误类别 |
+
+Windows + DSH 0.3.0-rc.4 实测（临时 `DSH_HOME` 下的隔离 profile `smoke`）：
+
+- `dsh plugin --profile smoke add ./packages/adapters/dsh-desktop --offline --ignore-scripts` 退出 0；doctor 报 `installed.status=ok`、依赖为本地 link、`bundleListed=true`、`resolved=true`、`client=true`。
+- 用本机环境变量中的四家 Key 运行 `doctor --target dsh --profile smoke --probe --timeout-ms 45000` 退出 0：`configured.source=environment`、`configuredTier=3`、家族 `deepseek/qwen/glm/kimi`；`connected.status=ok`、`model=deepseek-flash`、`returnedModel=deepseek-flash`、`calls=1`、`latencyMs=469`。这是一笔真实最小连通性调用，**不是**跨族盲审，也不构成对所有模型或所有版号的连通保证。
+- 运行中的桌面宿主热重载本地适配后，新提示段（含四档标注与回合证据检查要求）和 7 个 `frontier_*` 工具 schema 已出现。界面徽标由 `tests/dshDesktop.test.ts` 的客户端契约测试覆盖（四档文案、未知档回退裸答、请求失败保守显示裸答），**尚未在真实界面做目视截图确认**。
+
+回合证据与标注的边界：
+
+1. `turn/start` 记录该会话工作区的指纹；`agent/turn-stopping` 若发现代码有变化且有受版本控制的关联 Node 测试，会自动跑一次离线 fixture 证据检查并写作本轮 stamp。有效回执未过期时不会重复跑测试；未改代码、无测试、被拒或不可验证时不为升级显示。
+2. 徽标读取 `GET /cn-frontier/delivery?session=<id>&turn=<n>`，只采用本轮 stamp；`裸答` 之后不会沿用上一轮等级。fixture 只可能是单族自查/带证据哈希（复核等级仍写单族自查），**跨族盲审要求真实 live 回执**。
+3. 证据检查不会拦截宿主的任意写入，也不是所有宿主的强制门禁；重要提交仍应运行显式 `frontier_review_gate` 或 CI。
+
 ## 挂载到自己的宿主
 
 确认本机 profile 可以被修改后，在已构建仓库根运行一次。保持该目录可访问，插件入口依赖同一安装内的构建产物。

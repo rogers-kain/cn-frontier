@@ -20,6 +20,7 @@ import { drift } from './drift.js';
 import { HarnessDetector, hostName } from './detect.js';
 import { update, rollback, withInstalled } from './update.js';
 import { exportRules } from './exporters.js';
+import { dshDoctor } from './dshDoctor.js';
 import * as maintenance from '../../core/src/maintenance.js';
 
 const help = `cn-frontier 0.4.0   ·   Node 22+   ·   defaults to offline fixture
@@ -27,6 +28,9 @@ const help = `cn-frontier 0.4.0   ·   Node 22+   ·   defaults to offline fixtu
   init --single [--local --model qwen3:8b] | --aggregator [--probe | --no-probe] | --multi
        [--models deepseek=id,qwen=id] [--base-url URL] [--api-key-env NAME] [--data-level LEVEL]
   doctor [--target HOST] [--host-version X.Y.Z]
+  doctor --target dsh [--profile NAME] [--probe [--model ID] [--timeout-ms N]]
+       Reports DSH bundle installation, configured credentials and (only with
+       --probe) one minimal live chat completion. --probe may incur a small charge.
   profile validate [--dir PATH]
   [profile] compile --target HOST [--task code] [--risk high] [--goal efficiency] [--out DIR]
        [--models-path FILE --host-version X.Y.Z --apply] [--context FILE] [--tool-json FILE --schema FILE]
@@ -217,9 +221,22 @@ async function main() {
         print({discovery,...doctor(config)});
         return;
       }
-      case 'doctor':
-        print({...doctor(loadConfig(cwd)),host:new HarnessDetector().detect(target,hostVersion),secretScan:scanProject(cwd)});
+      case 'doctor': {
+        const detected = new HarnessDetector().detect(target, hostVersion);
+        if (target === 'dsh') {
+          const report = await dshDoctor({
+            cwd, profile, probe: flag('probe'), model: str('model'), timeoutMs: limits.timeoutMs ?? 30_000,
+          });
+          let core: Record<string, unknown>;
+          try { core = { ...doctor(loadConfig(cwd)) }; }
+          catch { core = { configured: false }; }
+          print({...core, host: detected, secretScan: scanProject(cwd), dsh: report});
+          return;
+        }
+        if (flag('probe')) throw Error('--probe for doctor requires --target dsh');
+        print({...doctor(loadConfig(cwd)),host:detected,secretScan:scanProject(cwd)});
         return;
+      }
       case 'profile validate':
         print({valid:true,families:validateProfiles(str('dir')).map(p=>p.family)});
         return;

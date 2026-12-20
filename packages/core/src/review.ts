@@ -6,6 +6,7 @@ import { loadConfig, route, liveConfig, type Config } from './profiles.js';
 import { blindReview, Session, gateMode, keys, summarize, type Limits, Failure } from './engine.js';
 import { sha, clean, redact, minimumEnv, digest } from './security.js';
 import { Machine, append, type Final } from './state.js';
+import { sealReceipt } from './delivery.js';
 
 type ReviewOptions = Limits & {
   cwd: string; requirement: string; mode: 'fixture' | 'live'; base?: string;
@@ -117,10 +118,14 @@ export async function review(options: ReviewOptions) {
   let assessment: Awaited<ReturnType<typeof blindReview>> | undefined;
   function finish(status: Final, reason: string) {
     machine.move(status, reason);
-    const result = clean({ id, mode: options.mode, status, reason, reviewMode, roles, evidence, assessment,
+    const payload: Record<string, unknown> = { id, mode: options.mode, status, reason, reviewMode, roles, evidence, assessment,
       ledger: summarize(session?.entries ?? []),
-      ...(options.mode === 'fixture' ? { notice: 'DEMO / FIXTURE — NOT LIVE BENCHMARK' } : {}) },
-      config && options.mode === 'live' ? keys(config) : []);
+      ...(options.mode === 'fixture' ? { notice: 'DEMO / FIXTURE — NOT LIVE BENCHMARK' } : {}) };
+    const receipt = status === 'PASSED' && evidence
+      ? sealReceipt(options.cwd, { id, mode: options.mode, status, reason, reviewMode, roles, evidence, assessment })
+      : undefined;
+    if (receipt) payload.receipt = receipt;
+    const result = clean(payload, config && options.mode === 'live' ? keys(config) : []);
     log({ result });
     return result;
   }

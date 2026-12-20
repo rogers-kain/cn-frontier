@@ -21,6 +21,7 @@
     "packages/gapbench/tasks",
     "packages/gapbench/daily",
     "packages/adapters/dsh-plugin",
+    "packages/adapters/dsh-desktop",
     "profiles",
     "presets",
     "release.json",

@@ -8,6 +8,7 @@ import { repairJson } from '../../core/src/profileTools.js';
 import { review } from '../../core/src/review.js';
 import { clean, redact } from '../../core/src/security.js';
 import { checkTask } from '../../core/src/work.js';
+import { autoEvidenceCheck, deliveryStatus, DELIVERY_GUIDE } from '../../core/src/delivery.js';
 import { notice as watermark, readSnapshot } from '../../gapbench/src/trace.js';
 
 const task = { type: 'string', enum: [
@@ -31,6 +32,10 @@ export const tools = [
     requirement: { type: 'string', minLength: 1, maxLength: 8192, pattern: '\\S' },
     risk, policy: { type: 'string', enum: ['auto', 'cross_family'] },
   }, ['requirement']),
+  tool('frontier_evidence_check', 'Run the deterministic local evidence check once for this workspace when tracked Node tests exist. Records a sealed receipt on pass. Fixture only: never calls a model and never claims cross-family approval.', {
+    risk,
+  }),
+  tool('frontier_delivery_stamp', 'Check whether this workspace currently has a valid evidence receipt bound to its code and tests. Reports 裸答 / 单族自查 / 跨族盲审 / 带证据哈希. Do not claim a higher level than the returned stamp.', {}),
   tool('frontier_list_profiles', 'List bundled family profiles and verification status.', {}),
   tool('frontier_run_bench_summary', 'Summarize a saved local benchmark. Never starts a new run.', {
     mode: { type: 'string', enum: ['fixture', 'live'] },
@@ -124,7 +129,7 @@ function configuration(cwd: string) {
 export function instructions(cwd: string, clientId: string, input: Record<string,string>) {
   const result = compile(configuration(cwd), input.client ?? clientId, input.task ?? 'code',
     input.risk ?? 'medium', input.goal === 'efficiency' ? 'efficiency' : 'quality');
-  return clean({ prompt: result.prompt, parameters: result.parameters, tuning:result.tuning, routing: routing(result.routing) });
+  return clean({ prompt: result.prompt + '\n\n' + DELIVERY_GUIDE, parameters: result.parameters, tuning:result.tuning, routing: routing(result.routing) });
 }
 
 // Only validators and the local process own policy. In particular, model
@@ -148,6 +153,19 @@ export async function invoke(name: string, args: unknown, cwd: string, clientId:
       return instructions(cwd, clientId, args);
     case 'frontier_run_bench_summary':
       return summary(cwd, args.mode ?? 'fixture');
+    case 'frontier_evidence_check': {
+      assertLocal(join(cwd, '.cn-frontier.json'));
+      assertLocal(join(cwd, '.cn-frontier'), true);
+      assertLocal(join(cwd, '.cn-frontier', 'review.jsonl'));
+      assertLocal(join(cwd, '.cn-frontier', 'receipts.jsonl'));
+      const checked = await autoEvidenceCheck(cwd, { risk: (args.risk ?? 'medium') as 'low' | 'medium' | 'high' });
+      return clean({ ran: checked.ran, reason: checked.reason, stamp: checked.stamp });
+    }
+    case 'frontier_delivery_stamp': {
+      assertLocal(join(cwd, '.cn-frontier'), true);
+      assertLocal(join(cwd, '.cn-frontier', 'receipts.jsonl'));
+      return clean({ stamp: deliveryStatus(cwd, { full: true }) });
+    }
     case 'frontier_review_gate': {
       const mode = process.env.CN_FRONTIER_REVIEW_MODE ?? 'fixture';
       if (mode !== 'live' && mode !== 'fixture') throw new Error('Invalid review mode');
@@ -155,12 +173,13 @@ export async function invoke(name: string, args: unknown, cwd: string, clientId:
       assertLocal(join(cwd, '.cn-frontier'), true);
       assertLocal(join(cwd, '.cn-frontier', 'review.jsonl'));
       const authorId = process.env.CN_FRONTIER_AUTHOR_ID;
-      const { status, reason, reviewMode } = await review({
+      const result = await review({
         cwd, mode, authorId, requirement: args.requirement, risk: args.risk ?? 'medium',
         policy: args.policy === 'cross_family' ? 'cross_family' : 'auto',
       });
       const authorSource = authorId ? 'declared' : 'assumed_from_route';
-      return clean({ mode, ...(mode === 'fixture' && { watermark }), authorSource, status, reason, reviewMode });
+      return clean({ mode, ...(mode === 'fixture' && { watermark }), authorSource, status: result.status,
+        reason: result.reason, reviewMode: result.reviewMode, receipt: result.receipt ?? null });
     }
     default:
       throw new Error('Unknown tool');

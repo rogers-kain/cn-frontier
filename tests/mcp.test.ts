@@ -54,7 +54,7 @@ test('isolated host MCP exposes only the calculator and rejects direct calls to 
   assert.deepEqual(readdirSync(cwd),[]);
 });
 
-test('MCP stdio negotiates, advertises all seven tools, serves offline calls and confines paths', t => {
+test('MCP stdio negotiates, advertises all nine tools, serves offline calls and confines paths', t => {
   const cwd = mkdtempSync(join(tmpdir(), 'cn-frontier-rpc-'));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
   const endpoint = { baseUrl: 'https://gateway.invalid/v1', apiKeyEnv: 'GATE_API_KEY' };
@@ -87,7 +87,8 @@ test('MCP stdio negotiates, advertises all seven tools, serves offline calls and
   assert.equal(started.result.serverInfo.name, 'cn-frontier');
   assert.equal(started.result.serverInfo.version, '0.4.0');
   assert.deepEqual(listed.result.tools.map((item: {name:string}) => item.name).sort(), [
-    'frontier_calculate', 'frontier_compile_profile', 'frontier_list_profiles', 'frontier_prepare_work', 'frontier_review_gate',
+    'frontier_calculate', 'frontier_compile_profile', 'frontier_delivery_stamp', 'frontier_evidence_check', 'frontier_list_profiles',
+    'frontier_prepare_work', 'frontier_review_gate',
     'frontier_route_task', 'frontier_run_bench_summary',
   ]);
   assert(catalog.result.structuredContent.profiles.length >= 8);
