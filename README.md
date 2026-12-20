@@ -198,7 +198,7 @@ pnpm cn-frontier doctor --target dsh --probe               # 仅此命令发起 
 
 **WorkBuddy 官方本地插件**：先 `pnpm build`，在已初始化（有 `.cn-frontier.json`）的可信项目里运行 `node scripts/install-workbuddy-plugin.mjs --workspace <项目>`，再在 WorkBuddy 的插件市场里安装/启用本地插件 `cn-frontier` 并新开会话。插件自带技能、10 个 MCP 工具和单项目绑定；`cn-frontier workbuddy-bind --dir <项目> [--review-mode fixture|live]` 可切换绑定的项目或复核级别，`cn-frontier doctor --target workbuddy [--probe]` 分开报告插件注册、项目绑定、已配置 Key 与真实连通。WorkBuddy 的本地插件规范不支持 hooks 或聊天徽标插槽，所以它不能像 DSH 桌面端那样自动给每条回答盖章；交付等级由技能在调用 `frontier_delivery_stamp` 后显式写出。官方校验器、隔离目录安装与 stdio 往返已测，桌面市场安装与真实会话仍待实测，详见 [WorkBuddy 接入](docs/WORKBUDDY.md)。
 
-**额度不够时一键只裸答**：在项目里运行 `cn-frontier mode bare`（恢复用 `cn-frontier mode guarded`，查看用 `cn-frontier mode status`），或让模型调用 `frontier_mode` 工具。模式保存在项目 `.cn-frontier/mode.json`，同一项目的 DSH 与 WorkBuddy 共用；DSH 徽标显示 **裸答** 且回合末不再自动跑检查，WorkBuddy 技能直接作答；`review` / `evidence_check` / 付费 live 操作都会被拒绝，不调用模型、不跑测试、不写回执。离线计算器仍可用。`CN_FRONTIER_MODE=bare` 可只对一个进程树临时覆盖；`doctor` 会报告当前模式。裸答省掉的是核验开销，答案本身不再有核验保证。
+**额度不够时一键只裸答**：在项目里运行 `cn-frontier mode bare`（恢复用 `cn-frontier mode guarded`，查看用 `cn-frontier mode status`），或让模型调用 `frontier_mode` 工具。模式优先保存在项目 `.cn-frontier/mode.json`，同一项目的 DSH 与 WorkBuddy 共用；若工作区根目录不可写（例如 DSH 桌面会话开在 `C:\Users`，创建 `.cn-frontier` 会报 `EPERM`），自动改存到按工作区路径命名的用户级 `~/.cn-frontier/workspaces/<key>/mode.json`（`CN_FRONTIER_STATE_DIR` 可改存储根目录），读取先本地后回退。DSH 徽标显示 **裸答** 且回合末不再自动跑检查，WorkBuddy 技能直接作答；`review` / `evidence_check` / 付费 live 操作都会被拒绝，不调用模型、不跑测试、不写回执。离线计算器仍可用。`CN_FRONTIER_MODE=bare` 可只对一个进程树临时覆盖；`doctor` 会报告当前模式。裸答省掉的是核验开销，答案本身不再有核验保证。
 
 ---
 

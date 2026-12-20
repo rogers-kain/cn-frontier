@@ -29,7 +29,7 @@ cn-frontier mode status     # 查看当前模式
 cn-frontier mode guarded    # 恢复复核流程
 ```
 
-也可以让模型在 WorkBuddy 中调用 `frontier_mode` 工具切换。模式保存在项目的 `.cn-frontier/mode.json`，DSH 与 WorkBuddy 对同一项目共用：`bare` 时技能直接回答，不调用路由/复核/证据检查；`review_gate`、`evidence_check` 及付费 `live` 操作直接返回拒绝，不跑测试、不调用模型、不写回执，离线计算器仍可用；`frontier_delivery_stamp` 始终返回 **裸答 · 未复核**（旧回执不会让它升级）。`CN_FRONTIER_MODE=bare|guarded` 可覆盖单个进程树。裸答省掉的是核验开销，答案不再有核验保证。
+也可以让模型在 WorkBuddy 中调用 `frontier_mode` 工具切换。模式优先保存在项目的 `.cn-frontier/mode.json`；工作区根目录不可写时自动回退到按规范化工作区路径命名的用户级 `~/.cn-frontier/workspaces/<key>/mode.json`（`CN_FRONTIER_STATE_DIR` 可改根），DSH 与 WorkBuddy 对同一项目共用：`bare` 时技能直接回答，不调用路由/复核/证据检查；`review_gate`、`evidence_check` 及付费 `live` 操作直接返回拒绝，不跑测试、不调用模型、不写回执，离线计算器仍可用；`frontier_delivery_stamp` 始终返回 **裸答 · 未复核**（旧回执不会让它升级）。`CN_FRONTIER_MODE=bare|guarded` 可覆盖单个进程树。裸答省掉的是核验开销，答案不再有核验保证。
 
 WorkBuddy 的本地插件规范只支持技能与 MCP，不支持 hooks 或聊天徽标插槽。因此这里**不会自动给每条回答加界面标签**，也不会在回合结束自动跑证据检查；等级由技能显式调用工具后写入正文。需要每回合徽标时请用 DSH 桌面端。
 

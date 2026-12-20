@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -110,4 +110,47 @@ test('CLI mode command switches the workspace and bare mode refuses review', t =
   assert.equal(back.code, 0);
   assert.equal((JSON.parse(back.out) as { mode: string }).mode, 'guarded');
   assert.equal((JSON.parse(run(['mode', 'status']).out) as { source: string }).source, 'workspace');
+});
+
+test('read-only workspace stores the mode in the per-user state directory and still switches both ways', t => {
+  if (process.platform !== 'win32' && process.getuid?.() === 0) {
+    t.skip('a root user can still write to a chmod read-only directory');
+    return;
+  }
+  const dir = makeWorkspace(t);
+  const stateRoot = mkdtempSync(join(tmpdir(), 'cn-frontier-state-'));
+  const who = process.env.USERDOMAIN ? `${process.env.USERDOMAIN}\\${process.env.USERNAME}` : String(process.env.USERNAME);
+  let locked = false;
+  t.after(() => {
+    if (locked && process.platform === 'win32') execFileSync('icacls', [dir, '/remove:d', who], { stdio: 'ignore' });
+    delete process.env.CN_FRONTIER_STATE_DIR;
+    rmSync(stateRoot, { recursive: true, force: true });
+  });
+  delete process.env.CN_FRONTIER_MODE;
+  process.env.CN_FRONTIER_STATE_DIR = stateRoot;
+  if (process.platform === 'win32') execFileSync('icacls', [dir, '/deny', `${who}:(OI)(CI)(W)`], { stdio: 'ignore' });
+  else chmodSync(dir, 0o500);
+  locked = true;
+  try {
+    const saved = setMode(dir, 'bare');
+    assert.equal(saved.mode, 'bare');
+    assert.equal(saved.path.startsWith(stateRoot), true);
+    assert.match(saved.detail, /per-user state directory/);
+    assert.equal(existsSync(join(dir, '.cn-frontier')), false);
+    const read = readMode(dir);
+    assert.equal(read.mode, 'bare');
+    assert.equal(read.source, 'workspace');
+    assert.equal(read.path, saved.path);
+    const file = JSON.parse(readFileSync(saved.path, 'utf8')) as { version: number; mode: string };
+    assert.deepEqual({ version: file.version, mode: file.mode }, { version: 1, mode: 'bare' });
+
+    const back = setMode(dir, 'guarded');
+    assert.equal(back.mode, 'guarded');
+    assert.equal(back.path, saved.path);
+    assert.equal(readMode(dir).mode, 'guarded');
+  } finally {
+    if (process.platform === 'win32') execFileSync('icacls', [dir, '/remove:d', who], { stdio: 'ignore' });
+    else chmodSync(dir, 0o700);
+    locked = false;
+  }
 });
