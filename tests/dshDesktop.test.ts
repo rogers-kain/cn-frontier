@@ -160,7 +160,7 @@ test('DSH desktop bundle manifest declares the official session-bound bundle, ba
   assert.doesNotMatch(patch, /@local\//);
   const zh = JSON.parse(readFileSync(new URL('locale/zh.json', dir), 'utf8')) as { meta: { title: string; description: string; detail: string } };
   const en = JSON.parse(readFileSync(new URL('locale/en.json', dir), 'utf8')) as { meta: { title: string; description: string; detail: string } };
-  assert.match(zh.meta.description, /8 个/);
+  assert.match(zh.meta.description, /9 个/);
   assert.match(zh.meta.description, /一键/);
   for (const field of ['title', 'description', 'detail']) {
     assert.equal(typeof zh.meta[field as keyof typeof zh.meta], 'string');

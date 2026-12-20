@@ -24,6 +24,7 @@ import { dshDoctor } from './dshDoctor.js';
 import { bindWorkbuddyWorkspace, workbuddyDoctor, type WorkbuddyReviewMode } from './workbuddyDoctor.js';
 import * as maintenance from '../../core/src/maintenance.js';
 import { readMode, setMode, currentMode, type FrontierMode } from '../../core/src/mode.js';
+import { autoEvidenceCheck, bareStamp, deliveryStatus } from '../../core/src/delivery.js';
 
 const help = `cn-frontier 0.4.0   ·   Node 22+   ·   defaults to offline fixture
 
@@ -46,6 +47,10 @@ const help = `cn-frontier 0.4.0   ·   Node 22+   ·   defaults to offline fixtu
   mode [bare|guarded|status]   Inspect or switch this workspace delivery mode.
        bare: answer directly only — no reviews, tests or receipts. guarded: default review workflow.
        CN_FRONTIER_MODE=bare|guarded overrides the workspace setting for one process tree.
+  evidence-check [--risk low|medium|high] [--requirement TEXT]
+       Run the local deterministic evidence check once when tracked Node tests exist; prints the delivery stamp (exit 0 = current/pass/nothing to run, 1 = tests failed, 2 = error). Fixture only, never a live review.
+  stamp                        Print the current delivery stamp for this workspace (always exit 0).
+  delivery-check               Pre-delivery gate: exit 0 only when a valid receipt is bound to the current code and tests; otherwise exit 1.
   host-run --target workbuddy|opencode (--input TASK.json | --brief PUBLIC.txt) [--config TRUSTED.json]
        [--goal quality|efficiency] [--strategy auto|balanced|execute] [--model AUTHOR_ID] [--require-cross-family]
        [--compact-host]  WorkBuddy only. Use restricted task instructions in this session.
@@ -127,6 +132,38 @@ async function main() {
     if (reviewMode !== undefined && reviewMode !== 'fixture' && reviewMode !== 'live') throw Error('Invalid --review-mode (expected fixture or live)');
     const bound = bindWorkbuddyWorkspace(resolve(str('dir') ?? cwd), { reviewMode: reviewMode as WorkbuddyReviewMode | undefined });
     print({ status: 'ok', ...bound });
+    return;
+  }
+  if (positionals[0] === 'evidence-check' || positionals[0] === 'stamp' || positionals[0] === 'delivery-check') {
+    const deliveryOp = positionals[0];
+    const allowed = deliveryOp === 'evidence-check' ? ['risk','requirement'] : [];
+    if (command || positionals.length > 1 || Object.keys(v).some(k => !allowed.includes(k))) {
+      throw Error(`Usage: cn-frontier ${deliveryOp}${deliveryOp === 'evidence-check' ? ' [--risk low|medium|high] [--requirement TEXT]' : ''}`);
+    }
+    if (deliveryOp === 'evidence-check') {
+      const riskOpt = str('risk') ?? 'high';
+      if (!['low','medium','high'].includes(riskOpt)) throw Error('Invalid --risk');
+      try {
+        if (currentMode(cwd) === 'bare') {
+          print({ mode: 'bare', ran: false, reason: 'bare_mode', skipped: true, stamp: bareStamp('bare_mode') });
+          return;
+        }
+      } catch {
+        print({ mode: 'unreadable', ran: false, reason: 'mode_unreadable', skipped: true, stamp: bareStamp('mode_unreadable') });
+        return;
+      }
+      const checked = await autoEvidenceCheck(cwd, { risk: riskOpt as 'low' | 'medium' | 'high', requirement: str('requirement') });
+      const reviewResult = checked.result as { status?: unknown; reason?: unknown; reviewMode?: unknown; receipt?: unknown } | undefined;
+      print({ ran: checked.ran, reason: checked.reason, stamp: checked.stamp,
+        ...(reviewResult ? { review: { status: reviewResult.status, reason: reviewResult.reason,
+          reviewMode: reviewResult.reviewMode, receipt: reviewResult.receipt ?? null } } : {}) });
+      if (checked.ran && checked.stamp.tier === 'bare') process.exitCode = 1;
+      else if (!checked.ran && !['receipt_current','no_related_tests','not_git_workspace','no_workspace'].includes(checked.reason)) process.exitCode = 2;
+      return;
+    }
+    const stamp = deliveryStatus(cwd, { full: true });
+    print({ stamp });
+    if (deliveryOp === 'delivery-check' && stamp.tier === 'bare') process.exitCode = 1;
     return;
   }
   if (str('review-mode') !== undefined) throw Error('--review-mode is only supported for workbuddy-bind');

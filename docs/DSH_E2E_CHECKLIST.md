@@ -53,6 +53,8 @@ Windows + DSH 0.3.0-rc.4 实测（临时 `DSH_HOME` 下的隔离 profile `smoke`
 - 运行中的桌面宿主热重载本地适配后，新提示段（含四档标注与回合证据检查要求）和 7 个 `frontier_*` 工具 schema 已出现。界面徽标由 `tests/dshDesktop.test.ts` 的客户端契约测试覆盖（四档文案、未知档回退裸答、请求失败保守显示裸答），**尚未在真实界面做目视截图确认**。
 - 2026-12-21 加入只裸答模式后，再次热重载本地适配：新提示段包含「额度有限时可切换到只裸答模式：`cn-frontier mode bare`…」与恢复说明，`frontier_*` schema 增至 **8 个**（新增 `frontier_mode`）。桌面 bundle 的输入框左侧可见「模式：复核 / 模式：只裸答」按钮。首次在桌面会话（工作区 `C:\Users`）点击暴露项目缺陷：只写 `<cwd>/.cn-frontier/mode.json` 时创建目录报 `EPERM`，界面显示「切换失败」。修复为工作区不可写时回退到用户级 `~/.cn-frontier/workspaces/<key>/mode.json` 后，实测同一路径 `setMode → readMode → setMode` 双向成功并写入回退目录；新增只读工作区回归测试。裸答切换后本轮徽标立即变为裸答、回合末自动检查跳过、旧回执不升级，由 `tests/dsh.test.ts` / `tests/mode.test.ts` 契约测试覆盖。
 
+- 2026-12-21 加入回答级跨族复核：新增 `frontier_review_answer`（`frontier_*` schema 共 9 个）。复核模式下模型在最终答复前调用，由另一家族模型 live 复核整段答复；通过回执写入 `<workspace>/.cn-frontier/answer-receipts.jsonl`（不可写时回退用户级目录），徽标仅在 `PASSED+cross_family+回执验签通过` 时显示「交付等级：跨族盲审」，拒绝 / 跳过 / 阻断 / 失败一律裸答。`tests/answer.test.ts`、`tests/dsh.test.ts`、`tests/dshDesktop.test.ts` 覆盖；**真实桌面端的回答级复核链路（徽标显示与 `frontier_review_answer` 生效）尚未目测**。此为指令级约束 + 诚实徽标，模板层不能保证模型每轮都愿意调用该工具。
+
 回合证据与标注的边界：
 
 1. `turn/start` 记录该会话工作区的指纹；`agent/turn-stopping` 若发现代码有变化且有受版本控制的关联 Node 测试，会自动跑一次离线 fixture 证据检查并写作本轮 stamp。有效回执未过期时不会重复跑测试；未改代码、无测试、被拒或不可验证时不为升级显示。

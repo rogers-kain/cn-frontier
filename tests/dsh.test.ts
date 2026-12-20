@@ -60,7 +60,7 @@ test('DSH stays inert outside the opted-in project, registers namespaced tools a
   assert.equal(sections.length, 1);
   assert.equal(sections[0].interpolate, false);
   assert.match(rendered(sections[0]), /frontier_review_gate/);
-  assert.equal(new Set(definitions.map(t => t.name)).size, 8);
+  assert.equal(new Set(definitions.map(t => t.name)).size, 9);
   assert(definitions.some(tool => tool.name === 'frontier_mode'));
   assert(definitions.every(tool => tool.name.startsWith('frontier_')));
   const compile = definitions.find(tool => tool.name === 'frontier_compile_profile')!;
@@ -137,8 +137,8 @@ test('DSH Desktop binds prompts and tool calls to each local session workspace',
   h.bind(sessionB, beta);
   h.bind(sessionRemote, alpha, { kind: 'ssh', authority: 'build-host' });
 
-  assert.equal(h.definitions.length, 8);
-  assert.equal(new Set(h.definitions.map(tool => tool.name)).size, 8);
+  assert.equal(h.definitions.length, 9);
+  assert.equal(new Set(h.definitions.map(tool => tool.name)).size, 9);
   assert.equal(h.sections.length, 1);
   assert.equal(typeof h.sections[0].text, 'function');
   const promptA = rendered(h.sections[0], sessionA);

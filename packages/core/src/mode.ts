@@ -31,7 +31,7 @@ export const MODE_ENV = 'CN_FRONTIER_MODE';
 export const MODE_STATE_ENV = 'CN_FRONTIER_STATE_DIR';
 export const BARE_GUIDE = [
   '当前为「裸答」模式（用户额度有限，已选择只直接回答）：',
-  '- 直接作答，不调用 frontier_review_gate 或 frontier_evidence_check，不运行测试，不启动任何复核或模型评审，不生成、不引用证据回执。',
+  '- 直接作答，不调用 frontier_review_gate、frontier_review_answer 或 frontier_evidence_check，不运行测试，不启动任何复核或模型评审，不生成、不引用证据回执。',
   '- 不得声称本回答经过复核、跨族盲审或带证据哈希；如用户询问交付等级，如实标注「裸答 / 未复核」。',
   '- 可以继续使用 frontier_calculate 等离线只读辅助。需要恢复核验流程时，由用户明确要求后调用 frontier_mode({mode:"guarded"})，或运行 `cn-frontier mode guarded`。',
 ].join('\n');
@@ -70,13 +70,18 @@ function localLocation(cwd: string): Located {
   return inspectLocation(join(cwd, '.cn-frontier'), false);
 }
 
-function fallbackLocation(cwd: string): Located {
+/** Per-user state directory for a workspace whose own root cannot hold `.cn-frontier`. */
+export function fallbackStateDirectory(cwd: string): string {
   const configured = process.env[MODE_STATE_ENV];
   const root = configured && configured.trim() ? resolve(configured) : join(homedir(), '.cn-frontier');
   let canonical = resolve(cwd);
   try { canonical = realpathSync(cwd); } catch { /* an unresolved path still gets a stable key below */ }
   const key = createHash('sha256').update(canonical).digest('hex').slice(0, 24);
-  return inspectLocation(join(root, 'workspaces', key), true);
+  return join(root, 'workspaces', key);
+}
+
+function fallbackLocation(cwd: string): Located {
+  return inspectLocation(fallbackStateDirectory(cwd), true);
 }
 
 function readLocated(located: Located): FrontierMode {

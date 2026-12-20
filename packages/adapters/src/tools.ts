@@ -9,6 +9,7 @@ import { review } from '../../core/src/review.js';
 import { clean, redact } from '../../core/src/security.js';
 import { checkTask } from '../../core/src/work.js';
 import { autoEvidenceCheck, bareStamp, deliveryStatus, DELIVERY_GUIDE } from '../../core/src/delivery.js';
+import { reviewAnswer } from '../../core/src/answer.js';
 import { BARE_GUIDE, currentMode, readMode, setMode, type FrontierMode, type ModeStatus } from '../../core/src/mode.js';
 import { notice as watermark, readSnapshot } from '../../gapbench/src/trace.js';
 
@@ -37,6 +38,10 @@ export const tools = [
     risk,
   }),
   tool('frontier_delivery_stamp', 'Check whether this workspace currently has a valid evidence receipt bound to its code and tests. Reports 裸答 / 单族自查 / 跨族盲审 / 带证据哈希. Do not claim a higher level than the returned stamp.', {}),
+  tool('frontier_review_answer', 'Live cross-family review of a draft answer before delivery. Sends the exact answer text to a configured model from another family; only a passing verdict seals an answer receipt bound to the answer hash. Never uses fixture or a same-family model; SKIPPED/BLOCKED/REJECTED never count as reviewed.', {
+    answer: { type: 'string', minLength: 1, maxLength: 120000, pattern: '\\S' },
+    requirement: { type: 'string', maxLength: 8192 },
+  }, ['answer']),
   tool('frontier_mode', 'Inspect or switch this workspace delivery mode. "bare" = answer directly only (no reviews, tests or evidence receipts); "guarded" = normal review workflow; "status" (default) only reports. The workspace setting applies to later turns until switched back.', {
     mode: { type: 'string', enum: ['bare', 'guarded', 'status'] },
   }),
@@ -201,6 +206,17 @@ export async function invoke(name: string, args: unknown, cwd: string, clientId:
       assertLocal(join(cwd, '.cn-frontier'), true);
       assertLocal(join(cwd, '.cn-frontier', 'receipts.jsonl'));
       return clean({ mode: 'guarded', stamp: deliveryStatus(cwd, { full: true }) });
+    }
+    case 'frontier_review_answer': {
+      try {
+        if (currentMode(cwd) === 'bare') {
+          return clean({ mode: 'live', status: 'SKIPPED', reason: 'bare_mode', reviewMode: 'none', receipt: null });
+        }
+      } catch {
+        return clean({ mode: 'live', status: 'SKIPPED', reason: 'mode_unreadable', reviewMode: 'none', receipt: null });
+      }
+      const result = await reviewAnswer({ cwd, answer: args.answer, requirement: args.requirement ?? '' });
+      return clean(result);
     }
     case 'frontier_review_gate': {
       try {

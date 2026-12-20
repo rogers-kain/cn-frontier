@@ -9,6 +9,7 @@ import {
   type DeliveryStamp,
 } from '../../core/src/delivery.js';
 import { BARE_GUIDE, currentMode, readMode, setMode, type ModeStatus } from '../../core/src/mode.js';
+import { stampForAnswerResult, type AnswerReviewResult } from '../../core/src/answer.js';
 
 export const name = 'cn-frontier';
 export const inject = ['tools', 'systemPrompt'];
@@ -171,7 +172,8 @@ export function apply(ctx: Context) {
       if (currentMode(cwd) === 'bare') return '[cn-frontier] ' + BARE_GUIDE;
       return '[cn-frontier] ' + withInstalled(cwd, readLocalProfiles(cwd), () => instructions(cwd, 'dsh', {}).prompt) +
         '\nUse frontier_review_gate before claiming completion. A fixture never certifies a live review.' +
-        '\nAfter code edits with related tests, run frontier_evidence_check. Before final delivery, run frontier_delivery_stamp and state its level honestly: 裸答 / 单族自查 / 跨族盲审 / 带证据哈希. A missing or stale receipt is 裸答; never present a fixture as a cross-family review.';
+        '\nAfter code edits with related tests, run frontier_evidence_check. Before final delivery, run frontier_delivery_stamp and state its level honestly: 裸答 / 单族自查 / 跨族盲审 / 带证据哈希. A missing or stale receipt is 裸答; never present a fixture as a cross-family review.' +
+        '\n复核模式下的回答级复核（每一轮回答都必须执行）：在给出最终答复前，把准备交付的完整答复正文放进 frontier_review_answer 的 answer 字段，requirement 填用户原始要求的要点，等待真实返回。只有 status=PASSED、reviewMode=cross_family 且 receipt 非空时，才能在答复里写「跨族盲审」或「交付等级：跨族盲审」；返回 REJECTED 时按 blockingIssues 修改草稿并重新送审；返回 SKIPPED/BLOCKED（含无可用异族模型、缺密钥、网络失败）时如实写「裸答 · 未复核」并说明原因。未调用该工具或未获通过的回答，界面徽标会如实显示「裸答 · 未复核」，不得与之矛盾。';
     } catch { return UNAVAILABLE_TEXT; }
   }
 
@@ -196,6 +198,16 @@ export function apply(ctx: Context) {
             const value = result as { stamp?: DeliveryStamp };
             const stamp = tool.name === 'frontier_evidence_check' && value.stamp
               ? value.stamp : stampForReviewResult(cwd, result as unknown as Parameters<typeof stampForReviewResult>[1]);
+            turnRecords.set(`${session}:${turn}`, { stamp, fingerprint: workspaceFingerprint(cwd) });
+          }
+        } else if (tool.name === 'frontier_review_answer' && result && typeof result === 'object') {
+          // Answer-level review: bind this turn's badge to the real review
+          // outcome. PASSED needs a valid sealed answer receipt; REJECTED,
+          // SKIPPED and BLOCKED record a bare stamp with the concrete reason.
+          const session = sid(exec.agent?.session);
+          const turn = currentTurn.get(session);
+          if (turn !== undefined) {
+            const stamp = stampForAnswerResult(cwd, result as unknown as AnswerReviewResult);
             turnRecords.set(`${session}:${turn}`, { stamp, fingerprint: workspaceFingerprint(cwd) });
           }
         } else if (tool.name === 'frontier_mode' && result && typeof result === 'object') {

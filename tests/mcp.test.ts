@@ -88,7 +88,7 @@ test('MCP stdio negotiates, advertises all ten tools, serves offline calls and c
   assert.equal(started.result.serverInfo.version, '0.4.0');
   assert.deepEqual(listed.result.tools.map((item: {name:string}) => item.name).sort(), [
     'frontier_calculate', 'frontier_compile_profile', 'frontier_delivery_stamp', 'frontier_evidence_check', 'frontier_list_profiles',
-    'frontier_mode', 'frontier_prepare_work', 'frontier_review_gate',
+    'frontier_mode', 'frontier_prepare_work', 'frontier_review_answer', 'frontier_review_gate',
     'frontier_route_task', 'frontier_run_bench_summary',
   ]);
   assert(catalog.result.structuredContent.profiles.length >= 8);

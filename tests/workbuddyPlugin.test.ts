@@ -139,7 +139,7 @@ test('WorkBuddy official plugin install, binding, doctor layers and launcher MCP
   }));
   const frames = connected.stdout.trim().split('\n').map(line => JSON.parse(line));
   assert.equal(frames.length, 4);
-  assert.equal(frames[1].result.tools.length, 10);
+  assert.equal(frames[1].result.tools.length, 11);
   assert(frames[1].result.tools.some((tool: { name: string }) => tool.name === 'frontier_mode'));
   assert.equal(frames[2].result.prompts.length, 5);
   assert.equal(frames[3].result.structuredContent.mode, 'guarded');

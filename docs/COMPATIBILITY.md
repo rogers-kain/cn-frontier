@@ -4,7 +4,7 @@
 
 | 宿主 | 版本候选 | Tools | Prompts | Rules | Config | 实机状态 |
 | --- | --- | --- | --- | --- | --- | --- |
-| DeepSeek Harness (`dsh`) | 0.3.0-rc.4 | Cordis 注册 8 个工具（含 `frontier_mode`、证据检查与交付盖章） | 系统提示段（逐会话动态编译） | 自动注入 | `packages/adapters/dsh-desktop` 官方桌面 bundle；`dsh-plugin` 保留无头接入 | Windows 桌面端已验隔离安装、三层 doctor、真实模型连通探测（1 次最小请求）与工具/提示热重载；headless 回环联调见验收记录；完整跨族 live 盲审、界面目视与其他平台/版号待验 |
+| DeepSeek Harness (`dsh`) | 0.3.0-rc.4 | Cordis 注册 9 个工具（含 `frontier_mode`、回答级复核 `frontier_review_answer`、证据检查与交付盖章） | 系统提示段（逐会话动态编译） | 自动注入 | `packages/adapters/dsh-desktop` 官方桌面 bundle；`dsh-plugin` 保留无头接入 | Windows 桌面端已验隔离安装、三层 doctor、真实模型连通探测（1 次最小请求）与工具/提示热重载；headless 回环联调见验收记录；完整跨族 live 盲审、界面目视与其他平台/版号待验 |
 | WorkBuddy | 5.13.2 官方本地插件校验通过 | MCP 10 个工具（官方本地插件与旧导出器同源） | 5 个命令模板，UI 待验 | 技能 `SKILL.md` 显式附加；旧导出器出 RULES.md | 官方本地插件（marketplace 登记 + 项目绑定）；旧 user / project 导出草稿、models 补丁 | 官方 validator 通过（仅 local-process 警告）；隔离配置目录安装、绑定、`doctor`、启动器 stdio 往返已测；桌面插件市场安装、真实会话与自动触发待验；随附引擎旧版项目连接器已测 |
 | OpenCode | 2.x | stdio 计算器已验 | 服务提供，UI 待验 | AGENTS.md | opencode.jsonc | Desktop 2.6.5 随附 CLI 独立会话，回环及真实模型已测 |
 | Cline | 3.x | stdio | 服务提供，UI 待验 | .clinerules/cn-frontier.md | cline_mcp_settings.json | PENDING_REAL_HOST_SMOKE |

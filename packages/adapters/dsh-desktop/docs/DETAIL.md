@@ -6,7 +6,7 @@ DSH Desktop 是一个长驻进程，多个会话共享同一个宿主进程；`p
 
 - **每个会话一个工作区**：提示段与工具调用都用 `exec.agent.session`（缺失时回退到 `agents.currentInitiator().session`）向 `workingDirectory.get(session)` 取当前会话的本地工作区；要求绝对路径。远端执行主机（`workingDirectory.host(session)` 有值）保持 `BLOCKED`，不会把本机路径套到远端。
 - **可选白名单**：设置 `CN_FRONTIER_TRUSTED_ROOT` 后，只有真实路径相同的会话工作区才启用；不设置时，用户在桌面选择的本地工作区就是授权范围。
-- **8 个工具**：`frontier_route_task`、`frontier_compile_profile`、`frontier_review_gate`、`frontier_evidence_check`、`frontier_delivery_stamp`、`frontier_mode`、`frontier_list_profiles`、`frontier_run_bench_summary`。参数校验与执行仍全部走上游 `invoke()`。
+- **9 个工具**：`frontier_route_task`、`frontier_compile_profile`、`frontier_review_answer`、`frontier_review_gate`、`frontier_evidence_check`、`frontier_delivery_stamp`、`frontier_mode`、`frontier_list_profiles`、`frontier_run_bench_summary`。参数校验与执行仍全部走上游 `invoke()`。
 - **动态契约**：系统提示段按调用会话的工作区编译，并在末尾写明四档交付等级和“fixture 不等于 live 盲审”。无法取得工作区或配置损坏时输出 `Review is blocked.`，工具返回 `BLOCKED`。
 
 ## 自动证据检查与界面标注
@@ -16,6 +16,13 @@ DSH Desktop 是一个长驻进程，多个会话共享同一个宿主进程；`p
 1. 回合开始记录该会话工作区指纹。
 2. 回合结束若工作区发生变化，自动运行 `autoEvidenceCheck`（存在受跟踪的 Node 测试时运行确定性检查并封存回执）；若未变化或工作区不可读，按裸答处理。
 3. 回合中显式调用 `frontier_evidence_check` 或 `frontier_review_gate` 时，用其结果记录本轮等级；回合结束时会重新核对指纹，若检查后代码又被改动，证据作废并按裸答/重新检查处理。
+4. 回合中显式调用 `frontier_review_answer` 时，用其真实结果记录本轮等级：只有 `status=PASSED`、`reviewMode=cross_family` 且回答回执验签通过才记为 `cross_family`（徽标显示 **交付等级：跨族盲审**）；`REJECTED` / `SKIPPED` / `BLOCKED` 一律记为裸答并保留具体原因。徽标只读取本轮工具结果，模型自称复核过不会改变徽标。
+
+## 回答级跨族复核（`frontier_review_answer`）
+
+- 输入 `{ answer, requirement? }`：`answer` 是准备交付的完整答复正文，`requirement` 是用户原始要求要点。工具用 `liveConfig` 选一个与作答模型**不同家族**的已配置模型（`deepseek` 家族的作答模型为默认假设，可用 `CN_FRONTIER_AUTHOR_ID` 声明；没有可用异族模型时返回 `BLOCKED: no_cross_family_reviewer`，不会降级为同族）。
+- 复核模型必须返回严格 JSON `{verdict, blockingIssues, confidence}`；`reject` 时返回 `REJECTED` 与阻断项，不写回执；`pass` 时把回执追加到 `<workspace>/.cn-frontier/answer-receipts.jsonl`（工作区根不可写时回退到 `~/.cn-frontier/workspaces/<key>/answer-receipts.jsonl`，可用 `CN_FRONTIER_STATE_DIR` 改根）。回执绑定 `answerHash`（SHA-256）、`requirementHash`、作答模型/复核模型与家族、`verdict` 与 `confidence`，并带 `receiptHash` 自校验；篡改或回答文本被改动后校验失败。
+- 这里**没有 fixture 路径**：无密钥、无可用模型、网络失败、输出不合契约（重试后）都是 `BLOCKED`，客户端一律显示裸答。系统提示要求模型在复核模式下每轮最终答复前调用本工具；此为指令级约束 + 诚实徽标，不是宿主层的回合阻断门禁（宿主不会拦截模型直接发出的文本）。
 
 `client.js` 在 `conversation.chat.turnTail` 槽位显示 `/cn-frontier/delivery?session=…&turn=…` 的结果：
 
@@ -23,7 +30,7 @@ DSH Desktop 是一个长驻进程，多个会话共享同一个宿主进程；`p
 | --- | --- |
 | 裸答 | 本轮没有可用证据或回执，模型回答未经验证 |
 | 单族自查 | 同家族复核或测试通过；不等于跨族盲审 |
-| 跨族盲审 | 另一模型家族的 live 盲审通过并绑定回执 |
+| 跨族盲审 | 另一模型家族的 live 复核通过并绑定回执（回答级：`frontier_review_answer` 封存的回答回执；代码级：live 跨族 `frontier_review_gate` 回执） |
 | 带证据哈希 | 有封存的测试与变更证据回执；同时应说明复核等级 |
 
 读取失败、未知等级或没有回执时，客户端保守显示 `裸答 · 未复核`。客户端自己不会升级等级。`data-cn-frontier-delivery` 属性带当前等级，`title` 含完整说明。
@@ -37,7 +44,7 @@ DSH Desktop 是一个长驻进程，多个会话共享同一个宿主进程；`p
 - `bare` 时系统提示只要求直接作答，不注入路由、复核或证据检查流程；`frontier_route_task` / `frontier_compile_profile` 返回模式说明且不编译复核契约，`frontier_review_gate` / `frontier_evidence_check` 直接拒绝（不跑测试、不调用模型、不写回执），付费 live 操作同样拒绝；离线计算器仍可用。
 - `frontier_delivery_stamp` 与界面路由始终返回 **裸答 · 未复核**（`reason: bare_mode`），即使旧代码版本留有更高等级的回执也不升级。
 - 回合末钩子检测到 bare 时不运行自动证据检查，直接记裸答；会话中调用 `frontier_mode` 切到 bare 的当轮也会以裸答覆盖本轮记录。恢复 `guarded` 后从下一轮重新按正常流程记录，旧回执是否有效仍由原有代码/测试绑定校验决定。
-- `tests/mode.test.ts`、`tests/dsh.test.ts` 与 `tests/dshDesktop.test.ts` 覆盖切换、拦截、旧回执不升级、回合钩子，以及一键按钮的读取 / 点击 / 失败 / 锁定 / 广播行为。2026-12-21 桌面热重载后已确认 8 个工具与 `/cn-frontier/mode` 会话路由可用；*逐回合 bare/guarded 界面状态切换未在真实桌面目测*。
+- `tests/mode.test.ts`、`tests/dsh.test.ts`、`tests/dshDesktop.test.ts` 与 `tests/answer.test.ts` 覆盖切换、拦截、旧回执不升级、回合钩子、回答级复核（通过 / 拒绝 / 同族阻断 / 裸答跳过 / 非法输出 / 篡改回执），以及一键按钮的读取 / 点击 / 失败 / 锁定 / 广播行为。
 
 ## 安装与构建
 

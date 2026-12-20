@@ -254,6 +254,18 @@ const BARE_DETAILS: Record<string, string> = {
   test_set_mismatch: '回执测试集合不一致。',
   bare_mode: '已开启只裸答模式：不运行复核、不跑测试、不生成或引用证据回执。',
   mode_unreadable: '模式状态无法读取，已按裸答处理。',
+  answer_rejected: '异族复核未通过：复核人列出了阻断问题，不能按已复核交付。',
+  answer_not_reviewed: '本回答没有异族复核回执；复核模式下须调用 frontier_review_answer 并获通过。',
+  answer_receipt_invalid: '回答复核回执无效，已拒绝使用。',
+  answer_review_blocked: '未能完成异族复核（原因见 reason），按裸答处理。',
+  no_cross_family_reviewer: '配置里没有与作答模型不同家族的可用复核模型，无法声称跨族复核。',
+  no_usable_models: '没有可用的复核模型（缺少密钥或部署信息）。',
+  empty_answer: '待复核的回答为空。',
+  ledger_unwritable: '回答复核回执无法写入工作区或用户状态目录。',
+  reviewer_unavailable: '复核模型鉴权失败或不可用。',
+  reviewer_unreachable: '复核模型网络超时或不可达。',
+  reviewer_invalid_output: '复核模型没有返回符合契约的 JSON 裁决。',
+  reviewer_context_overflow: '待复核内容超出复核模型上下文。',
 };
 
 export function bareStamp(reason: string): DeliveryStamp {
@@ -406,5 +418,7 @@ export const DELIVERY_GUIDE = [
   '- 带证据哈希：有效回执已绑定当前代码与测试；须同时写明复核等级（例如“带证据哈希 · 单族自查”）。',
   '代码改动后若有关联测试，运行 frontier_evidence_check 或等价 CLI 命令 evidence-check；交付前运行 frontier_delivery_stamp 或 delivery-check。',
   'fixture 是离线本地验证，不能冒充 live 跨族盲审。缺少、过期或被篡改的回执一律按裸答处理。',
+  '回答类交付（复核模式）：最终答复定稿前调用 frontier_review_answer，answer 填准备交付的完整答复正文，requirement 填原始要求要点；只有返回 status=PASSED、reviewMode=cross_family 且 receipt 非空并验签通过，才能标注「跨族盲审」。',
+  'frontier_review_answer 只调用不同家族的 live 复核模型，永不使用 fixture：返回 SKIPPED/BLOCKED（无密钥、无可用异族模型、网络失败等）时如实标注「裸答 · 未复核」；REJECTED 时按 blockingIssues 修改后重新送审。回答界面徽标只由本轮工具结果生成，未送审即显示「裸答 · 未复核」。',
   '额度有限时可切换到只裸答模式：cn-frontier mode bare（不核验、不复核、不写回执），恢复用 cn-frontier mode guarded；会话内调用 frontier_mode 工具。',
 ].join('\n');
