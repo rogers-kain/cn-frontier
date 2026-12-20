@@ -22,7 +22,8 @@ test('bare host programs keep local helpers, branches and original statements',(
 });
 
 test('functions and arrows unwrap complete AST nodes without matching delimiters in data',()=>{
-  for (const text of [wrapped,wrapped+';', '(rows) => { '+body+' };', 'rows=>{'+body+'}',
+  for (const text of [wrapped,wrapped+';', 'function(rows) {\n'+body+'\n}', 'function(rows) {\n'+body+'\n};',
+    'function(rows) {\n'+body+'\n} // trailing', '(rows) => { '+body+' };', 'rows=>{'+body+'}',
     '(function solve(rows){'+body+'})', '/* generated */ '+wrapped+' // end']) {
     assert.deepEqual(normalize(text),{body,format:'function'});
   }
@@ -37,6 +38,7 @@ test('one JS fence or strict one-field JSON is reported as the outer format',()=
   for (const tag of ['js','javascript','JavaScript','']) {
     assert.deepEqual(normalize(fence(body,tag)),{body,format:'fence'});
     assert.deepEqual(normalize(fence(wrapped,tag)),{body,format:'fence'});
+    assert.deepEqual(normalize(fence('function(rows) {\n'+body+'\n}',tag)),{body,format:'fence'});
   }
   assert.deepEqual(normalize(JSON.stringify({body})),{body,format:'wrapped'});
   assert.deepEqual(normalize(JSON.stringify({body:wrapped})),{body,format:'wrapped'});
@@ -53,6 +55,13 @@ test('rejects extra blocks, trailing code, text, syntax recovery and ambiguous w
     'rows=>({n:1}','function solve(rows) { return {}','return {n:1,"n":2};','rows=>({n:1,["n"]:2})',
     'const s: string="text"; return {s};',
     'function solve(rows){return {};} //ok\nextra();','function solve(rows){return {}; other();}',
+    'function(rows){return {};}; extra();','function(rows){return {};} extra();','function(rows){}',
+    'function(){return {};}','function(data){return {};}',
+    'function(rows){return {};})(); return ({a:1}',
+    'function(rows){return {a:1};}).toString(); return ({a:1}',
+    'function(wrong, extra){return {};})(); return ({a:1}',
+    'function(rows){return {a:1};}; // comment',
+    'function(rows){return {};})(); return ({a:"'+'x'.repeat(8147)+'"}',
     'function solve(rows){return solve(rows)}','function solve(rows){}','return\n{}','return {n:;};',
     'const text="return {};";','// return {n:0};','Done\nreturn {};','return {n:0}; return {n:1};']);
 });

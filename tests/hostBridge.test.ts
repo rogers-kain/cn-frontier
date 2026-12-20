@@ -191,6 +191,20 @@ test('useProgram enables isolated execution for tabular service rules unless tex
   assert.equal(useProgram({...svc,fields:{text:'string'},textRules:{min:1,max:10,include:[],exclude:[]}},'auto'),false);
 });
 
+test('auto retries tabular service format errors with a fresh program instead of text guessing',async t=>{
+  const svc:AdaptiveTask={id:'sla',domain:'service',level:'moderate',question:'Check tickets.',fields:{total:'integer'},rows:[{cost:10}]};
+  const badFormat='Here is the answer: return {total:10};', valid='return {total:10};';
+  const {config,model,options,trace,requests}=setup(t,[stop(badFormat),stop(valid)]);
+  const result=await withBudget(options,()=>hostTurn(async input=>{
+    assert.equal((await connect(input).request()).status,200);
+    return completed(requests.length===1?badFormat:valid);
+  },'opencode',config,svc,model,'author',trace,'auto'));
+  assert.deepEqual(result.result,{total:10});
+  assert.equal(trace[0].programIssue,'format');
+  assert.ok(trace[1].programHash);
+  assert.ok(!JSON.stringify(requests[1]).includes('Here is the answer'));
+});
+
 test('auto retries schedule execution errors with a fresh program instead of falling back to text guessing',async t=>{
   const sched:AdaptiveTask={id:'shift',domain:'schedule',level:'moderate',question:'Pick schedule.',fields:{total:'integer'},rows:[{cost:10}]};
   const broken='if (rows.length > 0) throw new Error("boom"); return {total:0};', valid='return {total:10};';

@@ -334,7 +334,7 @@ export async function hostTurn(run:Driver,target:Target,config:Config,task:Adapt
     if(strategy!=='auto'||!trace[index]?.programRejected||!(e instanceof Block)||
       e.message!=='Host answer failed the public contract')throw e;
     const retryProgram = compact || (
-      (task.domain==='schedule'||task.domain==='decision') &&
+      (task.domain==='schedule'||task.domain==='decision'||(task.domain==='service'&&!task.textRules&&!!task.rows)) &&
       (trace[index]?.programIssue==='execution'||trace[index]?.programIssue==='format')
     );
     return oneTurn(run,target,config,task,model,role,trace,retryProgram?'execute':'balanced',keepCalls,false);

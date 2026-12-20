@@ -117,7 +117,12 @@ export function normalizeHostProgram(raw:string):Program {
       format='wrapped';
     }
     if (source.includes('```')) return reject();
-    const result=extract(source);
+    // Bare anonymous function expressions fail statement parsing, so wrap them
+    // in parens and accept only when extract() actually unwraps that function.
+    const anonymous=/^function\s*\(/u.test(source);
+    const candidate=anonymous?'('+source.replace(/;\s*$/u,'')+'\n)':source;
+    const result=extract(candidate);
+    if (anonymous && result.format!=='function') return reject();
     return {body:result.body,format:format??result.format};
   } catch { return reject(); }
 }
