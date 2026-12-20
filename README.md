@@ -24,7 +24,7 @@
 - **“‘大肥鱼’自信地说修好了，一跑全崩”** → 代码任务锁住测试基线防偷改断言，必须交真实退出码、测试命中数与文件哈希，再换**另一家底层家族**只看「需求 + 实际 diff + 测试日志」盲审。
 - **“模型装了一堆，全叫来吵架又慢又贵”** → **集各家所长，多家精挑 3 家**：配 7 家甚至更多国产模型时，路由器按 7 类专长（代码/工具/长文/抽取/核数/写作/视觉）自动挑出最合适的 **`主答 + 异源复核 + 备用裁判`**，不拖速度、不烧冤枉钱。
 - **“我就一个国产账号 / 一个聚合 Key”** → 1 个 Key（Tier 1）照样享受方言补丁 + 隔离实算 + 独立新会话自查；同一个聚合网关里只要映射不同 `family`，一样解锁真跨家族盲审（Tier 2/3）。
-- **“我不想再学第 101 个新软件”** → 提供 CLI、原生 `dsh` 桌面/无头插件、9 个 MCP Tools + 5 个 Prompts，以及 `WorkBuddy` / `OpenCode` / `Cline` / `Claude Code` / 通用导出器——**你继续用顺手的，它只在背后把关。**
+- **“我不想再学第 101 个新软件”** → 提供 CLI、原生 `dsh` 桌面/无头插件、官方 `WorkBuddy` 本地插件、10 个 MCP Tools + 5 个 Prompts，以及 `OpenCode` / `Cline` / `Claude Code` / 通用导出器——**你继续用顺手的，它只在背后把关；额度紧张时还能一键切回只裸答。**
 
 ---
 
@@ -171,12 +171,12 @@ pnpm cn-frontier bench run --mode fixture # 离线演练 15 道工程微题
 
 ## 接入已有 Harness
 
-通过**通用标准层（CLI + 9 个 MCP Tools + 5 个 MCP Prompts + Markdown Rules）+ 宿主导出器**适配现有生态：
+通过**通用标准层（CLI + 10 个 MCP Tools + 5 个 MCP Prompts + Markdown Rules）+ 宿主导出器**适配现有生态：
 
 | 宿主 | 从项目根执行 | 接入范围 |
 | --- | --- | --- |
 | **DeepSeek Harness (`dsh`)** | `node scripts/verify-dsh-host.mjs` | [桌面端 bundle、自检、回合证据检查与界面四档标注](packages/adapters/dsh-desktop/docs/DETAIL.md) · [宿主验收记录](docs/DSH_E2E_CHECKLIST.md) |
-| **WorkBuddy** | `pnpm cn-frontier compile --target workbuddy --dry-run` | [连接器、Rules、`models.json` 增量补丁](docs/WORKBUDDY.md)（默认不改用户目录） |
+| **WorkBuddy** | `node scripts/install-workbuddy-plugin.mjs --workspace <项目>` | [官方本地插件（技能 + stdio MCP）、项目绑定、自检](docs/WORKBUDDY.md)；旧版 Custom Connector / Rules / `models.json` 补丁草稿仍保留 |
 | **OpenCode** | `pnpm cn-frontier compile --target opencode --out .cn-frontier/open` | `AGENTS.md` 与 `opencode.jsonc` |
 | **Cline** | `pnpm cn-frontier compile --target cline --out .cn-frontier/cline` | `.clinerules` 与 MCP 配置 |
 | **Claude Code** | `pnpm cn-frontier compile --target claude-code --out .cn-frontier/claude` | `CLAUDE.md` 与 `.mcp.json` |
@@ -195,6 +195,10 @@ pnpm cn-frontier doctor --target dsh --probe               # 仅此命令发起 
 ```
 
 桌面端按**调用会话自己的工作区**绑定工具、提示段与回合证据检查，不再依赖宿主进程目录。回合结束时若工作区代码有变化且存在关联的 Node 测试，会自动跑一次证据检查；交付时每个回合下方标注**裸答 / 单族自查 / 跨族盲审 / 带证据哈希**（带哈希时同时标明复核等级）。离线 fixture 永远不算跨族盲审；没有证据或代码/测试已变化但未重验时按裸答显示。详见 [桌面端说明](packages/adapters/dsh-desktop/docs/DETAIL.md)。
+
+**WorkBuddy 官方本地插件**：先 `pnpm build`，在已初始化（有 `.cn-frontier.json`）的可信项目里运行 `node scripts/install-workbuddy-plugin.mjs --workspace <项目>`，再在 WorkBuddy 的插件市场里安装/启用本地插件 `cn-frontier` 并新开会话。插件自带技能、10 个 MCP 工具和单项目绑定；`cn-frontier workbuddy-bind --dir <项目> [--review-mode fixture|live]` 可切换绑定的项目或复核级别，`cn-frontier doctor --target workbuddy [--probe]` 分开报告插件注册、项目绑定、已配置 Key 与真实连通。WorkBuddy 的本地插件规范不支持 hooks 或聊天徽标插槽，所以它不能像 DSH 桌面端那样自动给每条回答盖章；交付等级由技能在调用 `frontier_delivery_stamp` 后显式写出。官方校验器、隔离目录安装与 stdio 往返已测，桌面市场安装与真实会话仍待实测，详见 [WorkBuddy 接入](docs/WORKBUDDY.md)。
+
+**额度不够时一键只裸答**：在项目里运行 `cn-frontier mode bare`（恢复用 `cn-frontier mode guarded`，查看用 `cn-frontier mode status`），或让模型调用 `frontier_mode` 工具。模式保存在项目 `.cn-frontier/mode.json`，同一项目的 DSH 与 WorkBuddy 共用；DSH 徽标显示 **裸答** 且回合末不再自动跑检查，WorkBuddy 技能直接作答；`review` / `evidence_check` / 付费 live 操作都会被拒绝，不调用模型、不跑测试、不写回执。离线计算器仍可用。`CN_FRONTIER_MODE=bare` 可只对一个进程树临时覆盖；`doctor` 会报告当前模式。裸答省掉的是核验开销，答案本身不再有核验保证。
 
 ---
 

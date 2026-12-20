@@ -5,6 +5,7 @@ import { pathToFileURL } from 'node:url';
 import { invoke, instructions, isRecord, mcpTools, validArguments } from './tools.js';
 import { redact } from '../../core/src/security.js';
 import { domains } from '../../core/src/work.js';
+import { BARE_GUIDE, currentMode } from '../../core/src/mode.js';
 
 const protocols = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 const maxFrame = 256 * 1024;
@@ -26,6 +27,9 @@ function renderPrompt(cwd: string, name: string, input: unknown) {
   if (!prompt || !isRecord(input) || Object.keys(input).some(k => k !== 'requirement')) return;
   const original = input.requirement === undefined ? '' : input.requirement;
   if (typeof original !== 'string' || original.length > (name === 'daily_work' ? 8000 : 8192)) return;
+  if (name !== 'daily_work' && currentMode(cwd) === 'bare') {
+    return { description: prompt.description, messages: [{ role: 'user', content: { type: 'text', text: BARE_GUIDE } }] };
+  }
   let text: string;
   if (name === 'daily_work') {
     text = [

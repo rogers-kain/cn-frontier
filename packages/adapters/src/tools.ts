@@ -8,7 +8,8 @@ import { repairJson } from '../../core/src/profileTools.js';
 import { review } from '../../core/src/review.js';
 import { clean, redact } from '../../core/src/security.js';
 import { checkTask } from '../../core/src/work.js';
-import { autoEvidenceCheck, deliveryStatus, DELIVERY_GUIDE } from '../../core/src/delivery.js';
+import { autoEvidenceCheck, bareStamp, deliveryStatus, DELIVERY_GUIDE } from '../../core/src/delivery.js';
+import { BARE_GUIDE, currentMode, readMode, setMode, type FrontierMode, type ModeStatus } from '../../core/src/mode.js';
 import { notice as watermark, readSnapshot } from '../../gapbench/src/trace.js';
 
 const task = { type: 'string', enum: [
@@ -36,6 +37,9 @@ export const tools = [
     risk,
   }),
   tool('frontier_delivery_stamp', 'Check whether this workspace currently has a valid evidence receipt bound to its code and tests. Reports 裸答 / 单族自查 / 跨族盲审 / 带证据哈希. Do not claim a higher level than the returned stamp.', {}),
+  tool('frontier_mode', 'Inspect or switch this workspace delivery mode. "bare" = answer directly only (no reviews, tests or evidence receipts); "guarded" = normal review workflow; "status" (default) only reports. The workspace setting applies to later turns until switched back.', {
+    mode: { type: 'string', enum: ['bare', 'guarded', 'status'] },
+  }),
   tool('frontier_list_profiles', 'List bundled family profiles and verification status.', {}),
   tool('frontier_run_bench_summary', 'Summarize a saved local benchmark. Never starts a new run.', {
     mode: { type: 'string', enum: ['fixture', 'live'] },
@@ -129,7 +133,14 @@ function configuration(cwd: string) {
 export function instructions(cwd: string, clientId: string, input: Record<string,string>) {
   const result = compile(configuration(cwd), input.client ?? clientId, input.task ?? 'code',
     input.risk ?? 'medium', input.goal === 'efficiency' ? 'efficiency' : 'quality');
-  return clean({ prompt: result.prompt + '\n\n' + DELIVERY_GUIDE, parameters: result.parameters, tuning:result.tuning, routing: routing(result.routing) });
+  if (currentMode(cwd) === 'bare') {
+    return clean({ mode: 'bare', prompt: BARE_GUIDE, parameters: result.parameters, tuning: result.tuning, routing: routing(result.routing) });
+  }
+  return clean({ mode: 'guarded', prompt: result.prompt + '\n\n' + DELIVERY_GUIDE, parameters: result.parameters, tuning:result.tuning, routing: routing(result.routing) });
+}
+
+function modeView(status: ModeStatus) {
+  return { mode: status.mode, source: status.source, envOverride: status.envOverride, detail: status.detail };
 }
 
 // Only validators and the local process own policy. In particular, model
@@ -139,6 +150,16 @@ export async function invoke(name: string, args: unknown, cwd: string, clientId:
     throw new Error('Invalid tool arguments');
   }
   switch (name) {
+    case 'frontier_mode': {
+      const target = (args.mode ?? 'status') as 'bare' | 'guarded' | 'status';
+      if (target === 'status') return clean({ ...modeView(readMode(cwd)), changed: false });
+      try {
+        const status = setMode(cwd, target as FrontierMode);
+        return clean({ ...modeView(status), changed: status.mode === target });
+      } catch (error) {
+        return clean({ changed: false, error: error instanceof Error ? error.message : 'Cannot switch mode', ...modeView(readMode(cwd)) });
+      }
+    }
     case 'frontier_calculate':
       if (redact(args.expression) !== args.expression) throw new Error('Invalid expression');
       return { value: calculate(args.expression, {calendar:true}) };
@@ -147,6 +168,9 @@ export async function invoke(name: string, args: unknown, cwd: string, clientId:
     case 'frontier_list_profiles':
       return { profiles: listProfiles().map(({family, verified, capabilities}) => ({family, verified, capabilities})) };
     case 'frontier_route_task':
+      if (currentMode(cwd) === 'bare') {
+        return clean({ mode: 'bare', label: '裸答', reviewMode: 'none', reviewRequired: false, detail: BARE_GUIDE });
+      }
       return clean(routing(route(configuration(cwd), args.task ?? 'code', args.risk ?? 'medium',
         args.goal === 'efficiency' ? 'efficiency' : 'quality')));
     case 'frontier_compile_profile':
@@ -154,6 +178,13 @@ export async function invoke(name: string, args: unknown, cwd: string, clientId:
     case 'frontier_run_bench_summary':
       return summary(cwd, args.mode ?? 'fixture');
     case 'frontier_evidence_check': {
+      try {
+        if (currentMode(cwd) === 'bare') {
+          return clean({ mode: 'bare', ran: false, reason: 'bare_mode', skipped: true, stamp: bareStamp('bare_mode') });
+        }
+      } catch {
+        return clean({ mode: 'unreadable', ran: false, reason: 'mode_unreadable', skipped: true, stamp: bareStamp('mode_unreadable') });
+      }
       assertLocal(join(cwd, '.cn-frontier.json'));
       assertLocal(join(cwd, '.cn-frontier'), true);
       assertLocal(join(cwd, '.cn-frontier', 'review.jsonl'));
@@ -162,11 +193,23 @@ export async function invoke(name: string, args: unknown, cwd: string, clientId:
       return clean({ ran: checked.ran, reason: checked.reason, stamp: checked.stamp });
     }
     case 'frontier_delivery_stamp': {
+      try {
+        if (currentMode(cwd) === 'bare') return clean({ mode: 'bare', stamp: bareStamp('bare_mode') });
+      } catch {
+        return clean({ mode: 'unreadable', stamp: bareStamp('mode_unreadable') });
+      }
       assertLocal(join(cwd, '.cn-frontier'), true);
       assertLocal(join(cwd, '.cn-frontier', 'receipts.jsonl'));
-      return clean({ stamp: deliveryStatus(cwd, { full: true }) });
+      return clean({ mode: 'guarded', stamp: deliveryStatus(cwd, { full: true }) });
     }
     case 'frontier_review_gate': {
+      try {
+        if (currentMode(cwd) === 'bare') {
+          return clean({ mode: 'bare', blocked: true, status: 'SKIPPED', reason: 'bare_mode', reviewMode: 'none', receipt: null });
+        }
+      } catch {
+        return clean({ mode: 'unreadable', blocked: true, status: 'SKIPPED', reason: 'mode_unreadable', reviewMode: 'none', receipt: null });
+      }
       const mode = process.env.CN_FRONTIER_REVIEW_MODE ?? 'fixture';
       if (mode !== 'live' && mode !== 'fixture') throw new Error('Invalid review mode');
       assertLocal(join(cwd, '.cn-frontier.json'));

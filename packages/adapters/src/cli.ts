@@ -21,7 +21,9 @@ import { HarnessDetector, hostName } from './detect.js';
 import { update, rollback, withInstalled } from './update.js';
 import { exportRules } from './exporters.js';
 import { dshDoctor } from './dshDoctor.js';
+import { bindWorkbuddyWorkspace, workbuddyDoctor, type WorkbuddyReviewMode } from './workbuddyDoctor.js';
 import * as maintenance from '../../core/src/maintenance.js';
+import { readMode, setMode, currentMode, type FrontierMode } from '../../core/src/mode.js';
 
 const help = `cn-frontier 0.4.0   ·   Node 22+   ·   defaults to offline fixture
 
@@ -31,10 +33,19 @@ const help = `cn-frontier 0.4.0   ·   Node 22+   ·   defaults to offline fixtu
   doctor --target dsh [--profile NAME] [--probe [--model ID] [--timeout-ms N]]
        Reports DSH bundle installation, configured credentials and (only with
        --probe) one minimal live chat completion. --probe may incur a small charge.
+  doctor --target workbuddy [--probe [--model ID] [--timeout-ms N]]
+       Reports the official WorkBuddy local plugin, project binding, configured
+       credentials and (only with --probe) one minimal live chat completion.
+  workbuddy-bind [--dir PROJECT] [--review-mode fixture|live]
+       Bind the official WorkBuddy plugin's stdio connector to one trusted project.
+       fixture is the default; live allows real cross-family review via that plugin.
   profile validate [--dir PATH]
   [profile] compile --target HOST [--task code] [--risk high] [--goal efficiency] [--out DIR]
        [--models-path FILE --host-version X.Y.Z --apply] [--context FILE] [--tool-json FILE --schema FILE]
   mcp
+  mode [bare|guarded|status]   Inspect or switch this workspace delivery mode.
+       bare: answer directly only — no reviews, tests or receipts. guarded: default review workflow.
+       CN_FRONTIER_MODE=bare|guarded overrides the workspace setting for one process tree.
   host-run --target workbuddy|opencode (--input TASK.json | --brief PUBLIC.txt) [--config TRUSTED.json]
        [--goal quality|efficiency] [--strategy auto|balanced|execute] [--model AUTHOR_ID] [--require-cross-family]
        [--compact-host]  WorkBuddy only. Use restricted task instructions in this session.
@@ -65,7 +76,7 @@ const bools = ['help','single','multi','aggregator','probe','no-probe','local','
 const strings = ['base-url','model','models','api-key-env','family','data-level','dir','target','client','task','goal',
   'risk','out','models-path','host-version','requirement','base','author','tests','policy','mode','concurrency',
   'sign-key','trace','readme','before','after','public-key','source','sha256','max-calls','max-budget','rounds',
-  'patch','catalog','profile','timeout-ms','max-cost','retries','context','tool-json','schema','budget-file','max-output','input','strategy','brief','rows','config','draft','runtime'];
+  'patch','catalog','profile','timeout-ms','max-cost','retries','context','tool-json','schema','budget-file','max-output','input','strategy','brief','rows','config','draft','runtime','review-mode'];
 const print = (data:unknown) => process.stdout.write(JSON.stringify(clean(data),null,2)+'\n');
 
 async function main() {
@@ -95,6 +106,36 @@ async function main() {
   };
   const op = positionals.join(' ');
   if (!op || flag('help')) { console.log(help); return; }
+  if (positionals[0] === 'mode') {
+    if (command) throw Error('Invalid mode command');
+    if (positionals.length > 2 || Object.keys(v).some(k => k !== 'help')) throw Error('Usage: cn-frontier mode [bare|guarded|status]');
+    const target = positionals[1] ?? 'status';
+    if (target !== 'bare' && target !== 'guarded' && target !== 'status') throw Error('Invalid mode (expected bare, guarded or status)');
+    if (target === 'status') {
+      print({ ...readMode(cwd), changed: false });
+    } else {
+      const status = setMode(cwd, target as FrontierMode);
+      print({ ...status, changed: status.mode === target });
+    }
+    return;
+  }
+  if (positionals[0] === 'workbuddy-bind') {
+    if (command || positionals.length > 1 || Object.keys(v).some(k => k !== 'dir' && k !== 'review-mode')) {
+      throw Error('Usage: cn-frontier workbuddy-bind [--dir PROJECT] [--review-mode fixture|live]');
+    }
+    const reviewMode = str('review-mode');
+    if (reviewMode !== undefined && reviewMode !== 'fixture' && reviewMode !== 'live') throw Error('Invalid --review-mode (expected fixture or live)');
+    const bound = bindWorkbuddyWorkspace(resolve(str('dir') ?? cwd), { reviewMode: reviewMode as WorkbuddyReviewMode | undefined });
+    print({ status: 'ok', ...bound });
+    return;
+  }
+  if (str('review-mode') !== undefined) throw Error('--review-mode is only supported for workbuddy-bind');
+  const requireGuarded = (operation: string) => {
+    if (currentMode(cwd) === 'bare') {
+      throw Error(`Bare mode is on: ${operation} is disabled. Run "cn-frontier mode guarded" to restore the review workflow.`);
+    }
+  };
+  const modeReport = () => { try { return readMode(cwd); } catch { return { mode: 'unreadable' }; } };
   if (op==='host-run') {
     const live=str('mode')==='live';
     const permitted=['input','brief','target','config','model','goal','mode','require-cross-family','strategy','compact-host',
@@ -105,6 +146,7 @@ async function main() {
     if(goal!=='quality'&&goal!=='efficiency')throw Error('Invalid --goal');
     if((str('input')!==undefined)===(str('brief')!==undefined))throw Error('Select exactly one --input or --brief');
     if(live)for(const key of ['max-budget','max-calls','runtime','config'])required(key);
+    if (live) requireGuarded('billable host-run');
     const strategy=str('strategy')??'auto';
     if(strategy!=='balanced'&&strategy!=='execute'&&strategy!=='auto')throw Error('Invalid host strategy');
     const {hostRun}=await import('./hostRun.js');
@@ -193,6 +235,7 @@ async function main() {
   if (op === 'update') {
     const options = {cwd,target,hostVersion,source:str('source'),sha256:str('sha256'),dryRun:flag('dry-run')};
     if (flag('probe')) {
+      requireGuarded('update --probe');
       if (options.dryRun) throw Error('Separate --probe from --dry-run');
       const args = budget();
       update({...options,dryRun:true}); // Authenticate the release before any billable operation.
@@ -206,6 +249,7 @@ async function main() {
   return withInstalled(cwd,locals,async () => {
     switch (op) {
       case 'init': {
+        if (flag('probe')) requireGuarded('init --probe');
         const choices = (['single','multi','aggregator'] as const).filter(flag);
         if (!choices.length && process.stdin.isTTY) {
           const rl = createInterface({input:process.stdin,output:process.stdout});
@@ -224,17 +268,29 @@ async function main() {
       case 'doctor': {
         const detected = new HarnessDetector().detect(target, hostVersion);
         if (target === 'dsh') {
+          if (flag('probe')) requireGuarded('doctor --probe');
           const report = await dshDoctor({
             cwd, profile, probe: flag('probe'), model: str('model'), timeoutMs: limits.timeoutMs ?? 30_000,
           });
           let core: Record<string, unknown>;
           try { core = { ...doctor(loadConfig(cwd)) }; }
           catch { core = { configured: false }; }
-          print({...core, host: detected, secretScan: scanProject(cwd), dsh: report});
+          print({...core, mode: modeReport(), host: detected, secretScan: scanProject(cwd), dsh: report});
           return;
         }
-        if (flag('probe')) throw Error('--probe for doctor requires --target dsh');
-        print({...doctor(loadConfig(cwd)),host:detected,secretScan:scanProject(cwd)});
+        if (target === 'workbuddy') {
+          if (flag('probe')) requireGuarded('doctor --probe');
+          const report = await workbuddyDoctor({
+            cwd, probe: flag('probe'), model: str('model'), timeoutMs: limits.timeoutMs ?? 30_000,
+          });
+          let core: Record<string, unknown>;
+          try { core = { ...doctor(loadConfig(cwd)) }; }
+          catch { core = { configured: false }; }
+          print({ ...core, mode: modeReport(), host: detected, secretScan: scanProject(cwd), workbuddy: report });
+          return;
+        }
+        if (flag('probe')) throw Error('--probe for doctor requires --target dsh or workbuddy');
+        print({...doctor(loadConfig(cwd)),mode:modeReport(),host:detected,secretScan:scanProject(cwd)});
         return;
       }
       case 'profile validate':
@@ -276,6 +332,7 @@ async function main() {
       }
       case 'mcp': return serve();
       case 'assist': {
+        if (mode === 'live') requireGuarded('live assist');
         const options = ['input','brief','mode','goal','model','timeout-ms','strategy','config','require-cross-family','draft',...budgetFlags];
         const cross=flag('require-cross-family');
         if(cross&&(goal!=='quality'||str('model')!==undefined))
@@ -349,6 +406,7 @@ async function main() {
         return;
       }
       case 'review': {
+        requireGuarded('review');
         const policy = str('policy') ?? 'auto';
         if (policy !== 'auto' && policy !== 'cross_family') throw Error('Invalid review policy');
         const result = await review({cwd,mode,policy,risk,base:str('base'),tests:str('tests')?.split(','),
@@ -358,6 +416,7 @@ async function main() {
         return;
       }
       case 'bench run': {
+        if (mode === 'live') requireGuarded('live bench');
         const dir = output ?? root;
         const s = await cumulative('bench',()=>runBench({cwd,dir,mode,task:str('task'),resume:flag('resume'),concurrency:number('concurrency'),
           signKey:str('sign-key'),...limits}));
@@ -375,8 +434,8 @@ async function main() {
         writeFileSync(file,markdown);
         print({file}); return;
       }
-      case 'watch': return print(await maintenance.watch({cwd,catalog:required('catalog'),dir:output}));
-      case 'calibrate': return print(await cumulative('calibrate',()=>maintenance.calibrate({...budget(),dir:output,rounds:number('rounds'),patch:str('patch')})));
+      case 'watch': requireGuarded('watch'); return print(await maintenance.watch({cwd,catalog:required('catalog'),dir:output}));
+      case 'calibrate': requireGuarded('calibrate'); return print(await cumulative('calibrate',()=>maintenance.calibrate({...budget(),dir:output,rounds:number('rounds'),patch:str('patch')})));
       case 'propose-update':
       case 'export-profile': {
         const options = {cwd,dir:output,profile:profile ?? required('profile')};

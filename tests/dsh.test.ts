@@ -60,7 +60,8 @@ test('DSH stays inert outside the opted-in project, registers namespaced tools a
   assert.equal(sections.length, 1);
   assert.equal(sections[0].interpolate, false);
   assert.match(rendered(sections[0]), /frontier_review_gate/);
-  assert.equal(new Set(definitions.map(t => t.name)).size, 7);
+  assert.equal(new Set(definitions.map(t => t.name)).size, 8);
+  assert(definitions.some(tool => tool.name === 'frontier_mode'));
   assert(definitions.every(tool => tool.name.startsWith('frontier_')));
   const compile = definitions.find(tool => tool.name === 'frontier_compile_profile')!;
   const review = definitions.find(tool => tool.name === 'frontier_review_gate')!;
@@ -136,8 +137,8 @@ test('DSH Desktop binds prompts and tool calls to each local session workspace',
   h.bind(sessionB, beta);
   h.bind(sessionRemote, alpha, { kind: 'ssh', authority: 'build-host' });
 
-  assert.equal(h.definitions.length, 7);
-  assert.equal(new Set(h.definitions.map(tool => tool.name)).size, 7);
+  assert.equal(h.definitions.length, 8);
+  assert.equal(new Set(h.definitions.map(tool => tool.name)).size, 8);
   assert.equal(h.sections.length, 1);
   assert.equal(typeof h.sections[0].text, 'function');
   const promptA = rendered(h.sections[0], sessionA);
@@ -301,4 +302,106 @@ test('DSH delivery hooks run evidence only for changed turns, keep unverified tu
   assert.equal(badge3.body.stamp.reviewLabel, '未复核');
   // Session B's untouched turn 1 badge stays bare after all of A's activity.
   assert.equal(request('/cn-frontier/delivery?session=session-b&turn=1').body.stamp.tier, 'bare');
+});
+
+test('DSH bare mode skips automatic review, shows 裸答 and switching back restores evidence', async t => {
+  const prior = process.env.CN_FRONTIER_TRUSTED_ROOT;
+  const priorMode = process.env.CN_FRONTIER_MODE;
+  delete process.env.CN_FRONTIER_TRUSTED_ROOT;
+  delete process.env.CN_FRONTIER_MODE;
+  const root = mkdtempSync(join(tmpdir(), 'cn-frontier-dsh-bare-'));
+  t.after(() => {
+    if (prior === undefined) delete process.env.CN_FRONTIER_TRUSTED_ROOT;
+    else process.env.CN_FRONTIER_TRUSTED_ROOT = prior;
+    if (priorMode === undefined) delete process.env.CN_FRONTIER_MODE;
+    else process.env.CN_FRONTIER_MODE = priorMode;
+    rmSync(root, { recursive: true, force: true });
+  });
+  const repo = join(root, 'repo');
+  mkdirSync(join(repo, 'src'), { recursive: true });
+  const git = (...args: string[]) => execFileSync('git', args, { cwd: repo, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+  git('init', '-q');
+  git('config', 'user.email', 'test@example.invalid');
+  git('config', 'user.name', 'cn-frontier-test');
+  writeFileSync(join(repo, '.gitignore'), '.cn-frontier/\n');
+  writeFileSync(join(repo, '.cn-frontier.json'), JSON.stringify({
+    dataLevel: 'public', models: [{ id: 'qwen3:8b', family: 'qwen', local: true, baseUrl: 'http://127.0.0.1:11434/v1' }],
+  }));
+  writeFileSync(join(repo, 'src', 'calc.js'), 'exports.add=(a,b)=>a+b;\n');
+  writeFileSync(join(repo, 'src', 'calc.test.js'),
+    "const test=require('node:test');const assert=require('node:assert/strict');const {add}=require('./calc.js');test('add',()=>assert.equal(add(2,3),5));\n");
+  git('add', '-A');
+  git('commit', '-q', '-m', 'base');
+
+  const session = { id: 'bare-session' };
+  const definitions: Parameters<Context['tools']['register']>[0][] = [];
+  const sections: Section[] = [];
+  const listeners = new Map<string, ((...args: unknown[]) => unknown)[]>();
+  const routes: { path: string; handler: (req: { url?: string; method?: string; blocked?: boolean }, res: {
+    statusCode: number; headers: Record<string, string>; setHeader: (k: string, v: string) => void; end: (body?: string) => void;
+  }) => unknown }[] = [];
+  const host = {
+    tools: { register: (tool: Parameters<Context['tools']['register']>[0]) => definitions.push(tool) },
+    systemPrompt: { section: (section: Section) => sections.push(section) } as unknown as Context['systemPrompt'],
+    workingDirectory: { get: (target: unknown) => target === session ? repo : undefined },
+    agents: { currentInitiator: () => undefined },
+    effect: (callback: () => unknown) => callback(),
+    on: (event: string, handler: (...args: never[]) => unknown) => {
+      const list = listeners.get(event) ?? [];
+      list.push(handler as (...args: unknown[]) => unknown);
+      listeners.set(event, list);
+    },
+    webServer: { register: (route: unknown) => { routes.push(route as typeof routes[number]); } },
+    connection: { requestRejection: () => undefined },
+  };
+  apply(host as unknown as Context);
+  const start = async (turn: number) => {
+    for (const handler of listeners.get('session/event') ?? []) {
+      await (handler as unknown as (s: object, e: object) => unknown)(session, { type: 'turn/start', data: { turn } });
+    }
+  };
+  const stop = async (turn: number) => {
+    for (const handler of listeners.get('agent/turn-stopping') ?? []) {
+      await (handler as unknown as (e: object) => unknown)({ agent: { session }, turn });
+    }
+  };
+  const signal = new AbortController().signal;
+  const call = async (toolName: string, args: object) => {
+    const tool = definitions.find(entry => entry.name === toolName)!;
+    return JSON.parse(await tool.execute(args, { signal, agent: { session } })) as Record<string, unknown>;
+  };
+  const badge = (turn: number) => {
+    let body = '';
+    const res = {
+      statusCode: 0, headers: {} as Record<string, string>,
+      setHeader(name: string, value: string) { this.headers[name] = value; },
+      end(chunk?: string) { body = chunk ?? ''; },
+    };
+    routes[0].handler({ url: `/cn-frontier/delivery?session=bare-session&turn=${turn}`, method: 'GET' }, res);
+    return (JSON.parse(body) as { stamp: { tier: string; label: string; reason: string } }).stamp;
+  };
+
+  await start(1);
+  appendFileSync(join(repo, 'src', 'calc.js'), '// bare change\n');
+  const switched = await call('frontier_mode', { mode: 'bare' });
+  assert.deepEqual({ mode: switched.mode, changed: switched.changed }, { mode: 'bare', changed: true });
+  assert.match(rendered(sections[0], session), /当前为「裸答」模式/);
+  const skipped = await call('frontier_evidence_check', {});
+  assert.equal(skipped.ran, false);
+  assert.equal((skipped.stamp as { tier: string }).tier, 'bare');
+  assert.equal((await call('frontier_review_gate', { requirement: 'must not run' })).status, 'SKIPPED');
+  await stop(1);
+  assert.deepEqual({ tier: badge(1).tier, label: badge(1).label, reason: badge(1).reason }, { tier: 'bare', label: '裸答', reason: 'bare_mode' });
+  assert.equal(readFileSync(join(repo, 'src', 'calc.js'), 'utf8').includes('bare change'), true);
+
+  await start(2);
+  const restored = await call('frontier_mode', { mode: 'guarded' });
+  assert.deepEqual({ mode: restored.mode, changed: restored.changed }, { mode: 'guarded', changed: true });
+  assert.match(rendered(sections[0], session), /frontier_review_gate/);
+  appendFileSync(join(repo, 'src', 'calc.js'), '// guarded change\n');
+  const checked = await call('frontier_evidence_check', {});
+  assert.equal(checked.ran, true);
+  assert.equal((checked.stamp as { tier: string }).tier, 'hashed');
+  await stop(2);
+  assert.equal(badge(2).tier, 'hashed');
 });

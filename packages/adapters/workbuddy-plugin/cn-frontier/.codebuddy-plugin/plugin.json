@@ -1,0 +1,50 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "cn-frontier",
+  "version": "0.4.0",
+  "description": "Chinese-model delivery guard: cross-family blind review, sealed evidence receipts, a bare-answer mode and explicit delivery labels for WorkBuddy.",
+  "author": {
+    "name": "rogers-kain",
+    "url": "https://github.com/rogers-kain"
+  },
+  "homepage": "https://github.com/rogers-kain/cn-frontier",
+  "repository": "https://github.com/rogers-kain/cn-frontier",
+  "license": "Apache-2.0",
+  "keywords": [
+    "review",
+    "mcp",
+    "chinese-models",
+    "evidence",
+    "workbuddy"
+  ],
+  "extensions": {
+    "ai.workbuddy": {
+      "schemaVersion": "1.0.0",
+      "display": {
+        "displayName": {
+          "zh": "CN Frontier 交付质检",
+          "en": "CN Frontier Delivery Guard"
+        },
+        "description": {
+          "zh": "为中文模型团队提供跨族复核、证据回执、裸答模式和交付等级标注。",
+          "en": "Cross-family blind review, evidence receipts, a bare-answer mode and explicit delivery labels for Chinese-model teams."
+        }
+      },
+      "connectors": [
+        {
+          "id": "cn-frontier.frontier",
+          "name": "frontier",
+          "displayName": {
+            "zh": "CN Frontier MCP",
+            "en": "CN Frontier MCP"
+          },
+          "description": {
+            "zh": "本地 stdio 连接器，提供复核、证据、路由、画像和模式工具。",
+            "en": "Local stdio connector exposing review, evidence, routing, profile and mode tools."
+          },
+          "provider": "cn-frontier"
+        }
+      ]
+    }
+  }
+}

@@ -115,15 +115,19 @@ Family identity is independent of the endpoint, alias size and key. Discovery ca
 | Host | Entry |
 | --- | --- |
 | dsh | [Official desktop bundle, per-session gates and four-level delivery badge](packages/adapters/dsh-desktop/docs/DETAIL.md); [isolated host smoke and checks](docs/DSH_E2E_CHECKLIST.md) |
-| WorkBuddy | `pnpm cn-frontier compile --target workbuddy --dry-run` |
+| WorkBuddy | official local plugin: `node scripts/install-workbuddy-plugin.mjs --workspace <project>` ([guide](docs/WORKBUDDY.md)); legacy connector/Rules/models drafts remain |
 | OpenCode, Cline, Claude Code | `pnpm cn-frontier compile --target opencode --out .cn-frontier/open` or choose `cline` or `claude-code` |
 | Generic, Cursor, Trae, Qoder | `pnpm cn-frontier compile --target generic` |
-| MCP stdio | `node dist/packages/adapters/src/cli.js mcp` exposes nine tools and five prompts |
+| MCP stdio | `node dist/packages/adapters/src/cli.js mcp` exposes ten tools and five prompts |
 | Trusted Git / CI | `cn-frontier review --mode live --base HEAD --requirement "Preserve invoice totals"` |
 
 Run `pnpm cn-frontier update --dry-run` to inspect the offline release. Drop the flag to activate a supported profile pack. Use `rollback` to restore the previous version. Unknown host majors produce drafts only.
 
 For the DSH desktop bundle, run `pnpm build`, then `dsh plugin --profile desktop add ./packages/adapters/dsh-desktop --offline --ignore-scripts`. `pnpm cn-frontier doctor --target dsh` separates installed bundle, configured keys and connectivity; only `--probe` makes one minimal live chat completion and may incur a small charge. Each completed turn is labelled 裸答 / 单族自查 / 跨族盲审 / 带证据哈希 from its bound evidence receipt; a fixture never counts as cross-family review.
+
+For WorkBuddy, run `pnpm build`, then `node scripts/install-workbuddy-plugin.mjs --workspace <project>` in a project that already has `.cn-frontier.json`. Open WorkBuddy's plugin market, install/enable the local `cn-frontier` plugin and start a new conversation. The plugin bundles a skill, ten MCP tools and a single-project binding; `cn-frontier workbuddy-bind --dir <project> [--review-mode fixture|live]` rebinds the connector and `cn-frontier doctor --target workbuddy [--probe]` reports registration, binding, configured keys and optional connectivity separately. WorkBuddy local plugins do not support hooks or chat-badge slots, so delivery labels are written by the skill from `frontier_delivery_stamp` rather than injected into every reply. The official validator, isolated-directory install and stdio round trip are tested; the desktop marketplace install and a real conversation remain pending.
+
+Bare-answer mode saves quota with `cn-frontier mode bare` (restore with `mode guarded`, inspect with `mode status`) or the `frontier_mode` tool. The setting lives in `.cn-frontier/mode.json` and is shared by DSH and WorkBuddy for that project. In bare mode the DSH badge shows 裸答 / 未复核 and the turn hook runs no checks; reviews, evidence checks and billable live operations are refused, with no model calls, tests or receipts. The offline calculator remains available. `CN_FRONTIER_MODE=bare` overrides one process tree. Bare mode removes verification overhead, not the need to check the answer yourself.
 
 Paid calls require explicit live execution or budgeted probes. Review executes trusted repository tests and can transmit a redacted diff. Use a trusted loopback deployment without cloud forwarding for confidential work. The dsh smoke uses a real host with synthetic model responses. Run `pnpm check:desktop` to audit saved desktop results offline. See [compatibility](docs/COMPATIBILITY.md) for remaining host and UI checks.
 

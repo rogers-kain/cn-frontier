@@ -6,7 +6,7 @@ DSH Desktop 是一个长驻进程，多个会话共享同一个宿主进程；`p
 
 - **每个会话一个工作区**：提示段与工具调用都用 `exec.agent.session`（缺失时回退到 `agents.currentInitiator().session`）向 `workingDirectory.get(session)` 取当前会话的本地工作区；要求绝对路径。远端执行主机（`workingDirectory.host(session)` 有值）保持 `BLOCKED`，不会把本机路径套到远端。
 - **可选白名单**：设置 `CN_FRONTIER_TRUSTED_ROOT` 后，只有真实路径相同的会话工作区才启用；不设置时，用户在桌面选择的本地工作区就是授权范围。
-- **7 个工具**：`frontier_route_task`、`frontier_compile_profile`、`frontier_review_gate`、`frontier_evidence_check`、`frontier_delivery_stamp`、`frontier_list_profiles`、`frontier_run_bench_summary`。参数校验与执行仍全部走上游 `invoke()`。
+- **8 个工具**：`frontier_route_task`、`frontier_compile_profile`、`frontier_review_gate`、`frontier_evidence_check`、`frontier_delivery_stamp`、`frontier_mode`、`frontier_list_profiles`、`frontier_run_bench_summary`。参数校验与执行仍全部走上游 `invoke()`。
 - **动态契约**：系统提示段按调用会话的工作区编译，并在末尾写明四档交付等级和“fixture 不等于 live 盲审”。无法取得工作区或配置损坏时输出 `Review is blocked.`，工具返回 `BLOCKED`。
 
 ## 自动证据检查与界面标注
@@ -27,6 +27,15 @@ DSH Desktop 是一个长驻进程，多个会话共享同一个宿主进程；`p
 | 带证据哈希 | 有封存的测试与变更证据回执；同时应说明复核等级 |
 
 读取失败、未知等级或没有回执时，客户端保守显示 `裸答 · 未复核`。客户端自己不会升级等级。`data-cn-frontier-delivery` 属性带当前等级，`title` 含完整说明。
+
+## 只裸答模式（省额度）
+
+每个项目可在 `.cn-frontier/mode.json` 保存 `guarded`（默认复核流程）或 `bare`（只直接回答）。用 `cn-frontier mode bare|guarded|status` 或会话中的 `frontier_mode` 工具切换，`CN_FRONTIER_MODE=bare|guarded` 可临时覆盖单个进程树。该设置与 WorkBuddy 共用。
+
+- `bare` 时系统提示只要求直接作答，不注入路由、复核或证据检查流程；`frontier_route_task` / `frontier_compile_profile` 返回模式说明且不编译复核契约，`frontier_review_gate` / `frontier_evidence_check` 直接拒绝（不跑测试、不调用模型、不写回执），付费 live 操作同样拒绝；离线计算器仍可用。
+- `frontier_delivery_stamp` 与界面路由始终返回 **裸答 · 未复核**（`reason: bare_mode`），即使旧代码版本留有更高等级的回执也不升级。
+- 回合末钩子检测到 bare 时不运行自动证据检查，直接记裸答；会话中调用 `frontier_mode` 切到 bare 的当轮也会以裸答覆盖本轮记录。恢复 `guarded` 后从下一轮重新按正常流程记录，旧回执是否有效仍由原有代码/测试绑定校验决定。
+- `tests/mode.test.ts` 与 `tests/dsh.test.ts` 覆盖切换、拦截、旧回执不升级与回合钩子；2026-12-21 桌面热重载后已确认 8 个工具出现且 `frontier_mode(status)` 返回 `guarded / default`，*逐回合 bare/guarded 界面状态切换未在真实桌面目测*。
 
 ## 安装与构建
 

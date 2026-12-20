@@ -3,6 +3,7 @@ import { lstatSync, readFileSync, realpathSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
 import { sha, clean, minimumEnv } from './security.js';
 import { append } from './state.js';
+import { currentMode } from './mode.js';
 
 /**
  * Delivery evidence: receipts bind a passing local/fixture check (or a live
@@ -133,6 +134,7 @@ export function receiptHash(receipt: Omit<DeliveryReceipt, 'receiptHash'> | Deli
  * complete evidence bundle. Never upgrades a fixture into a live review.
  */
 export function sealReceipt(cwd: string, result: ReviewResultLike): DeliveryReceipt | undefined {
+  try { if (currentMode(cwd) === 'bare') return undefined; } catch { return undefined; }
   if (result.status !== 'PASSED') return undefined;
   const evidence = evidenceOf(result.evidence);
   if (!evidence || evidence.tests <= 0 || evidence.exitCode !== 0 || evidence.failed !== 0 || evidence.skipped !== 0) return undefined;
@@ -250,6 +252,8 @@ const BARE_DETAILS: Record<string, string> = {
   workspace_unreadable: '无法复验回执与当前工作区。',
   invalid_mode: '回执模式无效。',
   test_set_mismatch: '回执测试集合不一致。',
+  bare_mode: '已开启只裸答模式：不运行复核、不跑测试、不生成或引用证据回执。',
+  mode_unreadable: '模式状态无法读取，已按裸答处理。',
 };
 
 export function bareStamp(reason: string): DeliveryStamp {
@@ -259,6 +263,7 @@ export function bareStamp(reason: string): DeliveryStamp {
 
 /** Convert a freshly returned review result into the stamp shown to the user. */
 export function stampForReviewResult(cwd: string, result: ReviewResultLike): DeliveryStamp {
+  try { if (currentMode(cwd) === 'bare') return bareStamp('bare_mode'); } catch { return bareStamp('mode_unreadable'); }
   if (result.status === 'PASSED' && isDict(result.receipt)) {
     const receipt = result.receipt as unknown as DeliveryReceipt;
     const verification = verifyReceipt(cwd, receipt, { full: true });
@@ -294,6 +299,9 @@ function stampFromVerified(receipt: DeliveryReceipt, verification: ReceiptVerifi
 
 /** Current delivery stamp from the newest valid receipt. Defaults to full verification. */
 export function deliveryStatus(cwd: string, options: { full?: boolean } = {}): DeliveryStamp {
+  let mode: string;
+  try { mode = currentMode(cwd); } catch { return bareStamp('mode_unreadable'); }
+  if (mode === 'bare') return bareStamp('bare_mode');
   const receipts = readReceipts(cwd);
   if (!receipts.length) return bareStamp('no_receipt');
   let lastReason = 'no_receipt';
@@ -360,6 +368,9 @@ export async function autoEvidenceCheck(
   cwd: string,
   options: { requirement?: string; risk?: 'low' | 'medium' | 'high'; force?: boolean } = {},
 ): Promise<AutoEvidenceResult> {
+  let mode: string;
+  try { mode = currentMode(cwd); } catch { return { ran: false, reason: 'mode_unreadable', stamp: bareStamp('mode_unreadable') }; }
+  if (mode === 'bare') return { ran: false, reason: 'bare_mode', stamp: bareStamp('bare_mode') };
   let root: string;
   try { root = realpathSync(cwd); } catch { return { ran: false, reason: 'not_git_workspace', stamp: bareStamp('not_git_workspace') }; }
   try {
@@ -381,6 +392,9 @@ export async function autoEvidenceCheck(
     requirement: options.requirement ?? 'Automatic post-change evidence check. Deterministic local fixture tests only; not a live cross-family review.',
   });
   const stamp = stampForReviewResult(root, result as unknown as ReviewResultLike);
+  try {
+    if (currentMode(root) === 'bare') return { ran: true, reason: 'bare_mode', stamp: bareStamp('bare_mode'), result };
+  } catch { return { ran: true, reason: 'mode_unreadable', stamp: bareStamp('mode_unreadable'), result }; }
   return { ran: true, reason: String((result as { reason?: unknown }).reason ?? ''), stamp, result };
 }
 
@@ -392,4 +406,5 @@ export const DELIVERY_GUIDE = [
   '- 带证据哈希：有效回执已绑定当前代码与测试；须同时写明复核等级（例如“带证据哈希 · 单族自查”）。',
   '代码改动后若有关联测试，运行 frontier_evidence_check 或等价 CLI 命令 evidence-check；交付前运行 frontier_delivery_stamp 或 delivery-check。',
   'fixture 是离线本地验证，不能冒充 live 跨族盲审。缺少、过期或被篡改的回执一律按裸答处理。',
+  '额度有限时可切换到只裸答模式：cn-frontier mode bare（不核验、不复核、不写回执），恢复用 cn-frontier mode guarded；会话内调用 frontier_mode 工具。',
 ].join('\n');

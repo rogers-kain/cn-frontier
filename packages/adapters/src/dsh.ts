@@ -8,6 +8,7 @@ import {
   autoEvidenceCheck, bareStamp, stampForReviewResult, workspaceFingerprint,
   type DeliveryStamp,
 } from '../../core/src/delivery.js';
+import { BARE_GUIDE, currentMode } from '../../core/src/mode.js';
 
 export const name = 'cn-frontier';
 export const inject = ['tools', 'systemPrompt'];
@@ -146,6 +147,7 @@ export function apply(ctx: Context) {
 
   function contractText(cwd: string) {
     try {
+      if (currentMode(cwd) === 'bare') return '[cn-frontier] ' + BARE_GUIDE;
       return '[cn-frontier] ' + withInstalled(cwd, readLocalProfiles(cwd), () => instructions(cwd, 'dsh', {}).prompt) +
         '\nUse frontier_review_gate before claiming completion. A fixture never certifies a live review.' +
         '\nAfter code edits with related tests, run frontier_evidence_check. Before final delivery, run frontier_delivery_stamp and state its level honestly: 裸答 / 单族自查 / 跨族盲审 / 带证据哈希. A missing or stale receipt is 裸答; never present a fixture as a cross-family review.';
@@ -174,6 +176,15 @@ export function apply(ctx: Context) {
             const stamp = tool.name === 'frontier_evidence_check' && value.stamp
               ? value.stamp : stampForReviewResult(cwd, result as unknown as Parameters<typeof stampForReviewResult>[1]);
             turnRecords.set(`${session}:${turn}`, { stamp, fingerprint: workspaceFingerprint(cwd) });
+          }
+        } else if (tool.name === 'frontier_mode' && result && typeof result === 'object') {
+          const value = result as { mode?: unknown; changed?: unknown };
+          const session = sid(exec.agent?.session);
+          const turn = currentTurn.get(session);
+          if (turn !== undefined && value.changed === true) {
+            const key = `${session}:${turn}`;
+            if (value.mode === 'bare') turnRecords.set(key, { stamp: bareStamp('bare_mode'), fingerprint: workspaceFingerprint(cwd) });
+            else if (value.mode === 'guarded') turnRecords.delete(key);
           }
         }
         return JSON.stringify(result);
@@ -218,18 +229,22 @@ export function apply(ctx: Context) {
         const cwd = sessionCwd(agent as { session?: unknown });
         if (!cwd) { stamps.set(key, bareStamp('no_workspace')); turnStart.delete(key); turnRecords.delete(key); return; }
         try {
+          let mode: 'bare' | 'guarded';
+          try { mode = currentMode(cwd); } catch { stamps.set(key, bareStamp('mode_unreadable')); return; }
+          if (mode === 'bare') { stamps.set(key, bareStamp('bare_mode')); return; }
           const endFingerprint = workspaceFingerprint(cwd);
           const start = turnStart.get(key);
           const changed = Boolean(start && start.fingerprint !== endFingerprint);
           const recorded = turnRecords.get(key);
           let stamp: DeliveryStamp;
-          if (recorded && recorded.fingerprint === endFingerprint) {
+          if (recorded && recorded.stamp.reason !== 'bare_mode' && recorded.fingerprint === endFingerprint) {
             stamp = recorded.stamp;
           } else if (changed) {
             const checked = await autoEvidenceCheck(cwd, {
               requirement: 'Automatic post-change evidence check at turn end. Fixture local tests only; not a live cross-family review.',
             });
-            stamp = checked.stamp;
+            try { stamp = currentMode(cwd) === 'bare' ? bareStamp('bare_mode') : checked.stamp; }
+            catch { stamp = bareStamp('mode_unreadable'); }
           } else {
             stamp = bareStamp('no_evidence_generated');
           }

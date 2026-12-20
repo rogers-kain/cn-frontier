@@ -51,12 +51,14 @@ Windows + DSH 0.3.0-rc.4 实测（临时 `DSH_HOME` 下的隔离 profile `smoke`
 - `dsh plugin --profile smoke add ./packages/adapters/dsh-desktop --offline --ignore-scripts` 退出 0；doctor 报 `installed.status=ok`、依赖为本地 link、`bundleListed=true`、`resolved=true`、`client=true`。
 - 用本机环境变量中的四家 Key 运行 `doctor --target dsh --profile smoke --probe --timeout-ms 45000` 退出 0：`configured.source=environment`、`configuredTier=3`、家族 `deepseek/qwen/glm/kimi`；`connected.status=ok`、`model=deepseek-flash`、`returnedModel=deepseek-flash`、`calls=1`、`latencyMs=469`。这是一笔真实最小连通性调用，**不是**跨族盲审，也不构成对所有模型或所有版号的连通保证。
 - 运行中的桌面宿主热重载本地适配后，新提示段（含四档标注与回合证据检查要求）和 7 个 `frontier_*` 工具 schema 已出现。界面徽标由 `tests/dshDesktop.test.ts` 的客户端契约测试覆盖（四档文案、未知档回退裸答、请求失败保守显示裸答），**尚未在真实界面做目视截图确认**。
+- 2026-12-21 加入只裸答模式后，再次热重载本地适配：新提示段包含「额度有限时可切换到只裸答模式：`cn-frontier mode bare`…」与恢复说明，`frontier_*` schema 增至 **8 个**（新增 `frontier_mode`）。实测调用 `frontier_mode {mode:"status"}` 返回 `{"mode":"guarded","source":"default","envOverride":null,...}`。裸答切换后本轮徽标立即变为裸答、回合末自动检查跳过、旧回执不升级，由 `tests/dsh.test.ts` / `tests/mode.test.ts` 契约测试覆盖，未在真实桌面逐状态切换复测。
 
 回合证据与标注的边界：
 
 1. `turn/start` 记录该会话工作区的指纹；`agent/turn-stopping` 若发现代码有变化且有受版本控制的关联 Node 测试，会自动跑一次离线 fixture 证据检查并写作本轮 stamp。有效回执未过期时不会重复跑测试；未改代码、无测试、被拒或不可验证时不为升级显示。
 2. 徽标读取 `GET /cn-frontier/delivery?session=<id>&turn=<n>`，只采用本轮 stamp；`裸答` 之后不会沿用上一轮等级。fixture 只可能是单族自查/带证据哈希（复核等级仍写单族自查），**跨族盲审要求真实 live 回执**。
 3. 证据检查不会拦截宿主的任意写入，也不是所有宿主的强制门禁；重要提交仍应运行显式 `frontier_review_gate` 或 CI。
+4. 额度紧张时可切只裸答：`cn-frontier mode bare`（恢复 `cn-frontier mode guarded`，查看 `cn-frontier mode status`），或在会话内调用 `frontier_mode` 工具。模式保存在项目 `.cn-frontier/mode.json`，`CN_FRONTIER_MODE=bare|guarded` 可临时覆盖。bare 时系统提示改为直接作答、不注入复核流程；`frontier_review_gate` / `frontier_evidence_check` 返回拒绝且不运行任何测试，付费 live 操作被拒，`frontier_delivery_stamp` 始终为「裸答 / 未复核」；回合末钩子不跑自动检查，直接记 `bare_mode` 裸答，切换当轮也会覆盖旧等级。离线计算器仍可用。裸答省掉核验，不代表答案正确。
 
 ## 挂载到自己的宿主
 

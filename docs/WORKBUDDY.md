@@ -1,6 +1,46 @@
 # WorkBuddy 接入
 
-适配产物包括 Custom Connector 的两个 stdio 示例、中文任务规则，以及可预览的模型合并补丁。默认不读取 WorkBuddy 的用户目录，不修改宿主配置。已在 Windows 5.13.2 随附引擎 2.185.0 中显式接入两份连接器，均注册了 9 个工具和 5 个命令。项目连接器已用 DeepSeek 和千问进行[真实核算测试](DESKTOP_HOSTS.md)。桌面界面的导入、自动发现和菜单操作尚未验证。**5.x 的模型配置仅导出草稿**。
+本页有两条接入路径：**推荐的官方本地插件**（技能 + stdio MCP 连接器，按项目绑定）和**兼容的 Custom Connector 导出器**（用户/项目两份 JSON 示例、规则与模型补丁草稿）。旧路径在 Windows 5.13.2 随附引擎 2.185.0 中实测注册了当时的 9 个工具和 5 个命令；本版新增 `frontier_mode` 后 MCP 为 10 个工具，随附引擎的整份导出复测尚未重跑。
+
+## 官方本地插件（推荐）
+
+官方插件位于 [`packages/adapters/workbuddy-plugin/cn-frontier`](../packages/adapters/workbuddy-plugin/cn-frontier/README.md)，包含 `.codebuddy-plugin/plugin.json`、`mcp.json`、技能 `skills/cn-frontier/SKILL.md`、图标、README 和启动器。安装脚本把插件、已编译的 `dist/`、`profiles/`、`presets/` 以及运行所需的生产依赖复制到 WorkBuddy 本地插件市场目录，不修改 WorkBuddy 的已安装状态。
+
+在已构建的源码根运行（项目需已有 `.cn-frontier.json`）：
+
+```sh
+pnpm build
+node scripts/install-workbuddy-plugin.mjs --workspace <项目目录> [--review-mode fixture|live]
+cn-frontier doctor --target workbuddy
+cn-frontier doctor --target workbuddy --probe
+```
+
+- 默认写入 `$WORKBUDDY_CONFIG_DIR/plugins/marketplaces/workbuddy-plugins-local/cn-frontier`（未设置时 `~/.workbuddy`），并更新该本地市场的 `.codebuddy-plugin/marketplace.json`；`WORKBUDDY_CONFIG_DIR` 可指向隔离目录。脚本只登记市场条目，不伪造 `installed_plugins.json`。
+- 安装后需在 **WorkBuddy 插件市场** 找到并安装/启用本地插件 `cn-frontier`，然后新开会话或重连连接器。桌面插件的市场安装与真实会话使用尚未实测，见下方“验证状态”。
+- WorkBuddy 以插件目录启动 MCP 进程，因此启动器不靠 `process.cwd()` 选项目：它读取 `CN_FRONTIER_WORKSPACE`（绝对路径，一次性覆盖）或 `~/.cn-frontier/workbuddy-workspace.json`（`CN_FRONTIER_HOME` 可改根目录）。换项目或复核级别用 `cn-frontier workbuddy-bind --dir <项目> [--review-mode fixture|live]`，随后重连连接器；`fixture` 是默认值，只跑本地检查，永远不算 live 跨族盲审。`live` 需要项目或其环境里已配置模型 Key，可能产生费用。
+- 插件通过同一份 `instructions()` 暴露 10 个 MCP 工具（`frontier_route_task`、`frontier_compile_profile`、`frontier_review_gate`、`frontier_evidence_check`、`frontier_delivery_stamp`、`frontier_mode`、`frontier_list_profiles`、`frontier_run_bench_summary`、`frontier_calculate`、`frontier_prepare_work`）。技能会在交付前调用 `frontier_delivery_stamp` 并写出实际等级；`fixture` 不得说成跨族盲审。
+- `doctor --target workbuddy [--probe [--model ID] [--timeout-ms N]]` 分开报告四层：**插件**（`registered` / `installedInHost` / 文件校验等）、**项目绑定**（工作区、复核模式）、**已配置 Key**（`configured_not_probed`，不发送请求）、**已真正连通**（只有显式 `--probe` 才发一次最小 chat completion，可能少量计费；不输出密钥或回复正文）。低层通过不代表高层已验。
+
+### 只裸答（省额度）
+
+```sh
+cn-frontier mode bare       # 这个项目只直接作答
+cn-frontier mode status     # 查看当前模式
+cn-frontier mode guarded    # 恢复复核流程
+```
+
+也可以让模型在 WorkBuddy 中调用 `frontier_mode` 工具切换。模式保存在项目的 `.cn-frontier/mode.json`，DSH 与 WorkBuddy 对同一项目共用：`bare` 时技能直接回答，不调用路由/复核/证据检查；`review_gate`、`evidence_check` 及付费 `live` 操作直接返回拒绝，不跑测试、不调用模型、不写回执，离线计算器仍可用；`frontier_delivery_stamp` 始终返回 **裸答 · 未复核**（旧回执不会让它升级）。`CN_FRONTIER_MODE=bare|guarded` 可覆盖单个进程树。裸答省掉的是核验开销，答案不再有核验保证。
+
+WorkBuddy 的本地插件规范只支持技能与 MCP，不支持 hooks 或聊天徽标插槽。因此这里**不会自动给每条回答加界面标签**，也不会在回合结束自动跑证据检查；等级由技能显式调用工具后写入正文。需要每回合徽标时请用 DSH 桌面端。
+
+### 验证状态（2026-12-21）
+
+- 官方插件包通过 WorkBuddy 5.13.2 自带 `skill-plugin-creator` 的 `validate_plugin.py`：valid，仅一条 warning（无 auth 的 local-process connector 需要更严格人工审查）。
+- 隔离 `WORKBUDDY_CONFIG_DIR` 中运行安装脚本成功，落盘后的插件再次通过官方校验；`doctor --target workbuddy` 显示 `installed.registered=true`、`installedInHost=false`（如实表示宿主尚未安装）、`binding.status=ok`、`configured.source=environment`、`connected.status=not_probed`。
+- `tests/workbuddyPlugin.test.ts` 通过隔离配置目录验证市场登记、绑定与启动器 MCP 握手/工具列表；`tests/mode.test.ts` 覆盖裸答切换、拦截与旧回执不升级。
+- **未验**：WorkBuddy 桌面插件市场的真实安装/启用、真实会话内的自动技能触发与界面显示；这些需要 GUI 实测，不能把随附引擎的结果当作桌面已完成。
+
+## 随附引擎与旧版导出器
 
 可用 [host-run](HOST_FINAL.md) 独立启动随附引擎，在一次性项目内完成分层复算。实测包含智谱、千问和 Kimi。此路径不会写入当前桌面会话的 models.json。默认质量模式保留完整指令，`--goal efficiency` 加默认 `auto` 在程序题自动精简。精简程序稿若因格式、执行或字段校验失败，最多再开一次完整指令会话。
 

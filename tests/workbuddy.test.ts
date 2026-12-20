@@ -159,7 +159,7 @@ test('WorkBuddy connector command reaches CLI MCP, lists tools and prompts, and 
   const connected = launch(server.cwd);
   assert.equal(connected.status, 0, connected.stderr);
   const frames = connected.stdout.trim().split('\n').map(line => JSON.parse(line));
-  assert.equal(frames[1].result.tools.length, 9);
+  assert.equal(frames[1].result.tools.length, 10);
   assert.equal(frames[2].result.prompts.length, 5);
   assert.equal(frames[3].result.structuredContent.reviewRequired, false);
   const denied = launch(dir);

@@ -4,6 +4,7 @@ export * from './engine.js';
 export * from './review.js';
 export * from './security.js';
 export * from './spend.js';
+export * from './mode.js';
 export { assist, assistBrief, prepare, prepareBrief, workGuides, type WorkPolicy } from './assist.js';
 export { checkTask, fits, type TaskInput, type Domain } from './work.js';
 export { calculate, computeFields } from './calculator.js';
