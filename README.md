@@ -22,7 +22,7 @@
 
 | **`● 模式：复核`**（25 秒 · ≈¥0.0613 · 🔵 `交付等级：跨族盲审`） | **`● 模式：只裸答`**（12 秒 · ≈¥0.0504 · ⚪ `交付等级：裸答 · 未复核`） |
 | :---: | :---: |
-| ![DSH 桌面端 复核模式 跨族盲审](https://github.com/rogers-kain/cn-frontier/releases/download/v0.4.0/dsh-mode-guarded.jpg) | ![DSH 桌面端 只裸答模式 未复核](https://github.com/rogers-kain/cn-frontier/releases/download/v0.4.0/dsh-mode-bare.jpg) |
+| ![DSH 桌面端 复核模式 跨族盲审](https://raw.githubusercontent.com/rogers-kain/cn-frontier/assets/dsh-mode-guarded.jpg) | ![DSH 桌面端 只裸答模式 未复核](https://raw.githubusercontent.com/rogers-kain/cn-frontier/assets/dsh-mode-bare.jpg) |
 
 ---
 

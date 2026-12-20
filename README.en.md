@@ -12,7 +12,7 @@ Same `DeepSeek Harness` desktop host, same `DeepSeek-V4.1-Flash High` model, sam
 
 | **`● 模式：复核`** (25s · ≈¥0.0613 · `跨族盲审`) | **`● 模式：只裸答`** (12s · ≈¥0.0504 · `裸答 · 未复核`) |
 | :---: | :---: |
-| ![DSH Desktop guarded mode cross-family review](https://github.com/rogers-kain/cn-frontier/releases/download/v0.4.0/dsh-mode-guarded.jpg) | ![DSH Desktop bare mode unreviewed](https://github.com/rogers-kain/cn-frontier/releases/download/v0.4.0/dsh-mode-bare.jpg) |
+| ![DSH Desktop guarded mode cross-family review](https://raw.githubusercontent.com/rogers-kain/cn-frontier/assets/dsh-mode-guarded.jpg) | ![DSH Desktop bare mode unreviewed](https://raw.githubusercontent.com/rogers-kain/cn-frontier/assets/dsh-mode-bare.jpg) |
 
 ## Verified highlights (0.4.0)
 
