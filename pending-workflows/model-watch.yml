@@ -1,0 +1,53 @@
+name: Review a public model inventory
+
+on:
+  workflow_dispatch:
+    inputs:
+      catalog:
+        description: "Filename of a reviewed public JSON file under catalog/ in this commit"
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm build
+      - name: Generate review candidates from checked-in data only
+        env:
+          INVENTORY: ${{ inputs.catalog }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { lstatSync } from 'node:fs'
+          import { join } from 'node:path'
+          import { watch, proposeUpdate } from './dist/packages/core/src/maintenance.js'
+          const name = process.env.INVENTORY
+          if (!/^[a-zA-Z0-9][a-zA-Z0-9._-]*\.json$/.test(name) || !lstatSync('catalog').isDirectory()) {
+            throw Error('Expected a reviewed filename under catalog/')
+          }
+          const cwd = process.cwd()
+          const dir = join(process.env.RUNNER_TEMP, 'review')
+          const { drafts } = await watch({ cwd, catalog: join('catalog', name), dir })
+          for (const draft of drafts) {
+            await proposeUpdate({ cwd, profile: join(dir, draft.file), dir: join(dir, 'bundles', draft.file.slice(0, -5)) })
+          }
+          NODE
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: review-only-model-drafts
+          path: ${{ runner.temp }}/review/
+          if-no-files-found: error
+          retention-days: 7
