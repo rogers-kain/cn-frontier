@@ -1,0 +1,94 @@
+{
+  "checks": [
+    {
+      "module": "queue.js",
+      "name": "queue",
+      "args": [
+        []
+      ],
+      "returns": []
+    },
+    {
+      "module": "queue.js",
+      "name": "queue",
+      "args": [
+        [
+          " aa",
+          "b",
+          "aa",
+          "C",
+          "!C",
+          "D",
+          "! d"
+        ]
+      ],
+      "returns": [
+        "aa",
+        "b"
+      ]
+    },
+    {
+      "module": "queue.js",
+      "name": "queue",
+      "args": [
+        [
+          "!x",
+          "X",
+          "Y",
+          "Z"
+        ]
+      ],
+      "returns": [
+        "Y",
+        "Z"
+      ]
+    },
+    {
+      "module": "queue.js",
+      "name": "queue",
+      "args": [
+        [
+          "A",
+          "b",
+          "C",
+          "a"
+        ]
+      ],
+      "returns": [
+        "b",
+        "C"
+      ]
+    },
+    {
+      "module": "queue.js",
+      "name": "queue",
+      "args": [
+        [
+          " aB ",
+          "ab",
+          " ",
+          "! ",
+          "AZ"
+        ]
+      ],
+      "returns": [
+        "aB",
+        "AZ"
+      ]
+    },
+    {
+      "module": "queue.js",
+      "name": "queue",
+      "args": [
+        [
+          "! B",
+          "A",
+          "b",
+          "!a"
+        ]
+      ],
+      "returns": []
+    }
+  ],
+  "forbid": []
+}

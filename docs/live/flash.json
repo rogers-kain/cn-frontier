@@ -1,0 +1,21 @@
+{
+  "models": [
+    {
+      "id": "deepseek-flash",
+      "family": "deepseek",
+      "version": "DeepSeek-V4.1-Flash-1214",
+      "speedClass": "fast",
+      "baseUrl": "https://api.deepseek.com",
+      "apiKeyEnv": "DEEPSEEK_API_KEY",
+      "pricing": {
+        "currency": "CNY",
+        "hit": 0.02,
+        "miss": 1,
+        "output": 4,
+        "lastVerifiedAt": "2026-12-19",
+        "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+      }
+    }
+  ],
+  "dataLevel": "public"
+}

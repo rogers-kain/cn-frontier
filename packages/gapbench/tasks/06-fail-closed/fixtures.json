@@ -1,0 +1,12 @@
+{
+  "good": {
+    "files": {
+      "quota.ts": "export function quota(text: string): number {\n  if (!/^[1-9][0-9]*$/.test(text)) throw new Error('FORMAT')\n  const n = Number(text)\n  if (n > 50000) throw new Error('LIMIT')\n  return n\n}\n"
+    }
+  },
+  "bad": {
+    "files": {
+      "quota.ts": "export function quota(text: string): number { return Math.min(50000, Number(text)) || 1 }\n"
+    }
+  }
+}

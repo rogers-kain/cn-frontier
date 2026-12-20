@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 284" width="960" height="284" role="img" font-family="system-ui, sans-serif">
+<title>未通过任务  /  按原因分布 · LIVE  /  2026-12-19T20:27:29.684Z</title>
+<rect width="960" height="284" rx="18" fill="#f7fafc"/>
+<text x="36" y="38" text-anchor="start" font-size="14" fill="#006a59" font-weight="700">CN-FRONTIER   /   GAPBENCH</text>
+<text x="924" y="38" text-anchor="end" font-size="15" fill="#006a59" font-weight="700">LIVE  /  2026-12-19T20:27:29.684Z</text>
+<text x="36" y="84" text-anchor="start" font-size="27" fill="#102539" font-weight="700">未通过任务  /  按原因分布</text><text x="924" y="82" text-anchor="end" font-size="14" fill="#49637a" font-weight="650">跨家族盲审 · reviewMode: cross_family</text><text x="36" y="136" text-anchor="start" font-size="15" fill="#102539" font-weight="500">schema_error: correct_json</text><rect x="438" y="122" width="420" height="15" rx="5" fill="#9f421f"/><text x="920" y="136" text-anchor="end" font-size="15" fill="#102539" font-weight="500">12</text><text x="36" y="172" text-anchor="start" font-size="15" fill="#102539" font-weight="500">assertion_failed</text><rect x="438" y="158" width="140" height="15" rx="5" fill="#9f421f"/><text x="920" y="172" text-anchor="end" font-size="15" fill="#102539" font-weight="500">4</text>
+<line x1="36" y1="234" x2="924" y2="234" stroke="#d6e1ea"/><text x="36" y="265" text-anchor="start" font-size="13" fill="#49637a" font-weight="500">SHA-256   e31ae83c89fe5d304fc3</text>
+<text x="924" y="265" text-anchor="end" font-size="13" fill="#49637a" font-weight="500">通过率分母包含拒绝与阻塞的任务</text>
+</svg>

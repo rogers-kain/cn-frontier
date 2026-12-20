@@ -1,0 +1,15 @@
+{
+  "id": "schedule",
+  "domain": "schedule",
+  "level": "moderate",
+  "question": "工厂用电排程。A 至 F 六项作业必须各做一次，开始时段 t 为整数，范围 lo 至 hi（含两端），连续占用 t 至 t+len-1，各占用时段用电均为 kw。时段 0 至 7 的并发用电上限依次为 [5,5,4,6,5,4,5,5]，每单位用电价格依次为 [2,1,3,4,2,1,3,2]。D 只能在 A 完成后开始，允许紧接。B 与 E 共用设备，两者之间至少空一个完整时段，先后不限。其余可并行。先最小化总电费，相同再取 A 至 F 开始向量字典序最小的方案。返回该向量 starts、每时段总用电数组 load、最低电费 cost 和达到最低电费的不同开始向量总数 ties。",
+  "fields": {"starts":"integer[]","load":"integer[]","cost":"integer","ties":"integer"},
+  "rows": [
+    {"id":"A","lo":0,"hi":2,"len":2,"kw":3},
+    {"id":"B","lo":1,"hi":4,"len":2,"kw":2},
+    {"id":"C","lo":0,"hi":4,"len":2,"kw":2},
+    {"id":"D","lo":3,"hi":6,"len":2,"kw":3},
+    {"id":"E","lo":2,"hi":6,"len":2,"kw":2},
+    {"id":"F","lo":3,"hi":5,"len":2,"kw":1}
+  ]
+}

@@ -1,0 +1,271 @@
+{
+  "result": {
+    "qwen-2048": {
+      "total": 10,
+      "correct": 10,
+      "stages": [
+        0,
+        0,
+        3,
+        3,
+        4
+      ],
+      "calls": 25,
+      "input": 30462,
+      "output": 31702,
+      "ms": 353592,
+      "clipped": 0,
+      "low": 1.08672,
+      "high": 1.25568,
+      "errors": 0,
+      "hidden": [],
+      "misses": [],
+      "tracks": {
+        "code": [
+          4,
+          4
+        ],
+        "desk": [
+          2,
+          2
+        ],
+        "ops": [
+          4,
+          4
+        ]
+      }
+    },
+    "flash-low": {
+      "total": 4,
+      "correct": 3,
+      "stages": [
+        0,
+        0,
+        0,
+        1,
+        2
+      ],
+      "calls": 14,
+      "input": 15490,
+      "output": 54985,
+      "ms": 216186,
+      "clipped": 2,
+      "low": 0.23154135999999995,
+      "high": 0.23154135999999995,
+      "errors": 1,
+      "hidden": [],
+      "misses": [
+        "confirm-js-a"
+      ]
+    },
+    "flash-off": {
+      "total": 10,
+      "correct": 6,
+      "stages": [
+        0,
+        0,
+        2,
+        2,
+        2
+      ],
+      "calls": 37,
+      "input": 47292,
+      "output": 74559,
+      "ms": 279563,
+      "clipped": 3,
+      "low": 0.33172959999999985,
+      "high": 0.33172959999999985,
+      "errors": 4,
+      "hidden": [],
+      "misses": [
+        "confirm-js-a",
+        "confirm-js-b",
+        "confirm-js-c",
+        "confirm-js-d"
+      ],
+      "tracks": {
+        "code": [
+          0,
+          4
+        ],
+        "desk": [
+          2,
+          2
+        ],
+        "ops": [
+          4,
+          4
+        ]
+      }
+    },
+    "qwen-2048-repeat": {
+      "total": 4,
+      "correct": 3,
+      "stages": [
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "calls": 9,
+      "input": 12543,
+      "output": 15401,
+      "ms": 181168,
+      "clipped": 0,
+      "low": 0.53626,
+      "high": 0.58746,
+      "errors": 0,
+      "hidden": [],
+      "misses": [
+        "confirm-work-f"
+      ]
+    },
+    "flash-low-repeat": {
+      "total": 2,
+      "correct": 1,
+      "stages": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "calls": 6,
+      "input": 4961,
+      "output": 27685,
+      "ms": 117039,
+      "clipped": 3,
+      "low": 0.11281588000000002,
+      "high": 0.11281588000000002,
+      "errors": 1,
+      "hidden": [],
+      "misses": [
+        "confirm-js-c"
+      ]
+    },
+    "flash-profile-code": {
+      "total": 4,
+      "correct": 3,
+      "stages": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "calls": 10,
+      "input": 12626,
+      "output": 19588,
+      "ms": 78687,
+      "clipped": 1,
+      "low": 0.090978,
+      "high": 0.090978,
+      "errors": 1,
+      "hidden": [],
+      "misses": [
+        "confirm-js-c"
+      ]
+    },
+    "flash-off-code": {
+      "total": 4,
+      "correct": 0,
+      "stages": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "calls": 15,
+      "input": 20641,
+      "output": 49119,
+      "ms": 183070,
+      "clipped": 3,
+      "low": 0.21235027999999997,
+      "high": 0.21235027999999997,
+      "errors": 4,
+      "hidden": [],
+      "misses": [
+        "confirm-js-a",
+        "confirm-js-b",
+        "confirm-js-c",
+        "confirm-js-d"
+      ]
+    },
+    "flash-profile-officeAndOps": {
+      "total": 6,
+      "correct": 5,
+      "stages": [
+        0,
+        0,
+        2,
+        1,
+        2
+      ],
+      "calls": 15,
+      "input": 20359,
+      "output": 33556,
+      "ms": 154460,
+      "clipped": 1,
+      "low": 0.15408123999999998,
+      "high": 0.15408123999999998,
+      "errors": 0,
+      "hidden": [],
+      "misses": [
+        "confirm-work-c"
+      ]
+    },
+    "flash-off-officeAndOps": {
+      "total": 6,
+      "correct": 6,
+      "stages": [
+        0,
+        0,
+        2,
+        2,
+        2
+      ],
+      "calls": 22,
+      "input": 26651,
+      "output": 25440,
+      "ms": 96493,
+      "clipped": 0,
+      "low": 0.11937932000000002,
+      "high": 0.11937932000000002,
+      "errors": 0,
+      "hidden": [],
+      "misses": []
+    }
+  },
+  "totals": {
+    "total": 30,
+    "correct": 23,
+    "stages": [
+      0,
+      0,
+      5,
+      6,
+      12
+    ],
+    "calls": 91,
+    "input": 110748,
+    "output": 204332,
+    "ms": 1147548,
+    "clipped": 8,
+    "low": 2.299066840000001,
+    "high": 2.519226840000001,
+    "errors": 6,
+    "hidden": [],
+    "misses": [
+      "confirm-js-a",
+      "confirm-js-a",
+      "confirm-js-b",
+      "confirm-js-c",
+      "confirm-js-d",
+      "confirm-work-f",
+      "confirm-js-c"
+    ]
+  },
+  "held": 68.361884
+}

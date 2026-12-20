@@ -1,0 +1,11 @@
+{
+  "id": "store-stock",
+  "domain": "tables",
+  "level": "moderate",
+  "question": "各仓每箱 24 件。合计所有到货，扣除不合格和预留件，得可发货件数 available。改装成每箱 16 件，给出最多的整箱数 boxes 与余件数 loose。",
+  "fields": { "available": "integer", "boxes": "integer", "loose": "integer" },
+  "rows": [
+    { "site": "甲", "cartons": 32, "damaged": 5, "reserved": 40 },
+    { "site": "乙", "cartons": 18, "damaged": 2, "reserved": 50 }
+  ]
+}

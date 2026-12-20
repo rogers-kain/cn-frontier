@@ -1,0 +1,12 @@
+{
+  "good": {
+    "files": {
+      "queue.ts": "export function queue(rows: readonly string[]): string[] {\n  const active = new Map<string, string>(), voided = new Set<string>()\n  for (const row of rows) {\n    const value = row.trim(), key = value.toLowerCase()\n    if (key.startsWith('!')) voided.add(key.slice(1).trim())\n    else if (key && !active.has(key)) active.set(key, value)\n  }\n  for (const key of voided) active.delete(key)\n  return [...active.values()].slice(-2)\n}\n"
+    }
+  },
+  "bad": {
+    "files": {
+      "queue.ts": "export function queue(rows: readonly string[]): string[] { return [...new Set(rows.map(r=>r.trim()).filter(r=>r && !r.startsWith('!')))].slice(-2) }"
+    }
+  }
+}

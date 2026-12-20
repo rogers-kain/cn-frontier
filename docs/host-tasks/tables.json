@@ -1,0 +1,76 @@
+{
+  "id": "tables",
+  "domain": "tables",
+  "level": "moderate",
+  "question": "附表每行是订单快照。每个 order 只保留最大 rev 的一行，完全相同的重复记录只算一次；再剔除 state 为 void 的订单。按最终快照的 shop 汇总 cents，允许负值。只列有有效订单的店铺，按总额降序，同额按店号字母升序。返回店号 shops、对应总额 amounts（分）和有效订单总数 count。",
+  "fields": {
+    "shops": "string[]",
+    "amounts": "integer[]",
+    "count": "integer"
+  },
+  "rows": [
+    {
+      "order": "K1",
+      "rev": 2,
+      "shop": "B",
+      "state": "ok",
+      "cents": 435
+    },
+    {
+      "order": "K2",
+      "rev": 1,
+      "shop": "A",
+      "state": "ok",
+      "cents": 900
+    },
+    {
+      "order": "K1",
+      "rev": 1,
+      "shop": "A",
+      "state": "ok",
+      "cents": 850
+    },
+    {
+      "order": "K3",
+      "rev": 3,
+      "shop": "C",
+      "state": "void",
+      "cents": 2100
+    },
+    {
+      "order": "K4",
+      "rev": 1,
+      "shop": "B",
+      "state": "ok",
+      "cents": 510
+    },
+    {
+      "order": "K2",
+      "rev": 1,
+      "shop": "A",
+      "state": "ok",
+      "cents": 900
+    },
+    {
+      "order": "K3",
+      "rev": 2,
+      "shop": "C",
+      "state": "ok",
+      "cents": 2100
+    },
+    {
+      "order": "K5",
+      "rev": 1,
+      "shop": "B",
+      "state": "ok",
+      "cents": -45
+    },
+    {
+      "order": "K6",
+      "rev": 1,
+      "shop": "D",
+      "state": "ok",
+      "cents": 925
+    }
+  ]
+}

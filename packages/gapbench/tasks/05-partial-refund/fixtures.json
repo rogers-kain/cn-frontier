@@ -1,0 +1,12 @@
+{
+  "good": {
+    "files": {
+      "refund.ts": "export function refund(total: number, units: number, before: number, count: number): number {\n  const accrued = (unitsReturned: number) => Math.floor(total * unitsReturned / units)\n  return accrued(before + count) - accrued(before)\n}\n"
+    }
+  },
+  "bad": {
+    "files": {
+      "refund.ts": "export function refund(total: number, units: number, before: number, count: number): number { return 34 }\n"
+    }
+  }
+}

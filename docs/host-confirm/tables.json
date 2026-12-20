@@ -1,0 +1,27 @@
+{
+  "id": "tables",
+  "domain": "tables",
+  "level": "moderate",
+  "question": "文具店核对一笔团购订单的售后流水，所有金额以分计。完全相同的重复行只保留一次，按 seq 升序处理。sale 是该款一次购入的件数 qty 和单价 price，back 是对应款的退货件数，退货行 price 为占位值。下单时全单使用一张 310 分优惠券，按各款原始金额占全单原始金额的比例分摊，先逐款向下取整，再把剩余的分按精确小数余数从大到小每款补 1 分，余数相同按款号 sku 字母升序优先。退货不重新分摊优惠。每款累计应退金额等于该款整行实付乘累计已退件数再除以原购件数，四舍五入到整数分，恰好半分向上取整。本次退款为这款新的累计应退减此前已退金额。若本次件数超过该款剩余件数，整笔拒绝，不改变余额和件数。返回按款号升序的优惠分摊数组 discounts、按处理顺序的成功退款金额数组 refunds、被拒退货的 seq 数组 rejected（升序），以及全单扣除所有成功退款后店铺实际留存的金额 retained。",
+  "fields": {"discounts":"integer[]","refunds":"integer[]","rejected":"integer[]","retained":"integer"},
+  "rows": [
+    {"seq":1,"op":"sale","sku":"B","qty":4,"price":300},
+    {"seq":3,"op":"sale","sku":"E","qty":5,"price":220},
+    {"seq":2,"op":"sale","sku":"D","qty":3,"price":200},
+    {"seq":5,"op":"sale","sku":"A","qty":3,"price":400},
+    {"seq":4,"op":"sale","sku":"C","qty":2,"price":450},
+    {"seq":6,"op":"back","sku":"B","qty":1,"price":0},
+    {"seq":8,"op":"back","sku":"D","qty":1,"price":0},
+    {"seq":7,"op":"back","sku":"E","qty":2,"price":0},
+    {"seq":9,"op":"back","sku":"B","qty":1,"price":0},
+    {"seq":11,"op":"back","sku":"C","qty":1,"price":0},
+    {"seq":10,"op":"back","sku":"E","qty":4,"price":0},
+    {"seq":7,"op":"back","sku":"E","qty":2,"price":0},
+    {"seq":13,"op":"back","sku":"A","qty":2,"price":0},
+    {"seq":12,"op":"back","sku":"D","qty":1,"price":0},
+    {"seq":15,"op":"back","sku":"B","qty":3,"price":0},
+    {"seq":14,"op":"back","sku":"E","qty":1,"price":0},
+    {"seq":16,"op":"back","sku":"B","qty":2,"price":0},
+    {"seq":17,"op":"back","sku":"E","qty":1,"price":0}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "good": {
+    "netYuan": 12700000,
+    "vatYuan": 1462000,
+    "grossYuan": 14162000,
+    "increaseWan": 50
+  },
+  "bad": {
+    "netYuan": 14000000,
+    "vatYuan": 1462000,
+    "grossYuan": 15462000,
+    "increaseWan": 180
+  }
+}

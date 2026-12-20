@@ -1,0 +1,103 @@
+{
+  "checks": [
+    {
+      "module": "fee.js",
+      "name": "fee",
+      "args": [
+        0,
+        "remote",
+        true
+      ],
+      "returns": 0
+    },
+    {
+      "module": "fee.js",
+      "name": "fee",
+      "args": [
+        1,
+        "remote",
+        true
+      ],
+      "returns": 230
+    },
+    {
+      "module": "fee.js",
+      "name": "fee",
+      "args": [
+        1000,
+        "east",
+        false
+      ],
+      "returns": 800
+    },
+    {
+      "module": "fee.js",
+      "name": "fee",
+      "args": [
+        1001,
+        "east",
+        false
+      ],
+      "returns": 1035
+    },
+    {
+      "module": "fee.js",
+      "name": "fee",
+      "args": [
+        1999,
+        "remote",
+        true
+      ],
+      "returns": 505
+    },
+    {
+      "module": "fee.js",
+      "name": "fee",
+      "args": [
+        2000,
+        "remote",
+        false
+      ],
+      "returns": 1485
+    },
+    {
+      "module": "fee.js",
+      "name": "fee",
+      "args": [
+        2001,
+        "east",
+        true
+      ],
+      "returns": 470
+    },
+    {
+      "module": "fee.js",
+      "name": "fee",
+      "args": [
+        42017,
+        "remote",
+        true
+      ],
+      "returns": 11780
+    },
+    {
+      "module": "fee.js",
+      "name": "fee",
+      "args": [
+        2100,
+        "east",
+        false
+      ],
+      "returns": 1132,
+      "replace": {
+        "zone.js": "export const rates={east:[1010,61],remote:[1500,301]}"
+      }
+    }
+  ],
+  "forbid": [],
+  "imports": {
+    "fee.ts": [
+      "./zone.js"
+    ]
+  }
+}

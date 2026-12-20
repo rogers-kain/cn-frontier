@@ -1,0 +1,29 @@
+{
+  "id": "tables",
+  "domain": "tables",
+  "level": "moderate",
+  "question": "区域奖金结算。每行都是独立流水，按门店 shop 汇总已结算（ok 为 1）金额 amount，负数为退款。各店净额若为负则按零计。净额前 200 元部分按 3%、超出部分按 7% 折算积分，每店两段合计后向下取整一次。把 100 元奖金按各店积分比例分成整元，先给每店其精确份额的整数部分，再按小数余数从大到小依次各补 1 元，直至分完。余数相同的按店号字母升序优先。按 A 至 F 顺序返回净额数组 net、积分数组 points、最终奖金数组 award，以及实际补发顺序的店号数组 extra。",
+  "fields": {"net":"integer[]","points":"integer[]","award":"integer[]","extra":"string[]"},
+  "rows": [
+    {"shop":"B","amount":235,"ok":1},
+    {"shop":"C","amount":135,"ok":1},
+    {"shop":"E","amount":180,"ok":1},
+    {"shop":"D","amount":200,"ok":1},
+    {"shop":"A","amount":240,"ok":1},
+    {"shop":"C","amount":120,"ok":1},
+    {"shop":"F","amount":45,"ok":1},
+    {"shop":"B","amount":90,"ok":1},
+    {"shop":"E","amount":84,"ok":1},
+    {"shop":"A","amount":112,"ok":1},
+    {"shop":"B","amount":-37,"ok":1},
+    {"shop":"F","amount":-65,"ok":1},
+    {"shop":"D","amount":53,"ok":1},
+    {"shop":"E","amount":-55,"ok":1},
+    {"shop":"A","amount":-12,"ok":1},
+    {"shop":"C","amount":-55,"ok":1},
+    {"shop":"D","amount":-3,"ok":1},
+    {"shop":"C","amount":60,"ok":0},
+    {"shop":"E","amount":-80,"ok":0},
+    {"shop":"F","amount":100,"ok":0}
+  ]
+}

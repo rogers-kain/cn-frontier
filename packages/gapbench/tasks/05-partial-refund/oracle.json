@@ -1,0 +1,104 @@
+{
+  "checks": [
+    {
+      "module": "refund.js",
+      "name": "refund",
+      "args": [
+        100,
+        3,
+        2,
+        1
+      ],
+      "returns": 34
+    },
+    {
+      "module": "refund.js",
+      "name": "refund",
+      "args": [
+        100,
+        3,
+        0,
+        1
+      ],
+      "returns": 33
+    },
+    {
+      "module": "refund.js",
+      "name": "refund",
+      "args": [
+        1727,
+        13,
+        5,
+        3
+      ],
+      "returns": 398
+    },
+    {
+      "module": "refund.js",
+      "name": "refund",
+      "args": [
+        7,
+        9,
+        0,
+        1
+      ],
+      "returns": 0
+    },
+    {
+      "module": "refund.js",
+      "name": "refund",
+      "args": [
+        7,
+        9,
+        4,
+        0
+      ],
+      "returns": 0
+    },
+    {
+      "module": "refund.js",
+      "name": "refund",
+      "args": [
+        99991,
+        17,
+        3,
+        14
+      ],
+      "returns": 82346
+    },
+    {
+      "module": "refund.js",
+      "name": "refund",
+      "args": [
+        100,
+        3,
+        1,
+        2
+      ],
+      "returns": 67
+    },
+    {
+      "module": "refund.js",
+      "name": "refund",
+      "args": [
+        3,
+        4,
+        2,
+        1
+      ],
+      "returns": 1
+    },
+    {
+      "module": "refund.js",
+      "name": "refund",
+      "args": [
+        11111,
+        2,
+        1,
+        1
+      ],
+      "returns": 5556
+    }
+  ],
+  "forbid": []
+}

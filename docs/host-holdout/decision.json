@@ -1,0 +1,16 @@
+{
+  "id": "decision",
+  "domain": "decision",
+  "level": "moderate",
+  "question": "流动诊所装车，A 至 G 各型物资可带 0 至 max 件，总重量 kg 不超过 25，总体积 vol 不超过 21。冷藏品 B 和 F 合计最多 2 件。每件 F 都需配一件 A，即 F 数量不超过 A。C 和 G 不能同时带。价值为各件 value 之和，另每配成一对 B 和 D 加 5 分，配对数取两者数量的较小值。只要带了 E，就需额外加一个重 2、体积 1 的保护箱，箱子不计分。先最大化价值，再最小化总重量，最后选 A 至 G 数量向量字典序最小者。返回该向量 counts、价值 score、含箱总重 weight、含箱总体积 volume、仅满足第一优化目标的不同可行向量数 ties（在比较重量前统计）。",
+  "fields": {"counts":"integer[]","score":"integer","weight":"integer","volume":"integer","ties":"integer"},
+  "rows": [
+    {"id":"A","max":3,"kg":3,"vol":2,"value":5},
+    {"id":"B","max":2,"kg":4,"vol":3,"value":9},
+    {"id":"C","max":2,"kg":5,"vol":3,"value":10},
+    {"id":"D","max":3,"kg":3,"vol":4,"value":6},
+    {"id":"E","max":2,"kg":4,"vol":2,"value":10},
+    {"id":"F","max":2,"kg":2,"vol":3,"value":7},
+    {"id":"G","max":2,"kg":3,"vol":4,"value":8}
+  ]
+}

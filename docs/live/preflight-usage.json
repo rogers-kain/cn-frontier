@@ -1,0 +1,114 @@
+[
+  {
+    "phase": "pilot1",
+    "model": "deepseek-v4-pro",
+    "calls": 1,
+    "hit": 0,
+    "miss": 36,
+    "output": 128
+  },
+  {
+    "phase": "pilot1",
+    "model": "qwen4-max",
+    "calls": 1,
+    "hit": 0,
+    "miss": 61,
+    "output": 10
+  },
+  {
+    "phase": "pilot1",
+    "model": "glm-5.4",
+    "calls": 1,
+    "hit": 0,
+    "miss": 43,
+    "output": 19
+  },
+  {
+    "phase": "pilot1",
+    "model": "kimi-k3.1-pro",
+    "calls": 1,
+    "hit": 0,
+    "miss": 129,
+    "output": 66
+  },
+  {
+    "phase": "pilot2",
+    "model": "kimi-k3.1-pro",
+    "calls": 1,
+    "hit": 0,
+    "miss": 129,
+    "output": 41
+  },
+  {
+    "phase": "probe1",
+    "model": "deepseek-v4-pro",
+    "calls": 4,
+    "hit": 0,
+    "miss": 280,
+    "output": 88
+  },
+  {
+    "phase": "probe1",
+    "model": "qwen4-max",
+    "calls": 4,
+    "hit": 0,
+    "miss": 384,
+    "output": 98
+  },
+  {
+    "phase": "probe1",
+    "model": "glm-5.4",
+    "calls": 4,
+    "hit": 0,
+    "miss": 300,
+    "output": 229
+  },
+  {
+    "phase": "probe1",
+    "model": "kimi-k3.1-pro",
+    "calls": 4,
+    "hit": 0,
+    "miss": 644,
+    "output": 622
+  },
+  {
+    "phase": "calibration1",
+    "model": "deepseek-v4-pro",
+    "calls": 1,
+    "hit": 0,
+    "miss": 70,
+    "output": 256
+  },
+  {
+    "phase": "calibration1",
+    "model": "qwen4-max",
+    "calls": 8,
+    "hit": 0,
+    "miss": 850,
+    "output": 251
+  },
+  {
+    "phase": "calibration1",
+    "model": "glm-5.4",
+    "calls": 8,
+    "hit": 0,
+    "miss": 666,
+    "output": 316
+  },
+  {
+    "phase": "calibration1",
+    "model": "kimi-k3.1-pro",
+    "calls": 8,
+    "hit": 0,
+    "miss": 1338,
+    "output": 1005
+  },
+  {
+    "phase": "calibration2",
+    "model": "deepseek-v4-pro",
+    "calls": 8,
+    "hit": 0,
+    "miss": 616,
+    "output": 1832
+  }
+]

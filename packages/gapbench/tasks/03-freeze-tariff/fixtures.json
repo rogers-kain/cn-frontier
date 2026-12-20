@@ -1,0 +1,13 @@
+{
+  "good": {
+    "files": {
+      "fee.ts": "import { rates } from './zone.js'\nexport function fee(grams: number, zone: keyof typeof rates, corporate: boolean): number {\n  if (grams === 0) return 0\n  const [base, step] = rates[zone]\n  return (corporate ? 0 : base) + (Math.ceil(grams / 1000) - 1) * step + (zone === 'remote' ? 230 : 0)\n}\n"
+    }
+  },
+  "bad": {
+    "files": {
+      "zone.ts": "export const rates = { east: [800, 235], remote: [1210, 275] } as const\n",
+      "fee.ts": "export function fee() { return 0 }"
+    }
+  }
+}

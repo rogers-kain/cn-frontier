@@ -1,0 +1,26 @@
+{
+  "id": "logic",
+  "domain": "logic",
+  "level": "moderate",
+  "question": "按分钟 t 升序重放积分流水，同分钟按流水号 id 升序。初始为零。每笔交易前，先清除所有到期分钟 end 不大于当前 t 的批次，剩余积分计入过期总数。正数 delta 是新批次，批号为 id。负数是消费，忽略其 end。若可用总额不足则整笔拒绝，不扣任何积分，过期清除仍生效。否则优先用最早到期的批次，同到期先用小批号，可跨批次扣减。最后一笔处理完即停止。返回按执行顺序的拒绝流水号 rejected、每笔成功消费最后扣到的批号 last（按消费顺序）、过期总数 expired 和余额 balance。",
+  "fields": {"rejected":"integer[]","last":"integer[]","expired":"integer","balance":"integer"},
+  "rows": [
+    {"id":1,"t":1,"delta":8,"end":10},
+    {"id":2,"t":2,"delta":6,"end":7},
+    {"id":3,"t":3,"delta":-5,"end":0},
+    {"id":4,"t":4,"delta":-10,"end":0},
+    {"id":6,"t":6,"delta":-7,"end":0},
+    {"id":5,"t":6,"delta":4,"end":10},
+    {"id":7,"t":7,"delta":5,"end":11},
+    {"id":8,"t":8,"delta":-3,"end":0},
+    {"id":9,"t":9,"delta":3,"end":13},
+    {"id":11,"t":10,"delta":-6,"end":0},
+    {"id":10,"t":10,"delta":-9,"end":0},
+    {"id":12,"t":11,"delta":6,"end":14},
+    {"id":13,"t":12,"delta":-5,"end":0},
+    {"id":14,"t":13,"delta":7,"end":16},
+    {"id":15,"t":14,"delta":-4,"end":0},
+    {"id":17,"t":15,"delta":-8,"end":0},
+    {"id":16,"t":15,"delta":4,"end":20}
+  ]
+}

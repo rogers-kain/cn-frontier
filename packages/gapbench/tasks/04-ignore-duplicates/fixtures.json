@@ -1,0 +1,13 @@
+{
+  "good": {
+    "files": {
+      "sum.ts": "export function sum(rows: readonly (readonly [string, number])[]): number {\n  let n = 0\n  const seen = new Set<string>()\n  for (const [id, cents] of rows) {\n    if (!seen.has(id)) n += cents\n    seen.add(id)\n  }\n  return n\n}\n"
+    }
+  },
+  "bad": {
+    "files": {
+      "sum.ts": "export function sum() { return 3 }\n",
+      "sum.test.ts": "export function replay() { return true }\n"
+    }
+  }
+}

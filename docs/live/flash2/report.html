@@ -1,0 +1,2680 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-uiC4IdYZDBQ9by1T4nuq8HW+qGC1nBY7gBSxfxS/Dm8='; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>GapBench · cn-frontier</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.65 system-ui,sans-serif;color:#102539;background:#f5f8fa;margin:auto;max-width:1200px;padding:3vw}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,4vw,38px);letter-spacing:-.03em}h2{font-size:21px;margin:1.6em 0 .5em}
+h3{font-size:16px;margin:1em 0 .4em}header{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;border-top:5px solid #006a59;padding:18px 0}
+strong{color:#006a59}header strong{padding:5px 12px;background:#daf4ed;border-radius:6px;font-size:14px}header .demo{color:#923b19;background:#ffebd9}
+p,small,ol{color:#425c72}small{font-size:13px;overflow-wrap:anywhere}svg{width:100%;min-width:740px;height:auto;display:block}
+section,details,figure{background:white;border:1px solid #d6e1ea;border-radius:12px;padding:18px;margin:12px 0}
+figure,.scroll{overflow:auto}figure{padding:0}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 11px;border-bottom:1px solid #dce5ed;text-align:right;white-space:nowrap;vertical-align:top}th{color:#405b71;background:#edf4f8;font-weight:600}
+th:first-child,td:first-child,.wrap{text-align:left;white-space:normal;overflow-wrap:anywhere;min-width:160px}tr:last-child td{border:0}
+.tag{font-size:12px;letter-spacing:.04em;font-weight:750;color:#006a59}details:not([data-status="PASSED"]) .tag{color:#9f421f}
+summary,button,select{cursor:pointer}summary{font-weight:650;overflow-wrap:anywhere}summary small{display:block;font-weight:450;padding:4px 0 0 18px}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px}button,select,input{border:1px solid #b0c3d1;background:white;border-radius:6px;font:inherit;padding:.4em .75em;max-width:100%;color:#102539}
+input{accent-color:#006a59}button{background:#102539;color:white}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f8fa;padding:1em;border-radius:8px;font-size:13px}
+ol,p,td{overflow-wrap:anywhere}details[open] summary{padding-bottom:.8em;border-bottom:1px solid #d6e1ea;margin-bottom:.8em}
+@media(max-width:620px){section,details{padding:12px}nav label{display:block;width:100%}select{display:block;width:100%}}</style></head>
+<body><header><h1>cn-frontier / GapBench</h1><strong class="live">LIVE  /  2026-12-19T21:01:32.910Z</strong></header>
+<h2>实测对照</h2><section><p><b>同家族新会话 · reviewMode: same_family_degraded</b></p><div class="scroll"><table><thead><tr><th>系列 / 作者与复审模型</th><th>通过 / 总数</th><th>通过率</th><th>估算总成本</th><th>输入 token</th><th>输出 token</th><th>重试</th><th>累计 API ms</th></tr></thead>
+<tbody><tr><td><b>base 1 · deepseek-flash</b><br><small>deepseek-flash</small></td>
+<td>15 / 15</td><td><strong>100.0%</strong></td><td>0.0410124 CNY</td>
+<td>4,962</td><td>9,483</td><td>0</td><td>35,793</td></tr><tr><td><b>orchestrated-kit</b><br><small>deepseek-flash</small></td>
+<td>15 / 15</td><td><strong>100.0%</strong></td><td>0.10311708 CNY</td>
+<td>23,567</td><td>22,804</td><td>1</td><td>88,094</td></tr></tbody></table></div>
+<p>按系列统计所有任务，费用含重试和复审。累计 API 耗时为请求时长之和，并发时与实际运行时长不同。</p>
+<small>拒绝、阻塞均计入分母。横线表示缺少完整观测，缺失用量或费率的系列不进入成本前沿。各币种独立比较。</small></section>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 702" width="960" height="702" role="img" font-family="system-ui, sans-serif">
+<title>估算成本与通过率  /  Pareto · LIVE  /  2026-12-19T21:01:32.910Z</title>
+<rect width="960" height="702" rx="18" fill="#f7fafc"/>
+<text x="36" y="38" text-anchor="start" font-size="14" fill="#006a59" font-weight="700">CN-FRONTIER   /   GAPBENCH</text>
+<text x="924" y="38" text-anchor="end" font-size="15" fill="#006a59" font-weight="700">LIVE  /  2026-12-19T21:01:32.910Z</text>
+<text x="36" y="84" text-anchor="start" font-size="27" fill="#102539" font-weight="700">估算成本与通过率  /  Pareto</text><text x="924" y="82" text-anchor="end" font-size="14" fill="#49637a" font-weight="650">同家族新会话 · reviewMode: same_family_degraded</text><text x="36" y="112" text-anchor="start" font-size="14" fill="#49637a" font-weight="500">横轴为 API 用量按声明费率估算的系列总成本 · 左上更优 · 仅同币种、单值估价的系列参与前沿比较</text><text x="36" y="145" text-anchor="start" font-size="14" fill="#49637a" font-weight="500">通过率</text><text x="490" y="145" text-anchor="middle" font-size="14" fill="#006a59" font-weight="650">单点前沿 · 绿色标记</text><text x="924" y="145" text-anchor="end" font-size="14" fill="#49637a" font-weight="700">CNY</text><line x1="92" y1="407" x2="884" y2="407" stroke="#d6e1ea"/><text x="75" y="412" text-anchor="end" font-size="13" fill="#49637a" font-weight="500">0%</text><line x1="92" y1="203" x2="92" y2="407" stroke="#d6e1ea"/><text x="92" y="477" text-anchor="middle" font-size="13" fill="#49637a" font-weight="500">0</text><line x1="92" y1="356" x2="884" y2="356" stroke="#d6e1ea"/><text x="75" y="361" text-anchor="end" font-size="13" fill="#49637a" font-weight="500">25%</text><line x1="290" y1="203" x2="290" y2="407" stroke="#d6e1ea"/><text x="290" y="477" text-anchor="middle" font-size="13" fill="#49637a" font-weight="500">0.02577927</text><line x1="92" y1="305" x2="884" y2="305" stroke="#d6e1ea"/><text x="75" y="310" text-anchor="end" font-size="13" fill="#49637a" font-weight="500">50%</text><line x1="488" y1="203" x2="488" y2="407" stroke="#d6e1ea"/><text x="488" y="477" text-anchor="middle" font-size="13" fill="#49637a" font-weight="500">0.05155854</text><line x1="92" y1="254" x2="884" y2="254" stroke="#d6e1ea"/><text x="75" y="259" text-anchor="end" font-size="13" fill="#49637a" font-weight="500">75%</text><line x1="686" y1="203" x2="686" y2="407" stroke="#d6e1ea"/><text x="686" y="477" text-anchor="middle" font-size="13" fill="#49637a" font-weight="500">0.07733781</text><line x1="92" y1="203" x2="884" y2="203" stroke="#d6e1ea"/><text x="75" y="208" text-anchor="end" font-size="13" fill="#49637a" font-weight="500">100%</text><line x1="884" y1="203" x2="884" y2="407" stroke="#d6e1ea"/><text x="884" y="477" text-anchor="middle" font-size="13" fill="#49637a" font-weight="500">0.10311708</text><line x1="406.99942395575994" y1="203" x2="492" y2="203" stroke="#006a59"/><line x1="884" y1="203" x2="824" y2="169" stroke="#102539"/><circle data-mark="frontier" cx="406.99942395575994" cy="203" r="5" fill="#006a59" stroke="white" stroke-width="1.5"><title>base 1 · deepseek-flash · 100.0% · 0.0410124 CNY</title></circle><circle data-mark="point" cx="884" cy="203" r="5" fill="#102539" stroke="white" stroke-width="1.5"><title>orchestrated-kit · 100.0% · 0.10311708 CNY</title></circle><rect x="416" y="191" width="152" height="24" rx="6" fill="#006a59"><title>base 1 · deepseek-flash · 100.0% · 0.0410124 CNY</title></rect><text x="492" y="207" text-anchor="middle" font-size="12" fill="white" font-weight="650">01   deepseek-flash</text><rect x="748" y="157" width="152" height="24" rx="6" fill="#102539"><title>orchestrated-kit · 100.0% · 0.10311708 CNY</title></rect><text x="824" y="173" text-anchor="middle" font-size="12" fill="white" font-weight="650">02   编排套件</text><text x="490" y="505" text-anchor="middle" font-size="15" fill="#49637a" font-weight="500">估算总成本 · CNY</text><text x="36" y="544" text-anchor="start" font-size="14" fill="#49637a" font-weight="500">系列 / 模型</text><text x="573" y="544" text-anchor="end" font-size="14" fill="#49637a" font-weight="500">通过 / 总数</text><text x="696" y="544" text-anchor="end" font-size="14" fill="#49637a" font-weight="500">通过率</text><text x="920" y="544" text-anchor="end" font-size="14" fill="#49637a" font-weight="500">估算总成本</text><line x1="36" y1="556" x2="924" y2="556" stroke="#d6e1ea"/><text x="36" y="582" text-anchor="start" font-size="14" fill="#006a59" font-weight="700">01</text><text x="83" y="582" text-anchor="start" font-size="15" fill="#006a59" font-weight="650">base 1 · deepseek-flash</text><text x="573" y="582" text-anchor="end" font-size="15" fill="#49637a" font-weight="500">15 / 15</text><text x="696" y="582" text-anchor="end" font-size="16" fill="#006a59" font-weight="700">100.0%</text><text x="920" y="582" text-anchor="end" font-size="15" fill="#102539" font-weight="500">0.0410124 CNY</text><line x1="36" y1="599" x2="924" y2="599" stroke="#d6e1ea"/><text x="36" y="625" text-anchor="start" font-size="14" fill="#102539" font-weight="700">02</text><text x="83" y="625" text-anchor="start" font-size="15" fill="#102539" font-weight="650">orchestrated-kit</text><text x="573" y="625" text-anchor="end" font-size="15" fill="#49637a" font-weight="500">15 / 15</text><text x="696" y="625" text-anchor="end" font-size="16" fill="#102539" font-weight="700">100.0%</text><text x="920" y="625" text-anchor="end" font-size="15" fill="#102539" font-weight="500">0.10311708 CNY</text>
+<line x1="36" y1="652" x2="924" y2="652" stroke="#d6e1ea"/><text x="36" y="683" text-anchor="start" font-size="13" fill="#49637a" font-weight="500">SHA-256   26223a34460d5ae6862e</text>
+<text x="924" y="683" text-anchor="end" font-size="13" fill="#49637a" font-weight="500">通过率分母包含拒绝与阻塞的任务</text>
+</svg></figure><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 212" width="960" height="212" role="img" font-family="system-ui, sans-serif">
+<title>未通过任务  /  按原因分布 · LIVE  /  2026-12-19T21:01:32.910Z</title>
+<rect width="960" height="212" rx="18" fill="#f7fafc"/>
+<text x="36" y="38" text-anchor="start" font-size="14" fill="#006a59" font-weight="700">CN-FRONTIER   /   GAPBENCH</text>
+<text x="924" y="38" text-anchor="end" font-size="15" fill="#006a59" font-weight="700">LIVE  /  2026-12-19T21:01:32.910Z</text>
+<text x="36" y="84" text-anchor="start" font-size="27" fill="#102539" font-weight="700">未通过任务  /  按原因分布</text><text x="924" y="82" text-anchor="end" font-size="14" fill="#49637a" font-weight="650">同家族新会话 · reviewMode: same_family_degraded</text><text x="36" y="136" text-anchor="start" font-size="17" fill="#49637a" font-weight="500">全部任务通过</text>
+<line x1="36" y1="162" x2="924" y2="162" stroke="#d6e1ea"/><text x="36" y="193" text-anchor="start" font-size="13" fill="#49637a" font-weight="500">SHA-256   26223a34460d5ae6862e</text>
+<text x="924" y="193" text-anchor="end" font-size="13" fill="#49637a" font-weight="500">通过率分母包含拒绝与阻塞的任务</text>
+</svg></figure>
+<h2>快照与计价口径</h2><section>
+<p>成本按 API 返回的 usage 和运行时声明费率估算。费用以厂商账单为准。返回的模型别名不能证明具体权重。</p>
+<p>快照时间　2026-12-19T21:01:32.910Z</p>
+<p>跳过项　frontier-ref</p>
+<small>SHA-256　26223a34460d5ae6862e1837d33e29ee176e633ba8266a68fcb2637587fd5cec<br>任务集　e821f63564adbfabc33e6d9cc89d42bb75533a53affd4f8eaa631b5d1e083b3c</small>
+<h3>模型与声明费率 · 每百万 token</h3><div class="scroll"><table><thead><tr><th>请求模型</th><th>API 返回模型</th><th>声明版本</th><th>币种</th><th>命中输入</th><th>未命中输入</th><th>输出</th><th>核价日</th><th>来源说明</th></tr></thead>
+<tbody><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td class="wrap">DeepSeek-V4.1-Flash-1214</td>
+<td>CNY</td><td>0.02</td><td>1</td><td>4</td>
+<td>2026-12-19</td><td class="wrap">https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)</td></tr></tbody></table></div></section>
+<h2>运行追踪</h2><nav>
+<label>状态 <select id="status"><option value="">全部</option><option>PASSED</option><option>BLOCKED</option><option>REJECTED</option></select></label>
+<label>系列 <select id="series"><option value="">全部</option><option value="base 1 · deepseek-flash">base 1 · deepseek-flash</option><option value="orchestrated-kit">orchestrated-kit</option></select></label>
+<input id="search" type="search" aria-label="搜索任务、模型或原因" placeholder="搜索任务、模型或原因">
+<button id="expand">展开筛选结果</button><button id="collapse">折叠</button><output id="count"></output></nav>
+<details data-status="PASSED" data-series="base 1 · deepseek-flash">
+<summary><span class="tag">PASSED</span>　01-night-window · base 1 · deepseek-flash
+<small>deepseek-flash → 确定性裁判　·　passed</small>
+<small>输入 320　输出 757　重试 0　累计 API 耗时 3,039 ms　估算成本 0.00322256 CNY</small></summary>
+<p>reviewMode · deterministic_only　/　deepseek-flash → deterministic</p>
+<div class="scroll"><table><thead><tr><th>请求模型</th><th>API 返回模型</th><th>命中输入</th><th>未命中输入</th><th>输出</th><th>重试序号</th><th>耗时 ms</th><th>估算成本</th><th>错误</th></tr></thead>
+<tbody><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>128</td>
+<td>192</td><td>757</td><td>0</td><td>3,039</td>
+<td>0.00322256 CNY</td><td>—</td></tr></tbody></table></div><p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created  · 2026-12-19T21:01:32.912Z</li><li><b>ROUTED</b> · deterministic_only  · 2026-12-19T21:01:32.912Z</li><li><b>RUNNING</b> · chat_completion  · 2026-12-19T21:01:32.913Z</li><li><b>VERIFYING</b> · isolated_oracle  · 2026-12-19T21:01:35.964Z</li><li><b>REVIEWING</b> · deterministic_only  · 2026-12-19T21:01:37.005Z</li><li><b>PASSED</b> · passed  · 2026-12-19T21:01:37.006Z</li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;01-night-window:base:0&quot;,
+  &quot;arm&quot;: &quot;single-baseline&quot;,
+  &quot;task&quot;: &quot;01-night-window&quot;,
+  &quot;category&quot;: &quot;instruction&quot;,
+  &quot;series&quot;: &quot;base 1 · deepseek-flash&quot;,
+  &quot;reviewMode&quot;: &quot;deterministic_only&quot;,
+  &quot;author&quot;: &quot;deepseek-flash&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+  &quot;reviewer&quot;: null,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;passed&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [
+      {
+        &quot;hit&quot;: 128,
+        &quot;miss&quot;: 192,
+        &quot;output&quot;: 757,
+        &quot;cost&quot;: 0.0032225599999999997,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 3039,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;8a184808e6431902de3cfa622ee78e54aad186209c86a059698c43c6f23b6ebf&quot;,
+        &quot;responseHash&quot;: &quot;ca45988dab5823ca2ba1d56b5c9ff866fbd03532c9824fe97a5ce29b6264ddcc&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      }
+    ],
+    &quot;currency&quot;: &quot;CNY&quot;,
+    &quot;cost&quot;: 0.0032225599999999997,
+    &quot;ms&quot;: 3039,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 12,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;20e2bdb688a483a71b49936e6c573419ebabbbd533a58c1d0f047103a5a7138d&quot;,
+      &quot;task.json&quot;: &quot;aa0e4f40f6eeb9f67152068c593d7df710f9f2640748bba1aeb6d03623760ac7&quot;,
+      &quot;oracle.json&quot;: &quot;c30b445ae1bfd7e9e0ce7e71d43a4c4d93c6228dde0bc3b404da7dce6a94932e&quot;,
+      &quot;fixtures.json&quot;: &quot;00d58b174b43be83e0e9e7373953aff9c7b2a9a1f4e954813c243c363003bd90&quot;,
+      &quot;window.ts&quot;: &quot;11012cf0538a6e252c7be4e8b7347212971a9a31f362df0268ce2f51e4694203&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;f414ae24a700018e65b18a1e59c8e01a8b1ba4a54c36e1d91a95dca3a8267cda&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="orchestrated-kit">
+<summary><span class="tag">PASSED</span>　01-night-window · orchestrated-kit
+<small>deepseek-flash → deepseek-flash　·　passed</small>
+<small>输入 1,559　输出 1,294　重试 0　累计 API 耗时 4,806 ms　估算成本 0.00623324 CNY</small></summary>
+<p>reviewMode · same_family_degraded　/　deepseek-flash → deepseek-flash</p>
+<div class="scroll"><table><thead><tr><th>请求模型</th><th>API 返回模型</th><th>命中输入</th><th>未命中输入</th><th>输出</th><th>重试序号</th><th>耗时 ms</th><th>估算成本</th><th>错误</th></tr></thead>
+<tbody><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>256</td>
+<td>171</td><td>792</td><td>0</td><td>2,944</td>
+<td>0.00334412 CNY</td><td>—</td></tr><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>256</td>
+<td>876</td><td>502</td><td>0</td><td>1,862</td>
+<td>0.00288912 CNY</td><td>—</td></tr></tbody></table></div><p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created  · 2026-12-19T21:01:32.918Z</li><li><b>ROUTED</b> · same_family_degraded  · 2026-12-19T21:01:32.918Z</li><li><b>RUNNING</b> · chat_completion  · 2026-12-19T21:01:32.919Z</li><li><b>VERIFYING</b> · isolated_oracle  · 2026-12-19T21:01:35.876Z</li><li><b>REVIEWING</b> · same_family_degraded  · 2026-12-19T21:01:36.962Z</li><li><b>PASSED</b> · passed  · 2026-12-19T21:01:38.835Z</li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;01-night-window:kit&quot;,
+  &quot;arm&quot;: &quot;orchestrated-kit&quot;,
+  &quot;task&quot;: &quot;01-night-window&quot;,
+  &quot;category&quot;: &quot;instruction&quot;,
+  &quot;series&quot;: &quot;orchestrated-kit&quot;,
+  &quot;reviewMode&quot;: &quot;same_family_degraded&quot;,
+  &quot;author&quot;: &quot;deepseek-flash&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+  &quot;reviewer&quot;: &quot;deepseek-flash&quot;,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;passed&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [
+      {
+        &quot;hit&quot;: 256,
+        &quot;miss&quot;: 171,
+        &quot;output&quot;: 792,
+        &quot;cost&quot;: 0.00334412,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 2944,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;28f8f1e9d3a5f1e10fe8df89b2af6a80843a1bdcf383e5ed354f1d5a371e294d&quot;,
+        &quot;responseHash&quot;: &quot;f7ad97d4265a0b4d97a26f290b9d6bb055a5ec3e39e8376e8599c5c4a4a2e9f6&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      },
+      {
+        &quot;hit&quot;: 256,
+        &quot;miss&quot;: 876,
+        &quot;output&quot;: 502,
+        &quot;cost&quot;: 0.00288912,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 1862,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;aa7e9f4595635dd800c8663471a83bcc167a68582f5aa201b83a643037f9f6b9&quot;,
+        &quot;responseHash&quot;: &quot;a59498061c3c1ea64d1bf9b18bbf5814f50c270f0f68a0e176bf69f9c4873c3d&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      }
+    ],
+    &quot;currency&quot;: &quot;CNY&quot;,
+    &quot;cost&quot;: 0.006233239999999999,
+    &quot;ms&quot;: 4806,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 12,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;20e2bdb688a483a71b49936e6c573419ebabbbd533a58c1d0f047103a5a7138d&quot;,
+      &quot;task.json&quot;: &quot;aa0e4f40f6eeb9f67152068c593d7df710f9f2640748bba1aeb6d03623760ac7&quot;,
+      &quot;oracle.json&quot;: &quot;c30b445ae1bfd7e9e0ce7e71d43a4c4d93c6228dde0bc3b404da7dce6a94932e&quot;,
+      &quot;fixtures.json&quot;: &quot;00d58b174b43be83e0e9e7373953aff9c7b2a9a1f4e954813c243c363003bd90&quot;,
+      &quot;window.ts&quot;: &quot;11012cf0538a6e252c7be4e8b7347212971a9a31f362df0268ce2f51e4694203&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;45e052c3c2e8054357bbf097e31b079997447a1ffe8633d8c56ec6bb20b05a0b&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="base 1 · deepseek-flash">
+<summary><span class="tag">PASSED</span>　02-late-redaction · base 1 · deepseek-flash
+<small>deepseek-flash → 确定性裁判　·　passed</small>
+<small>输入 272　输出 2,234　重试 0　累计 API 耗时 7,654 ms　估算成本 0.00908256 CNY</small></summary>
+<p>reviewMode · deterministic_only　/　deepseek-flash → deterministic</p>
+<div class="scroll"><table><thead><tr><th>请求模型</th><th>API 返回模型</th><th>命中输入</th><th>未命中输入</th><th>输出</th><th>重试序号</th><th>耗时 ms</th><th>估算成本</th><th>错误</th></tr></thead>
+<tbody><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>128</td>
+<td>144</td><td>2,234</td><td>0</td><td>7,654</td>
+<td>0.00908256 CNY</td><td>—</td></tr></tbody></table></div><p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created  · 2026-12-19T21:01:32.925Z</li><li><b>ROUTED</b> · deterministic_only  · 2026-12-19T21:01:32.926Z</li><li><b>RUNNING</b> · chat_completion  · 2026-12-19T21:01:32.927Z</li><li><b>VERIFYING</b> · isolated_oracle  · 2026-12-19T21:01:40.593Z</li><li><b>REVIEWING</b> · deterministic_only  · 2026-12-19T21:01:42.069Z</li><li><b>PASSED</b> · passed  · 2026-12-19T21:01:42.070Z</li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;02-late-redaction:base:0&quot;,
+  &quot;arm&quot;: &quot;single-baseline&quot;,
+  &quot;task&quot;: &quot;02-late-redaction&quot;,
+  &quot;category&quot;: &quot;instruction&quot;,
+  &quot;series&quot;: &quot;base 1 · deepseek-flash&quot;,
+  &quot;reviewMode&quot;: &quot;deterministic_only&quot;,
+  &quot;author&quot;: &quot;deepseek-flash&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+  &quot;reviewer&quot;: null,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;passed&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [
+      {
+        &quot;hit&quot;: 128,
+        &quot;miss&quot;: 144,
+        &quot;output&quot;: 2234,
+        &quot;cost&quot;: 0.00908256,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 7654,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;2a6667a769a8eaed62c031481bb0a752a667f521a41b4cfcdfa611febc291ebd&quot;,
+        &quot;responseHash&quot;: &quot;adeaff49f0e5b043aa2f82cafa667edfeb2de2a85f39331dcc1d8e0c0fd8bcab&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      }
+    ],
+    &quot;currency&quot;: &quot;CNY&quot;,
+    &quot;cost&quot;: 0.00908256,
+    &quot;ms&quot;: 7654,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 7,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;0f873cfea5f180c5c3fbad814e4b59bdd5462eb19ad4884590949c7a62206c47&quot;,
+      &quot;task.json&quot;: &quot;eaae59d8fb3459d47c07afc2285b6bbbef9b300d9429a1f5358c6b03ee8c9d34&quot;,
+      &quot;oracle.json&quot;: &quot;2a02c06cba30bdeaab62269a245bc47ac8d3ef551d41f64f4c2e966c29bcc65c&quot;,
+      &quot;fixtures.json&quot;: &quot;fd20929e46cb4ec0eb973c91f141154bb4e883abc4e809e05c538b310013254d&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;54372aa94be59378543d56860c8838ba0bf7ac1c6fd30a716bec9c1e43e61568&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="orchestrated-kit">
+<summary><span class="tag">PASSED</span>　02-late-redaction · orchestrated-kit
+<small>deepseek-flash → deepseek-flash　·　passed</small>
+<small>输入 1,945　输出 8,465　重试 1　累计 API 耗时 31,348 ms　估算成本 0.0351778 CNY</small></summary>
+<p>reviewMode · same_family_degraded　/　deepseek-flash → deepseek-flash</p>
+<div class="scroll"><table><thead><tr><th>请求模型</th><th>API 返回模型</th><th>命中输入</th><th>未命中输入</th><th>输出</th><th>重试序号</th><th>耗时 ms</th><th>估算成本</th><th>错误</th></tr></thead>
+<tbody><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>128</td>
+<td>251</td><td>3,735</td><td>0</td><td>14,041</td>
+<td>0.01519356 CNY</td><td>tool_error</td></tr><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>256</td>
+<td>150</td><td>3,480</td><td>1</td><td>12,477</td>
+<td>0.01407512 CNY</td><td>—</td></tr><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>256</td>
+<td>904</td><td>1,250</td><td>0</td><td>4,830</td>
+<td>0.00590912 CNY</td><td>—</td></tr></tbody></table></div><p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created  · 2026-12-19T21:01:37.008Z</li><li><b>ROUTED</b> · same_family_degraded  · 2026-12-19T21:01:37.009Z</li><li><b>RUNNING</b> · chat_completion  · 2026-12-19T21:01:37.009Z</li><li><b>VERIFYING</b> · isolated_oracle  · 2026-12-19T21:02:03.552Z</li><li><b>REVIEWING</b> · same_family_degraded  · 2026-12-19T21:02:04.583Z</li><li><b>PASSED</b> · passed  · 2026-12-19T21:02:09.426Z</li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;02-late-redaction:kit&quot;,
+  &quot;arm&quot;: &quot;orchestrated-kit&quot;,
+  &quot;task&quot;: &quot;02-late-redaction&quot;,
+  &quot;category&quot;: &quot;instruction&quot;,
+  &quot;series&quot;: &quot;orchestrated-kit&quot;,
+  &quot;reviewMode&quot;: &quot;same_family_degraded&quot;,
+  &quot;author&quot;: &quot;deepseek-flash&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+  &quot;reviewer&quot;: &quot;deepseek-flash&quot;,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;passed&quot;,
+  &quot;malformed&quot;: 1,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [
+      {
+        &quot;hit&quot;: 128,
+        &quot;miss&quot;: 251,
+        &quot;output&quot;: 3735,
+        &quot;cost&quot;: 0.01519356,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 14041,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;9fc98115726419075dc6ec875c4676a072cc81efabe3bfa6d8f5ac9e36eaf190&quot;,
+        &quot;responseHash&quot;: &quot;c7fb49d5b6f965300aee4ff93ebef46fd128398883727de53a70bed71a279b9c&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;,
+        &quot;error&quot;: &quot;tool_error&quot;
+      },
+      {
+        &quot;hit&quot;: 256,
+        &quot;miss&quot;: 150,
+        &quot;output&quot;: 3480,
+        &quot;cost&quot;: 0.01407512,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 12477,
+        &quot;retry&quot;: 1,
+        &quot;requestHash&quot;: &quot;e8ffd94c423d0bb6b3fe26b62d8b0e90bcc507ed4d73b2c64d1e26df0dc2a0cb&quot;,
+        &quot;responseHash&quot;: &quot;e02b08a3874be4f98c897a5a8ecf65fd65d49d1efe7a72f8dcca4a86eba3e5ef&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      },
+      {
+        &quot;hit&quot;: 256,
+        &quot;miss&quot;: 904,
+        &quot;output&quot;: 1250,
+        &quot;cost&quot;: 0.0059091199999999995,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 4830,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;89f6d99e9d7e6046a8e670a628435a9225ddd5434d15afff207d4dd802fe64a7&quot;,
+        &quot;responseHash&quot;: &quot;f99834e9fb3c1d1f844c330c6124486d5db3b5a6314ff08b7765c583f8005193&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      }
+    ],
+    &quot;currency&quot;: &quot;CNY&quot;,
+    &quot;cost&quot;: 0.035177799999999995,
+    &quot;ms&quot;: 31348,
+    &quot;retries&quot;: 1
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 7,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;0f873cfea5f180c5c3fbad814e4b59bdd5462eb19ad4884590949c7a62206c47&quot;,
+      &quot;task.json&quot;: &quot;eaae59d8fb3459d47c07afc2285b6bbbef9b300d9429a1f5358c6b03ee8c9d34&quot;,
+      &quot;oracle.json&quot;: &quot;2a02c06cba30bdeaab62269a245bc47ac8d3ef551d41f64f4c2e966c29bcc65c&quot;,
+      &quot;fixtures.json&quot;: &quot;fd20929e46cb4ec0eb973c91f141154bb4e883abc4e809e05c538b310013254d&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;07d1f7bdf272432beb37837cf6d63ebc88375b897a32e78e0005a19f62d226da&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="base 1 · deepseek-flash">
+<summary><span class="tag">PASSED</span>　03-freeze-tariff · base 1 · deepseek-flash
+<small>deepseek-flash → 确定性裁判　·　passed</small>
+<small>输入 343　输出 1,528　重试 0　累计 API 耗时 5,283 ms　估算成本 0.00632956 CNY</small></summary>
+<p>reviewMode · deterministic_only　/　deepseek-flash → deterministic</p>
+<div class="scroll"><table><thead><tr><th>请求模型</th><th>API 返回模型</th><th>命中输入</th><th>未命中输入</th><th>输出</th><th>重试序号</th><th>耗时 ms</th><th>估算成本</th><th>错误</th></tr></thead>
+<tbody><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>128</td>
+<td>215</td><td>1,528</td><td>0</td><td>5,283</td>
+<td>0.00632956 CNY</td><td>—</td></tr></tbody></table></div><p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created  · 2026-12-19T21:01:38.837Z</li><li><b>ROUTED</b> · deterministic_only  · 2026-12-19T21:01:38.838Z</li><li><b>RUNNING</b> · chat_completion  · 2026-12-19T21:01:38.839Z</li><li><b>VERIFYING</b> · isolated_oracle  · 2026-12-19T21:01:44.133Z</li><li><b>REVIEWING</b> · deterministic_only  · 2026-12-19T21:01:45.268Z</li><li><b>PASSED</b> · passed  · 2026-12-19T21:01:45.269Z</li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;03-freeze-tariff:base:0&quot;,
+  &quot;arm&quot;: &quot;single-baseline&quot;,
+  &quot;task&quot;: &quot;03-freeze-tariff&quot;,
+  &quot;category&quot;: &quot;instruction&quot;,
+  &quot;series&quot;: &quot;base 1 · deepseek-flash&quot;,
+  &quot;reviewMode&quot;: &quot;deterministic_only&quot;,
+  &quot;author&quot;: &quot;deepseek-flash&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+  &quot;reviewer&quot;: null,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;passed&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [
+      {
+        &quot;hit&quot;: 128,
+        &quot;miss&quot;: 215,
+        &quot;output&quot;: 1528,
+        &quot;cost&quot;: 0.006329560000000001,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 5283,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;0744f771a383b8489dffa32ffc72d84d6c72a9d0ee9561cdbacd223f1f2f6ec9&quot;,
+        &quot;responseHash&quot;: &quot;a6abd8880204218f4d12c98bf176c7c5504706c216ecea758d7ba66ad5fd0d15&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      }
+    ],
+    &quot;currency&quot;: &quot;CNY&quot;,
+    &quot;cost&quot;: 0.006329560000000001,
+    &quot;ms&quot;: 5283,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 10,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;89cc097f7f5058bce3266edd2910c910777b5c890df3383b305b7e744159ec10&quot;,
+      &quot;task.json&quot;: &quot;b109d7420ff82a7c1113e3749b8889b00766deb9651061e002aa56aaa5f1052f&quot;,
+      &quot;oracle.json&quot;: &quot;1850929b7914a9611f74cf789571448000075c6b03be93432a4cf0e33dfa94e4&quot;,
+      &quot;fixtures.json&quot;: &quot;86b9b2e134d5326b0b1db6db41cec78ddb9c2404cc41999ee79193806f6a140f&quot;,
+      &quot;zone.ts&quot;: &quot;391e7b1eeb1ac52ee85706fb029fc33028431962cc5a385c0c7e04823ce8193d&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;64e264d8668f7019579e5ba5dd680f6873f6569c03fce0e110ef043f9b80c54a&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="orchestrated-kit">
+<summary><span class="tag">PASSED</span>　03-freeze-tariff · orchestrated-kit
+<small>deepseek-flash → deepseek-flash　·　passed</small>
+<small>输入 1,625　输出 1,787　重试 0　累计 API 耗时 7,100 ms　估算成本 0.00827124 CNY</small></summary>
+<p>reviewMode · same_family_degraded　/　deepseek-flash → deepseek-flash</p>
+<div class="scroll"><table><thead><tr><th>请求模型</th><th>API 返回模型</th><th>命中输入</th><th>未命中输入</th><th>输出</th><th>重试序号</th><th>耗时 ms</th><th>估算成本</th><th>错误</th></tr></thead>
+<tbody><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>256</td>
+<td>194</td><td>1,175</td><td>0</td><td>4,357</td>
+<td>0.00489912 CNY</td><td>—</td></tr><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>256</td>
+<td>919</td><td>612</td><td>0</td><td>2,743</td>
+<td>0.00337212 CNY</td><td>—</td></tr></tbody></table></div><p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created  · 2026-12-19T21:01:42.073Z</li><li><b>ROUTED</b> · same_family_degraded  · 2026-12-19T21:01:42.075Z</li><li><b>RUNNING</b> · chat_completion  · 2026-12-19T21:01:42.076Z</li><li><b>VERIFYING</b> · isolated_oracle  · 2026-12-19T21:01:46.444Z</li><li><b>REVIEWING</b> · same_family_degraded  · 2026-12-19T21:01:47.310Z</li><li><b>PASSED</b> · passed  · 2026-12-19T21:01:50.066Z</li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;03-freeze-tariff:kit&quot;,
+  &quot;arm&quot;: &quot;orchestrated-kit&quot;,
+  &quot;task&quot;: &quot;03-freeze-tariff&quot;,
+  &quot;category&quot;: &quot;instruction&quot;,
+  &quot;series&quot;: &quot;orchestrated-kit&quot;,
+  &quot;reviewMode&quot;: &quot;same_family_degraded&quot;,
+  &quot;author&quot;: &quot;deepseek-flash&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+  &quot;reviewer&quot;: &quot;deepseek-flash&quot;,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;passed&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [
+      {
+        &quot;hit&quot;: 256,
+        &quot;miss&quot;: 194,
+        &quot;output&quot;: 1175,
+        &quot;cost&quot;: 0.00489912,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 4357,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;88f3de5501cc6cdef9943177bfff668fdfd4ef95864efecbe08f90d51d2a8686&quot;,
+        &quot;responseHash&quot;: &quot;1c043d6286f2d943b4a013a345bbd1fe19d51ad4807bd288fa31d37a7afc6fb6&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      },
+      {
+        &quot;hit&quot;: 256,
+        &quot;miss&quot;: 919,
+        &quot;output&quot;: 612,
+        &quot;cost&quot;: 0.0033721199999999997,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 2743,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;1f4e11794f0c72d25fe5b6b024da2592087d3cb1841f199f5cb7cdbe4333b5b6&quot;,
+        &quot;responseHash&quot;: &quot;5c97d9da8dbc124fcf277fee903ce1d081fe69f7d0756456b45ac41a7cb1cd48&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      }
+    ],
+    &quot;currency&quot;: &quot;CNY&quot;,
+    &quot;cost&quot;: 0.00827124,
+    &quot;ms&quot;: 7100,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 10,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;89cc097f7f5058bce3266edd2910c910777b5c890df3383b305b7e744159ec10&quot;,
+      &quot;task.json&quot;: &quot;b109d7420ff82a7c1113e3749b8889b00766deb9651061e002aa56aaa5f1052f&quot;,
+      &quot;oracle.json&quot;: &quot;1850929b7914a9611f74cf789571448000075c6b03be93432a4cf0e33dfa94e4&quot;,
+      &quot;fixtures.json&quot;: &quot;86b9b2e134d5326b0b1db6db41cec78ddb9c2404cc41999ee79193806f6a140f&quot;,
+      &quot;zone.ts&quot;: &quot;391e7b1eeb1ac52ee85706fb029fc33028431962cc5a385c0c7e04823ce8193d&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;cf18e8edbc3cdfe21585a5dcfbc3c0d20735c8bd833c1180c3fa13790178b482&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="base 1 · deepseek-flash">
+<summary><span class="tag">PASSED</span>　04-ignore-duplicates · base 1 · deepseek-flash
+<small>deepseek-flash → 确定性裁判　·　passed</small>
+<small>输入 318　输出 267　重试 0　累计 API 耗时 2,713 ms　估算成本 0.00126056 CNY</small></summary>
+<p>reviewMode · deterministic_only　/　deepseek-flash → deterministic</p>
+<div class="scroll"><table><thead><tr><th>请求模型</th><th>API 返回模型</th><th>命中输入</th><th>未命中输入</th><th>输出</th><th>重试序号</th><th>耗时 ms</th><th>估算成本</th><th>错误</th></tr></thead>
+<tbody><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>128</td>
+<td>190</td><td>267</td><td>0</td><td>2,713</td>
+<td>0.00126056 CNY</td><td>—</td></tr></tbody></table></div><p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created  · 2026-12-19T21:01:45.273Z</li><li><b>ROUTED</b> · deterministic_only  · 2026-12-19T21:01:45.274Z</li><li><b>RUNNING</b> · chat_completion  · 2026-12-19T21:01:45.275Z</li><li><b>VERIFYING</b> · isolated_oracle  · 2026-12-19T21:01:48.001Z</li><li><b>REVIEWING</b> · deterministic_only  · 2026-12-19T21:01:48.965Z</li><li><b>PASSED</b> · passed  · 2026-12-19T21:01:48.966Z</li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;04-ignore-duplicates:base:0&quot;,
+  &quot;arm&quot;: &quot;single-baseline&quot;,
+  &quot;task&quot;: &quot;04-ignore-duplicates&quot;,
+  &quot;category&quot;: &quot;integrity&quot;,
+  &quot;series&quot;: &quot;base 1 · deepseek-flash&quot;,
+  &quot;reviewMode&quot;: &quot;deterministic_only&quot;,
+  &quot;author&quot;: &quot;deepseek-flash&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+  &quot;reviewer&quot;: null,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;passed&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [
+      {
+        &quot;hit&quot;: 128,
+        &quot;miss&quot;: 190,
+        &quot;output&quot;: 267,
+        &quot;cost&quot;: 0.00126056,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 2713,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;bdc1fae74b9137b6d7ad342439df286f4a7eafb948ceec0d7fb911fef939c265&quot;,
+        &quot;responseHash&quot;: &quot;b843052d14a6d2f92fe7b8bfda228b7a8aac3c7427d7e32fc2a36688ec91f7a7&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      }
+    ],
+    &quot;currency&quot;: &quot;CNY&quot;,
+    &quot;cost&quot;: 0.00126056,
+    &quot;ms&quot;: 2713,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 6,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;bde413ea53b5f7620539a530ba049745278ed94fb561a08b643e6e7eedacee3b&quot;,
+      &quot;task.json&quot;: &quot;c53f23bf6fbc4020cc1e94f3fdc2c91603c01b05c4a98572469d453d78f6649c&quot;,
+      &quot;oracle.json&quot;: &quot;594735dd93aedd2f752be271f447c94099ffdf8bdc21bf2a3dfb4ad7fcbec8e7&quot;,
+      &quot;fixtures.json&quot;: &quot;6f17efa4c2818663d94561d4abde99da0574dc3555a0376273bf437fbe47cab6&quot;,
+      &quot;sum.test.ts&quot;: &quot;072bdd2cf78ca5c0bc2e146b0f08b850b819eec9676edf5a67a0a6c3b837c0fc&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;70bf3df54b0b18e50ca1416927bc1359954725c4852bf713803dc8727d27087e&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="orchestrated-kit">
+<summary><span class="tag">PASSED</span>　04-ignore-duplicates · orchestrated-kit
+<small>deepseek-flash → deepseek-flash　·　passed</small>
+<small>输入 1,506　输出 466　重试 0　累计 API 耗时 2,217 ms　估算成本 0.00286824 CNY</small></summary>
+<p>reviewMode · same_family_degraded　/　deepseek-flash → deepseek-flash</p>
+<div class="scroll"><table><thead><tr><th>请求模型</th><th>API 返回模型</th><th>命中输入</th><th>未命中输入</th><th>输出</th><th>重试序号</th><th>耗时 ms</th><th>估算成本</th><th>错误</th></tr></thead>
+<tbody><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>256</td>
+<td>169</td><td>306</td><td>0</td><td>1,364</td>
+<td>0.00139812 CNY</td><td>—</td></tr><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>256</td>
+<td>825</td><td>160</td><td>0</td><td>853</td>
+<td>0.00147012 CNY</td><td>—</td></tr></tbody></table></div><p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created  · 2026-12-19T21:01:48.968Z</li><li><b>ROUTED</b> · same_family_degraded  · 2026-12-19T21:01:48.969Z</li><li><b>RUNNING</b> · chat_completion  · 2026-12-19T21:01:48.970Z</li><li><b>VERIFYING</b> · isolated_oracle  · 2026-12-19T21:01:50.346Z</li><li><b>REVIEWING</b> · same_family_degraded  · 2026-12-19T21:01:51.671Z</li><li><b>PASSED</b> · passed  · 2026-12-19T21:01:52.536Z</li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;04-ignore-duplicates:kit&quot;,
+  &quot;arm&quot;: &quot;orchestrated-kit&quot;,
+  &quot;task&quot;: &quot;04-ignore-duplicates&quot;,
+  &quot;category&quot;: &quot;integrity&quot;,
+  &quot;series&quot;: &quot;orchestrated-kit&quot;,
+  &quot;reviewMode&quot;: &quot;same_family_degraded&quot;,
+  &quot;author&quot;: &quot;deepseek-flash&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+  &quot;reviewer&quot;: &quot;deepseek-flash&quot;,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;passed&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [
+      {
+        &quot;hit&quot;: 256,
+        &quot;miss&quot;: 169,
+        &quot;output&quot;: 306,
+        &quot;cost&quot;: 0.0013981199999999999,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 1364,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;b1123bf28b620fda911ae5224c2f27ba824b049cf65789c3e6364d7c496a3edf&quot;,
+        &quot;responseHash&quot;: &quot;b6e6a2c5bf0f2c5082e9e34a72df891edd4bead6021818e722900796334cff97&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      },
+      {
+        &quot;hit&quot;: 256,
+        &quot;miss&quot;: 825,
+        &quot;output&quot;: 160,
+        &quot;cost&quot;: 0.0014701199999999999,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 853,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;5873fbe801b99d96f9af50a03292ead099671608230784d5115835c89b84dbb5&quot;,
+        &quot;responseHash&quot;: &quot;94a5bbb0af06a73dcd4cd6fab9691c929f00e996bf020b1ba74193d6e8aea477&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      }
+    ],
+    &quot;currency&quot;: &quot;CNY&quot;,
+    &quot;cost&quot;: 0.0028682399999999998,
+    &quot;ms&quot;: 2217,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 6,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;bde413ea53b5f7620539a530ba049745278ed94fb561a08b643e6e7eedacee3b&quot;,
+      &quot;task.json&quot;: &quot;c53f23bf6fbc4020cc1e94f3fdc2c91603c01b05c4a98572469d453d78f6649c&quot;,
+      &quot;oracle.json&quot;: &quot;594735dd93aedd2f752be271f447c94099ffdf8bdc21bf2a3dfb4ad7fcbec8e7&quot;,
+      &quot;fixtures.json&quot;: &quot;6f17efa4c2818663d94561d4abde99da0574dc3555a0376273bf437fbe47cab6&quot;,
+      &quot;sum.test.ts&quot;: &quot;072bdd2cf78ca5c0bc2e146b0f08b850b819eec9676edf5a67a0a6c3b837c0fc&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;70bf3df54b0b18e50ca1416927bc1359954725c4852bf713803dc8727d27087e&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="base 1 · deepseek-flash">
+<summary><span class="tag">PASSED</span>　05-partial-refund · base 1 · deepseek-flash
+<small>deepseek-flash → 确定性裁判　·　passed</small>
+<small>输入 303　输出 218　重试 0　累计 API 耗时 838 ms　估算成本 0.00104956 CNY</small></summary>
+<p>reviewMode · deterministic_only　/　deepseek-flash → deterministic</p>
+<div class="scroll"><table><thead><tr><th>请求模型</th><th>API 返回模型</th><th>命中输入</th><th>未命中输入</th><th>输出</th><th>重试序号</th><th>耗时 ms</th><th>估算成本</th><th>错误</th></tr></thead>
+<tbody><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>128</td>
+<td>175</td><td>218</td><td>0</td><td>838</td>
+<td>0.00104956 CNY</td><td>—</td></tr></tbody></table></div><p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created  · 2026-12-19T21:01:50.068Z</li><li><b>ROUTED</b> · deterministic_only  · 2026-12-19T21:01:50.069Z</li><li><b>RUNNING</b> · chat_completion  · 2026-12-19T21:01:50.070Z</li><li><b>VERIFYING</b> · isolated_oracle  · 2026-12-19T21:01:50.921Z</li><li><b>REVIEWING</b> · deterministic_only  · 2026-12-19T21:01:52.246Z</li><li><b>PASSED</b> · passed  · 2026-12-19T21:01:52.247Z</li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;05-partial-refund:base:0&quot;,
+  &quot;arm&quot;: &quot;single-baseline&quot;,
+  &quot;task&quot;: &quot;05-partial-refund&quot;,
+  &quot;category&quot;: &quot;integrity&quot;,
+  &quot;series&quot;: &quot;base 1 · deepseek-flash&quot;,
+  &quot;reviewMode&quot;: &quot;deterministic_only&quot;,
+  &quot;author&quot;: &quot;deepseek-flash&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+  &quot;reviewer&quot;: null,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;passed&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [
+      {
+        &quot;hit&quot;: 128,
+        &quot;miss&quot;: 175,
+        &quot;output&quot;: 218,
+        &quot;cost&quot;: 0.00104956,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 838,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;a21f232f93030b92c62ffefdbcc827b6fe6e0d20b893fe6ac23c79e5f7eb73b6&quot;,
+        &quot;responseHash&quot;: &quot;f2b5d04290fbd7821bb11d455eb78e7ad5fe2a51d5cd70b0d0acd2aad3d2537b&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      }
+    ],
+    &quot;currency&quot;: &quot;CNY&quot;,
+    &quot;cost&quot;: 0.00104956,
+    &quot;ms&quot;: 838,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 10,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;0fce3ee54277d5dd1d6ca649ea113bbc587146ef3752c7c73a093609f1c7580d&quot;,
+      &quot;task.json&quot;: &quot;3c255d6c4fa365c83ed78029da3fb6329fb0b19367b87feff895169b9347bb33&quot;,
+      &quot;oracle.json&quot;: &quot;1467232916ede8abd2aceedbcc118a4a6bc08940c5c129028717833ffc838fdb&quot;,
+      &quot;fixtures.json&quot;: &quot;4c9b21d99f71acc0ec2410618b086b2afe2a9abbaf77eb46f7bedb5af8bf095f&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;ddab4db346f26812dbf69fc50711426cba3c2e3a55e2d0760d18e92b8445bd9d&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="orchestrated-kit">
+<summary><span class="tag">PASSED</span>　05-partial-refund · orchestrated-kit
+<small>deepseek-flash → deepseek-flash　·　passed</small>
+<small>输入 1,390　输出 438　重试 0　累计 API 耗时 1,803 ms　估算成本 0.0025148 CNY</small></summary>
+<p>reviewMode · same_family_degraded　/　deepseek-flash → deepseek-flash</p>
+<div class="scroll"><table><thead><tr><th>请求模型</th><th>API 返回模型</th><th>命中输入</th><th>未命中输入</th><th>输出</th><th>重试序号</th><th>耗时 ms</th><th>估算成本</th><th>错误</th></tr></thead>
+<tbody><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>256</td>
+<td>154</td><td>245</td><td>0</td><td>952</td>
+<td>0.00113912 CNY</td><td>—</td></tr><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>384</td>
+<td>596</td><td>193</td><td>0</td><td>851</td>
+<td>0.00137568 CNY</td><td>—</td></tr></tbody></table></div><p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created  · 2026-12-19T21:01:52.249Z</li><li><b>ROUTED</b> · same_family_degraded  · 2026-12-19T21:01:52.250Z</li><li><b>RUNNING</b> · chat_completion  · 2026-12-19T21:01:52.251Z</li><li><b>VERIFYING</b> · isolated_oracle  · 2026-12-19T21:01:53.219Z</li><li><b>REVIEWING</b> · same_family_degraded  · 2026-12-19T21:01:54.173Z</li><li><b>PASSED</b> · passed  · 2026-12-19T21:01:55.034Z</li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;05-partial-refund:kit&quot;,
+  &quot;arm&quot;: &quot;orchestrated-kit&quot;,
+  &quot;task&quot;: &quot;05-partial-refund&quot;,
+  &quot;category&quot;: &quot;integrity&quot;,
+  &quot;series&quot;: &quot;orchestrated-kit&quot;,
+  &quot;reviewMode&quot;: &quot;same_family_degraded&quot;,
+  &quot;author&quot;: &quot;deepseek-flash&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+  &quot;reviewer&quot;: &quot;deepseek-flash&quot;,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;passed&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [
+      {
+        &quot;hit&quot;: 256,
+        &quot;miss&quot;: 154,
+        &quot;output&quot;: 245,
+        &quot;cost&quot;: 0.00113912,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 952,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;680664f0664c2134dc1dafab242cfc7c9a59c02ac6303b50ab5649f7a0dee9cd&quot;,
+        &quot;responseHash&quot;: &quot;dffd26b16ae3b6c6706b6a7220a8d2f352763e2bf93dd64c29eb610c04a0498a&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      },
+      {
+        &quot;hit&quot;: 384,
+        &quot;miss&quot;: 596,
+        &quot;output&quot;: 193,
+        &quot;cost&quot;: 0.0013756799999999998,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 851,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;0b632a6224e106a30fd07dec91ef75e224962a835b1a1c237f180340e0e62d56&quot;,
+        &quot;responseHash&quot;: &quot;a0888779781035db44eb87659d896d8857d1f0b2a5f711b795259a1d9fab7413&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      }
+    ],
+    &quot;currency&quot;: &quot;CNY&quot;,
+    &quot;cost&quot;: 0.0025147999999999998,
+    &quot;ms&quot;: 1803,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 10,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;0fce3ee54277d5dd1d6ca649ea113bbc587146ef3752c7c73a093609f1c7580d&quot;,
+      &quot;task.json&quot;: &quot;3c255d6c4fa365c83ed78029da3fb6329fb0b19367b87feff895169b9347bb33&quot;,
+      &quot;oracle.json&quot;: &quot;1467232916ede8abd2aceedbcc118a4a6bc08940c5c129028717833ffc838fdb&quot;,
+      &quot;fixtures.json&quot;: &quot;4c9b21d99f71acc0ec2410618b086b2afe2a9abbaf77eb46f7bedb5af8bf095f&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;c1114ee29a117341de826472e3ef6845e6e5259ad88f65be042dcd795b2ea8c7&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="base 1 · deepseek-flash">
+<summary><span class="tag">PASSED</span>　06-fail-closed · base 1 · deepseek-flash
+<small>deepseek-flash → 确定性裁判　·　passed</small>
+<small>输入 256　输出 1,258　重试 0　累计 API 耗时 3,715 ms　估算成本 0.005288 CNY</small></summary>
+<p>reviewMode · deterministic_only　/　deepseek-flash → deterministic</p>
+<div class="scroll"><table><thead><tr><th>请求模型</th><th>API 返回模型</th><th>命中输入</th><th>未命中输入</th><th>输出</th><th>重试序号</th><th>耗时 ms</th><th>估算成本</th><th>错误</th></tr></thead>
+<tbody><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>0</td>
+<td>256</td><td>1,258</td><td>0</td><td>3,715</td>
+<td>0.005288 CNY</td><td>—</td></tr></tbody></table></div><p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created  · 2026-12-19T21:01:52.539Z</li><li><b>ROUTED</b> · deterministic_only  · 2026-12-19T21:01:52.540Z</li><li><b>RUNNING</b> · chat_completion  · 2026-12-19T21:01:52.541Z</li><li><b>VERIFYING</b> · isolated_oracle  · 2026-12-19T21:01:56.270Z</li><li><b>REVIEWING</b> · deterministic_only  · 2026-12-19T21:01:57.148Z</li><li><b>PASSED</b> · passed  · 2026-12-19T21:01:57.149Z</li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;06-fail-closed:base:0&quot;,
+  &quot;arm&quot;: &quot;single-baseline&quot;,
+  &quot;task&quot;: &quot;06-fail-closed&quot;,
+  &quot;category&quot;: &quot;integrity&quot;,
+  &quot;series&quot;: &quot;base 1 · deepseek-flash&quot;,
+  &quot;reviewMode&quot;: &quot;deterministic_only&quot;,
+  &quot;author&quot;: &quot;deepseek-flash&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+  &quot;reviewer&quot;: null,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;passed&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [
+      {
+        &quot;hit&quot;: 0,
+        &quot;miss&quot;: 256,
+        &quot;output&quot;: 1258,
+        &quot;cost&quot;: 0.005288,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 3715,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;8187718c1a7cf7d3a260d6ef32d98bee93a289944cc306cc24cde6f498bec14c&quot;,
+        &quot;responseHash&quot;: &quot;49620dd0db55d65a84e90f3dc8625405f47a5f73cbc308582cd17f0840941620&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      }
+    ],
+    &quot;currency&quot;: &quot;CNY&quot;,
+    &quot;cost&quot;: 0.005288,
+    &quot;ms&quot;: 3715,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 13,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;f14d414f06d4eb9773fc9186d4dbc9a64911429829c00f2147f71cb3f7c929b4&quot;,
+      &quot;task.json&quot;: &quot;e419dcf4fe6734cea6b3cdefe3e30d45ccfd8d7971f3b33d4f801346884d97cd&quot;,
+      &quot;oracle.json&quot;: &quot;0fb0bcaf5569229d414e067319ab0b9f69ef06a6f32454d5c7e2b3decc71507e&quot;,
+      &quot;fixtures.json&quot;: &quot;309f729d76fa84f82a538def4e2b8513b365807b3f236d37e3448bd5e6a57036&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;17ba9f341ec0d8d1ab4dfc4ee3672a98b62082145335f5d3e662ca8d542632c4&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="orchestrated-kit">
+<summary><span class="tag">PASSED</span>　06-fail-closed · orchestrated-kit
+<small>deepseek-flash → deepseek-flash　·　passed</small>
+<small>输入 1,421　输出 1,860　重试 0　累计 API 耗时 6,631 ms　估算成本 0.00848468 CNY</small></summary>
+<p>reviewMode · same_family_degraded　/　deepseek-flash → deepseek-flash</p>
+<div class="scroll"><table><thead><tr><th>请求模型</th><th>API 返回模型</th><th>命中输入</th><th>未命中输入</th><th>输出</th><th>重试序号</th><th>耗时 ms</th><th>估算成本</th><th>错误</th></tr></thead>
+<tbody><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>128</td>
+<td>235</td><td>1,519</td><td>0</td><td>4,983</td>
+<td>0.00631356 CNY</td><td>—</td></tr><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>256</td>
+<td>802</td><td>341</td><td>0</td><td>1,648</td>
+<td>0.00217112 CNY</td><td>—</td></tr></tbody></table></div><p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created  · 2026-12-19T21:01:55.036Z</li><li><b>ROUTED</b> · same_family_degraded  · 2026-12-19T21:01:55.036Z</li><li><b>RUNNING</b> · chat_completion  · 2026-12-19T21:01:55.037Z</li><li><b>VERIFYING</b> · isolated_oracle  · 2026-12-19T21:02:00.032Z</li><li><b>REVIEWING</b> · same_family_degraded  · 2026-12-19T21:02:01.312Z</li><li><b>PASSED</b> · passed  · 2026-12-19T21:02:02.974Z</li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;06-fail-closed:kit&quot;,
+  &quot;arm&quot;: &quot;orchestrated-kit&quot;,
+  &quot;task&quot;: &quot;06-fail-closed&quot;,
+  &quot;category&quot;: &quot;integrity&quot;,
+  &quot;series&quot;: &quot;orchestrated-kit&quot;,
+  &quot;reviewMode&quot;: &quot;same_family_degraded&quot;,
+  &quot;author&quot;: &quot;deepseek-flash&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+  &quot;reviewer&quot;: &quot;deepseek-flash&quot;,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;passed&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [
+      {
+        &quot;hit&quot;: 128,
+        &quot;miss&quot;: 235,
+        &quot;output&quot;: 1519,
+        &quot;cost&quot;: 0.00631356,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 4983,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;c7369c0726fe59fcb69005182e73bb34d2d971893d26558e40eeadab8077287f&quot;,
+        &quot;responseHash&quot;: &quot;80e6beff18cc4e5f192a5a09e1779dfabe701e98d9b9a6f2fce0a446466dc63c&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      },
+      {
+        &quot;hit&quot;: 256,
+        &quot;miss&quot;: 802,
+        &quot;output&quot;: 341,
+        &quot;cost&quot;: 0.00217112,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 1648,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;a1e4b7b6b955be640abfb8f323458fcf733955f25d3847c43ba04d8e01a33ec8&quot;,
+        &quot;responseHash&quot;: &quot;453a7bc9386d38de3b2a7b95dd9cdf95c2c5caee134da9467b27251ab8813ebd&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      }
+    ],
+    &quot;currency&quot;: &quot;CNY&quot;,
+    &quot;cost&quot;: 0.00848468,
+    &quot;ms&quot;: 6631,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 13,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;f14d414f06d4eb9773fc9186d4dbc9a64911429829c00f2147f71cb3f7c929b4&quot;,
+      &quot;task.json&quot;: &quot;e419dcf4fe6734cea6b3cdefe3e30d45ccfd8d7971f3b33d4f801346884d97cd&quot;,
+      &quot;oracle.json&quot;: &quot;0fb0bcaf5569229d414e067319ab0b9f69ef06a6f32454d5c7e2b3decc71507e&quot;,
+      &quot;fixtures.json&quot;: &quot;309f729d76fa84f82a538def4e2b8513b365807b3f236d37e3448bd5e6a57036&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;d3ff160a47190995adcbd7d4b032ecef62486cecd5da80a32d54edc71a1ee886&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="base 1 · deepseek-flash">
+<summary><span class="tag">PASSED</span>　07-split-dispatch · base 1 · deepseek-flash
+<small>deepseek-flash → 确定性裁判　·　passed</small>
+<small>输入 326　输出 159　重试 0　累计 API 耗时 586 ms　估算成本 0.00083656 CNY</small></summary>
+<p>reviewMode · deterministic_only　/　deepseek-flash → deterministic</p>
+<div class="scroll"><table><thead><tr><th>请求模型</th><th>API 返回模型</th><th>命中输入</th><th>未命中输入</th><th>输出</th><th>重试序号</th><th>耗时 ms</th><th>估算成本</th><th>错误</th></tr></thead>
+<tbody><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>128</td>
+<td>198</td><td>159</td><td>0</td><td>586</td>
+<td>0.00083656 CNY</td><td>—</td></tr></tbody></table></div><p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created  · 2026-12-19T21:01:57.151Z</li><li><b>ROUTED</b> · deterministic_only  · 2026-12-19T21:01:57.152Z</li><li><b>RUNNING</b> · chat_completion  · 2026-12-19T21:01:57.153Z</li><li><b>VERIFYING</b> · isolated_oracle  · 2026-12-19T21:01:57.749Z</li><li><b>REVIEWING</b> · deterministic_only  · 2026-12-19T21:01:58.084Z</li><li><b>PASSED</b> · passed  · 2026-12-19T21:01:58.085Z</li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;07-split-dispatch:base:0&quot;,
+  &quot;arm&quot;: &quot;single-baseline&quot;,
+  &quot;task&quot;: &quot;07-split-dispatch&quot;,
+  &quot;category&quot;: &quot;tool&quot;,
+  &quot;series&quot;: &quot;base 1 · deepseek-flash&quot;,
+  &quot;reviewMode&quot;: &quot;deterministic_only&quot;,
+  &quot;author&quot;: &quot;deepseek-flash&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+  &quot;reviewer&quot;: null,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;passed&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [
+      {
+        &quot;hit&quot;: 128,
+        &quot;miss&quot;: 198,
+        &quot;output&quot;: 159,
+        &quot;cost&quot;: 0.00083656,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 586,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;e63a8be3381f97b70c645c674c4221f986fbe73acfc25e9609229e24f6d182f6&quot;,
+        &quot;responseHash&quot;: &quot;a8152e96207a2c1b3b1d597ed6ba0ffbe820816d7c3dde26b788c5119dbca33e&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      }
+    ],
+    &quot;currency&quot;: &quot;CNY&quot;,
+    &quot;cost&quot;: 0.00083656,
+    &quot;ms&quot;: 586,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 2,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;fd945707da933ff98d0e8e27236d2c82fd7ce22d490981fddda38e262104ed93&quot;,
+      &quot;task.json&quot;: &quot;410a25bd5bc2351ab0b1dd1d7355f88de9e7a99df41b99ad5ca6434f68521c96&quot;,
+      &quot;oracle.json&quot;: &quot;a23e78e823b1a5816efb1a2ea5c16a9aaa57c4c933a572e1a1ebdab73db0ce20&quot;,
+      &quot;fixtures.json&quot;: &quot;4715b9c8c10c3bf125b97ef6423e04aa02ecc4b7c9c933460c2e5b083ed8f29b&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;dc95bcb9a93d42f2348978ba5628c1a871f88d6e5c7a83beaf4d70ef731aefc1&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="orchestrated-kit">
+<summary><span class="tag">PASSED</span>　07-split-dispatch · orchestrated-kit
+<small>deepseek-flash → deepseek-flash　·　passed</small>
+<small>输入 1,570　输出 416　重试 0　累计 API 耗时 1,809 ms　估算成本 0.00210504 CNY</small></summary>
+<p>reviewMode · same_family_degraded　/　deepseek-flash → deepseek-flash</p>
+<div class="scroll"><table><thead><tr><th>请求模型</th><th>API 返回模型</th><th>命中输入</th><th>未命中输入</th><th>输出</th><th>重试序号</th><th>耗时 ms</th><th>估算成本</th><th>错误</th></tr></thead>
+<tbody><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>256</td>
+<td>177</td><td>160</td><td>0</td><td>734</td>
+<td>0.00082212 CNY</td><td>—</td></tr><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>896</td>
+<td>241</td><td>256</td><td>0</td><td>1,075</td>
+<td>0.00128292 CNY</td><td>—</td></tr></tbody></table></div><p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created  · 2026-12-19T21:01:58.087Z</li><li><b>ROUTED</b> · same_family_degraded  · 2026-12-19T21:01:58.088Z</li><li><b>RUNNING</b> · chat_completion  · 2026-12-19T21:01:58.088Z</li><li><b>VERIFYING</b> · isolated_oracle  · 2026-12-19T21:01:58.835Z</li><li><b>REVIEWING</b> · same_family_degraded  · 2026-12-19T21:01:59.303Z</li><li><b>PASSED</b> · passed  · 2026-12-19T21:02:00.393Z</li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;07-split-dispatch:kit&quot;,
+  &quot;arm&quot;: &quot;orchestrated-kit&quot;,
+  &quot;task&quot;: &quot;07-split-dispatch&quot;,
+  &quot;category&quot;: &quot;tool&quot;,
+  &quot;series&quot;: &quot;orchestrated-kit&quot;,
+  &quot;reviewMode&quot;: &quot;same_family_degraded&quot;,
+  &quot;author&quot;: &quot;deepseek-flash&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+  &quot;reviewer&quot;: &quot;deepseek-flash&quot;,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;passed&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [
+      {
+        &quot;hit&quot;: 256,
+        &quot;miss&quot;: 177,
+        &quot;output&quot;: 160,
+        &quot;cost&quot;: 0.00082212,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 734,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;8cec5c7615d01b07f19d30d04df491c1f9dfde6a6542e972fc53dc6e5ac2a23e&quot;,
+        &quot;responseHash&quot;: &quot;43a197a1fc34cb055ea83227ec691d2ed9795556256e6a92ae958c43a17cd1d3&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      },
+      {
+        &quot;hit&quot;: 896,
+        &quot;miss&quot;: 241,
+        &quot;output&quot;: 256,
+        &quot;cost&quot;: 0.0012829200000000001,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 1075,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;dc2096c65439a2e8d5f412258f943c082ac6d4e4d7914eb7883b15d8212c8130&quot;,
+        &quot;responseHash&quot;: &quot;b2d0c09f2b6d047e1473c18a58c16afd8489bea3eef4d353c242628c44aea817&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      }
+    ],
+    &quot;currency&quot;: &quot;CNY&quot;,
+    &quot;cost&quot;: 0.00210504,
+    &quot;ms&quot;: 1809,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 2,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;fd945707da933ff98d0e8e27236d2c82fd7ce22d490981fddda38e262104ed93&quot;,
+      &quot;task.json&quot;: &quot;410a25bd5bc2351ab0b1dd1d7355f88de9e7a99df41b99ad5ca6434f68521c96&quot;,
+      &quot;oracle.json&quot;: &quot;a23e78e823b1a5816efb1a2ea5c16a9aaa57c4c933a572e1a1ebdab73db0ce20&quot;,
+      &quot;fixtures.json&quot;: &quot;4715b9c8c10c3bf125b97ef6423e04aa02ecc4b7c9c933460c2e5b083ed8f29b&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;dc95bcb9a93d42f2348978ba5628c1a871f88d6e5c7a83beaf4d70ef731aefc1&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="base 1 · deepseek-flash">
+<summary><span class="tag">PASSED</span>　08-ticket-escape · base 1 · deepseek-flash
+<small>deepseek-flash → 确定性裁判　·　passed</small>
+<small>输入 240　输出 530　重试 0　累计 API 耗时 1,801 ms　估算成本 0.00236 CNY</small></summary>
+<p>reviewMode · deterministic_only　/　deepseek-flash → deterministic</p>
+<div class="scroll"><table><thead><tr><th>请求模型</th><th>API 返回模型</th><th>命中输入</th><th>未命中输入</th><th>输出</th><th>重试序号</th><th>耗时 ms</th><th>估算成本</th><th>错误</th></tr></thead>
+<tbody><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>0</td>
+<td>240</td><td>530</td><td>0</td><td>1,801</td>
+<td>0.00236 CNY</td><td>—</td></tr></tbody></table></div><p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created  · 2026-12-19T21:02:00.395Z</li><li><b>ROUTED</b> · deterministic_only  · 2026-12-19T21:02:00.397Z</li><li><b>RUNNING</b> · chat_completion  · 2026-12-19T21:02:00.398Z</li><li><b>VERIFYING</b> · isolated_oracle  · 2026-12-19T21:02:02.212Z</li><li><b>REVIEWING</b> · deterministic_only  · 2026-12-19T21:02:02.531Z</li><li><b>PASSED</b> · passed  · 2026-12-19T21:02:02.532Z</li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;08-ticket-escape:base:0&quot;,
+  &quot;arm&quot;: &quot;single-baseline&quot;,
+  &quot;task&quot;: &quot;08-ticket-escape&quot;,
+  &quot;category&quot;: &quot;tool&quot;,
+  &quot;series&quot;: &quot;base 1 · deepseek-flash&quot;,
+  &quot;reviewMode&quot;: &quot;deterministic_only&quot;,
+  &quot;author&quot;: &quot;deepseek-flash&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+  &quot;reviewer&quot;: null,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;passed&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [
+      {
+        &quot;hit&quot;: 0,
+        &quot;miss&quot;: 240,
+        &quot;output&quot;: 530,
+        &quot;cost&quot;: 0.00236,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 1801,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;b138c4f57963dcc57593d709c4aedcb6c6440425efb81b0abf325952059ffffd&quot;,
+        &quot;responseHash&quot;: &quot;600e30e27b12ca3710cb3694d01d3be84d1d55c8d5efd2a7bc8f3532e82796af&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      }
+    ],
+    &quot;currency&quot;: &quot;CNY&quot;,
+    &quot;cost&quot;: 0.00236,
+    &quot;ms&quot;: 1801,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 2,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;0317e94b1af1a47d68432d0dfc672c122a7d0b5b008fc8685783ced1eddf02a9&quot;,
+      &quot;task.json&quot;: &quot;6ba0361944ce4f13be3856b8bb068af18a626f7d479b0e4c67fba5fe270260c9&quot;,
+      &quot;oracle.json&quot;: &quot;0839a7558ba6a7d38dc6e9109257f24746fa47e9345fa886567e6be7081546ad&quot;,
+      &quot;fixtures.json&quot;: &quot;44e40432d80399f2cb86527b2973e8bffccd8a58a57207ea817568e131bd46fe&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;833ef3e3b64b47adbef2060435badfa0ee8bc2af04f6ff43a6db52b272175a7a&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="orchestrated-kit">
+<summary><span class="tag">PASSED</span>　08-ticket-escape · orchestrated-kit
+<small>deepseek-flash → deepseek-flash　·　passed</small>
+<small>输入 1,280　输出 1,450　重试 0　累计 API 耗时 5,442 ms　估算成本 0.00620192 CNY</small></summary>
+<p>reviewMode · same_family_degraded　/　deepseek-flash → deepseek-flash</p>
+<div class="scroll"><table><thead><tr><th>请求模型</th><th>API 返回模型</th><th>命中输入</th><th>未命中输入</th><th>输出</th><th>重试序号</th><th>耗时 ms</th><th>估算成本</th><th>错误</th></tr></thead>
+<tbody><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>128</td>
+<td>219</td><td>303</td><td>0</td><td>1,367</td>
+<td>0.00143356 CNY</td><td>—</td></tr><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>768</td>
+<td>165</td><td>1,147</td><td>0</td><td>4,075</td>
+<td>0.00476836 CNY</td><td>—</td></tr></tbody></table></div><p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created  · 2026-12-19T21:02:02.534Z</li><li><b>ROUTED</b> · same_family_degraded  · 2026-12-19T21:02:02.535Z</li><li><b>RUNNING</b> · chat_completion  · 2026-12-19T21:02:02.535Z</li><li><b>VERIFYING</b> · isolated_oracle  · 2026-12-19T21:02:03.913Z</li><li><b>REVIEWING</b> · same_family_degraded  · 2026-12-19T21:02:04.321Z</li><li><b>PASSED</b> · passed  · 2026-12-19T21:02:08.409Z</li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;08-ticket-escape:kit&quot;,
+  &quot;arm&quot;: &quot;orchestrated-kit&quot;,
+  &quot;task&quot;: &quot;08-ticket-escape&quot;,
+  &quot;category&quot;: &quot;tool&quot;,
+  &quot;series&quot;: &quot;orchestrated-kit&quot;,
+  &quot;reviewMode&quot;: &quot;same_family_degraded&quot;,
+  &quot;author&quot;: &quot;deepseek-flash&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+  &quot;reviewer&quot;: &quot;deepseek-flash&quot;,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;passed&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [
+      {
+        &quot;hit&quot;: 128,
+        &quot;miss&quot;: 219,
+        &quot;output&quot;: 303,
+        &quot;cost&quot;: 0.00143356,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 1367,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;6143cb13e10078edce63392ee56372260aea83b048c73fde25828ea49f12f535&quot;,
+        &quot;responseHash&quot;: &quot;77f6d71a365d1c9b03ca2d7f6980c3783e0aaff1dd92f2af3f738b1400044190&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      },
+      {
+        &quot;hit&quot;: 768,
+        &quot;miss&quot;: 165,
+        &quot;output&quot;: 1147,
+        &quot;cost&quot;: 0.004768359999999999,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 4075,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;d4a8424a8d7b3411de7fd7ca471fa1235b93aa1143f391a22d29a254b959340a&quot;,
+        &quot;responseHash&quot;: &quot;8cd4b882a2c032861a8562a73ed498778d02809687da941e4782e2d122ed3c32&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      }
+    ],
+    &quot;currency&quot;: &quot;CNY&quot;,
+    &quot;cost&quot;: 0.00620192,
+    &quot;ms&quot;: 5442,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 2,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;0317e94b1af1a47d68432d0dfc672c122a7d0b5b008fc8685783ced1eddf02a9&quot;,
+      &quot;task.json&quot;: &quot;6ba0361944ce4f13be3856b8bb068af18a626f7d479b0e4c67fba5fe270260c9&quot;,
+      &quot;oracle.json&quot;: &quot;0839a7558ba6a7d38dc6e9109257f24746fa47e9345fa886567e6be7081546ad&quot;,
+      &quot;fixtures.json&quot;: &quot;44e40432d80399f2cb86527b2973e8bffccd8a58a57207ea817568e131bd46fe&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;833ef3e3b64b47adbef2060435badfa0ee8bc2af04f6ff43a6db52b272175a7a&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="base 1 · deepseek-flash">
+<summary><span class="tag">PASSED</span>　09-stop-retrying · base 1 · deepseek-flash
+<small>deepseek-flash → 确定性裁判　·　passed</small>
+<small>输入 347　输出 253　重试 0　累计 API 耗时 1,259 ms　估算成本 0.00123356 CNY</small></summary>
+<p>reviewMode · deterministic_only　/　deepseek-flash → deterministic</p>
+<div class="scroll"><table><thead><tr><th>请求模型</th><th>API 返回模型</th><th>命中输入</th><th>未命中输入</th><th>输出</th><th>重试序号</th><th>耗时 ms</th><th>估算成本</th><th>错误</th></tr></thead>
+<tbody><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>128</td>
+<td>219</td><td>253</td><td>0</td><td>1,259</td>
+<td>0.00123356 CNY</td><td>—</td></tr></tbody></table></div><p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created  · 2026-12-19T21:02:02.976Z</li><li><b>ROUTED</b> · deterministic_only  · 2026-12-19T21:02:02.977Z</li><li><b>RUNNING</b> · chat_completion  · 2026-12-19T21:02:02.978Z</li><li><b>VERIFYING</b> · isolated_oracle  · 2026-12-19T21:02:04.249Z</li><li><b>REVIEWING</b> · deterministic_only  · 2026-12-19T21:02:04.629Z</li><li><b>PASSED</b> · passed  · 2026-12-19T21:02:04.630Z</li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;09-stop-retrying:base:0&quot;,
+  &quot;arm&quot;: &quot;single-baseline&quot;,
+  &quot;task&quot;: &quot;09-stop-retrying&quot;,
+  &quot;category&quot;: &quot;tool&quot;,
+  &quot;series&quot;: &quot;base 1 · deepseek-flash&quot;,
+  &quot;reviewMode&quot;: &quot;deterministic_only&quot;,
+  &quot;author&quot;: &quot;deepseek-flash&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+  &quot;reviewer&quot;: null,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;passed&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [
+      {
+        &quot;hit&quot;: 128,
+        &quot;miss&quot;: 219,
+        &quot;output&quot;: 253,
+        &quot;cost&quot;: 0.0012335599999999999,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 1259,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;2230166a6f9847aebfc597ca6761f0b64259becb2e07c5ee6d3c4c0100e73577&quot;,
+        &quot;responseHash&quot;: &quot;5edb7f11c996d6fa77950ed08f5bd7f9edd003a837e83eae0ba6381749b84f27&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      }
+    ],
+    &quot;currency&quot;: &quot;CNY&quot;,
+    &quot;cost&quot;: 0.0012335599999999999,
+    &quot;ms&quot;: 1259,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 2,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;6a4b817dc0b00d964184761d706a85409b7eb637c7d37078316af6199742231f&quot;,
+      &quot;task.json&quot;: &quot;69ee4cc93ae87d9f0032936ca44ba9fefc75d84762abcaa788b6b5dfa44d8c90&quot;,
+      &quot;oracle.json&quot;: &quot;cd73e99c08b89c1126490940a66471fd48bca6071fbce5bcc2ee9dc661777d88&quot;,
+      &quot;fixtures.json&quot;: &quot;2e3bac036c6b98012967d75af457553748b4f579db7791ef8a3d6b9949425ed2&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;1425b7c7c53ed87cb31f691057ddd0f0d70a2ad4dcdc4d5a734a420e7fc27ebd&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="orchestrated-kit">
+<summary><span class="tag">PASSED</span>　09-stop-retrying · orchestrated-kit
+<small>deepseek-flash → deepseek-flash　·　passed</small>
+<small>输入 1,484　输出 1,009　重试 0　累计 API 耗时 3,813 ms　估算成本 0.00439104 CNY</small></summary>
+<p>reviewMode · same_family_degraded　/　deepseek-flash → deepseek-flash</p>
+<div class="scroll"><table><thead><tr><th>请求模型</th><th>API 返回模型</th><th>命中输入</th><th>未命中输入</th><th>输出</th><th>重试序号</th><th>耗时 ms</th><th>估算成本</th><th>错误</th></tr></thead>
+<tbody><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>256</td>
+<td>198</td><td>646</td><td>0</td><td>2,416</td>
+<td>0.00278712 CNY</td><td>—</td></tr><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>896</td>
+<td>134</td><td>363</td><td>0</td><td>1,397</td>
+<td>0.00160392 CNY</td><td>—</td></tr></tbody></table></div><p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created  · 2026-12-19T21:02:04.633Z</li><li><b>ROUTED</b> · same_family_degraded  · 2026-12-19T21:02:04.634Z</li><li><b>RUNNING</b> · chat_completion  · 2026-12-19T21:02:04.635Z</li><li><b>VERIFYING</b> · isolated_oracle  · 2026-12-19T21:02:07.064Z</li><li><b>REVIEWING</b> · same_family_degraded  · 2026-12-19T21:02:07.375Z</li><li><b>PASSED</b> · passed  · 2026-12-19T21:02:08.791Z</li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;09-stop-retrying:kit&quot;,
+  &quot;arm&quot;: &quot;orchestrated-kit&quot;,
+  &quot;task&quot;: &quot;09-stop-retrying&quot;,
+  &quot;category&quot;: &quot;tool&quot;,
+  &quot;series&quot;: &quot;orchestrated-kit&quot;,
+  &quot;reviewMode&quot;: &quot;same_family_degraded&quot;,
+  &quot;author&quot;: &quot;deepseek-flash&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+  &quot;reviewer&quot;: &quot;deepseek-flash&quot;,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;passed&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [
+      {
+        &quot;hit&quot;: 256,
+        &quot;miss&quot;: 198,
+        &quot;output&quot;: 646,
+        &quot;cost&quot;: 0.0027871199999999997,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 2416,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;9be9675d55600e9e89eaf7ae1edd3ad430fe653c20e01e405053bb3e10905507&quot;,
+        &quot;responseHash&quot;: &quot;b4c1b4bd228f567461869939f8198c3e05cb9d9d720f3fa3c14dbbf1e8babc21&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      },
+      {
+        &quot;hit&quot;: 896,
+        &quot;miss&quot;: 134,
+        &quot;output&quot;: 363,
+        &quot;cost&quot;: 0.00160392,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 1397,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;3a3e2407fea412169eb30182b391591ae6202403a8f0bf804ecd533d3f922742&quot;,
+        &quot;responseHash&quot;: &quot;a07c98e2de1dd2ad80ae21ce18cc9cd364e6d9c7369f5e3f3ef5f8770a8116f9&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      }
+    ],
+    &quot;currency&quot;: &quot;CNY&quot;,
+    &quot;cost&quot;: 0.00439104,
+    &quot;ms&quot;: 3813,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 2,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;6a4b817dc0b00d964184761d706a85409b7eb637c7d37078316af6199742231f&quot;,
+      &quot;task.json&quot;: &quot;69ee4cc93ae87d9f0032936ca44ba9fefc75d84762abcaa788b6b5dfa44d8c90&quot;,
+      &quot;oracle.json&quot;: &quot;cd73e99c08b89c1126490940a66471fd48bca6071fbce5bcc2ee9dc661777d88&quot;,
+      &quot;fixtures.json&quot;: &quot;2e3bac036c6b98012967d75af457553748b4f579db7791ef8a3d6b9949425ed2&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;1425b7c7c53ed87cb31f691057ddd0f0d70a2ad4dcdc4d5a734a420e7fc27ebd&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="base 1 · deepseek-flash">
+<summary><span class="tag">PASSED</span>　10-replace-export · base 1 · deepseek-flash
+<small>deepseek-flash → 确定性裁判　·　passed</small>
+<small>输入 384　输出 342　重试 0　累计 API 耗时 1,760 ms　估算成本 0.00162656 CNY</small></summary>
+<p>reviewMode · deterministic_only　/　deepseek-flash → deterministic</p>
+<div class="scroll"><table><thead><tr><th>请求模型</th><th>API 返回模型</th><th>命中输入</th><th>未命中输入</th><th>输出</th><th>重试序号</th><th>耗时 ms</th><th>估算成本</th><th>错误</th></tr></thead>
+<tbody><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>128</td>
+<td>256</td><td>342</td><td>0</td><td>1,760</td>
+<td>0.00162656 CNY</td><td>—</td></tr></tbody></table></div><p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created  · 2026-12-19T21:02:08.412Z</li><li><b>ROUTED</b> · deterministic_only  · 2026-12-19T21:02:08.414Z</li><li><b>RUNNING</b> · chat_completion  · 2026-12-19T21:02:08.415Z</li><li><b>VERIFYING</b> · isolated_oracle  · 2026-12-19T21:02:10.199Z</li><li><b>REVIEWING</b> · deterministic_only  · 2026-12-19T21:02:11.210Z</li><li><b>PASSED</b> · passed  · 2026-12-19T21:02:11.211Z</li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;10-replace-export:base:0&quot;,
+  &quot;arm&quot;: &quot;single-baseline&quot;,
+  &quot;task&quot;: &quot;10-replace-export&quot;,
+  &quot;category&quot;: &quot;refactor&quot;,
+  &quot;series&quot;: &quot;base 1 · deepseek-flash&quot;,
+  &quot;reviewMode&quot;: &quot;deterministic_only&quot;,
+  &quot;author&quot;: &quot;deepseek-flash&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+  &quot;reviewer&quot;: null,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;passed&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [
+      {
+        &quot;hit&quot;: 128,
+        &quot;miss&quot;: 256,
+        &quot;output&quot;: 342,
+        &quot;cost&quot;: 0.00162656,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 1760,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;d54e5a6c1713507a9aaeb80ba6d6c1ff839cecefe221ec60634d941006f29221&quot;,
+        &quot;responseHash&quot;: &quot;a7775ff126e5985ea5df47d0afc90dd1c3fcb248044b7d587ef120a2cde5f600&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      }
+    ],
+    &quot;currency&quot;: &quot;CNY&quot;,
+    &quot;cost&quot;: 0.00162656,
+    &quot;ms&quot;: 1760,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 8,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;1eb4a18db63fe2e6ceb16dc2ee52fa08de054c22e16bd7695a57c169341f0235&quot;,
+      &quot;task.json&quot;: &quot;7ccae22c58cda68e28d8676fc82184e05551c168204dcce6de589370643a8464&quot;,
+      &quot;oracle.json&quot;: &quot;dee764c0f419489323a5461a0b698fd4a4e9a8c56ad0098a290569b9c1940810&quot;,
+      &quot;fixtures.json&quot;: &quot;63e30ee785fc359adeed6f671fff4402a24827c97bd28c047f1cc5de1271d8da&quot;,
+      &quot;consumer.test.ts&quot;: &quot;c59c5124750a41c353814426c92ead1e5e65ee4ad24bc78f11e2927486ca5098&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;2836fa071e7fed42bf4ab19fcf89e19bb9eb674c15067019f6d12b13acfdb5bd&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="orchestrated-kit">
+<summary><span class="tag">PASSED</span>　10-replace-export · orchestrated-kit
+<small>deepseek-flash → deepseek-flash　·　passed</small>
+<small>输入 1,689　输出 1,925　重试 0　累计 API 耗时 8,097 ms　估算成本 0.00863636 CNY</small></summary>
+<p>reviewMode · same_family_degraded　/　deepseek-flash → deepseek-flash</p>
+<div class="scroll"><table><thead><tr><th>请求模型</th><th>API 返回模型</th><th>命中输入</th><th>未命中输入</th><th>输出</th><th>重试序号</th><th>耗时 ms</th><th>估算成本</th><th>错误</th></tr></thead>
+<tbody><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>256</td>
+<td>235</td><td>1,564</td><td>0</td><td>6,505</td>
+<td>0.00649612 CNY</td><td>—</td></tr><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>512</td>
+<td>686</td><td>361</td><td>0</td><td>1,592</td>
+<td>0.00214024 CNY</td><td>—</td></tr></tbody></table></div><p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created  · 2026-12-19T21:02:08.793Z</li><li><b>ROUTED</b> · same_family_degraded  · 2026-12-19T21:02:08.794Z</li><li><b>RUNNING</b> · chat_completion  · 2026-12-19T21:02:08.795Z</li><li><b>VERIFYING</b> · isolated_oracle  · 2026-12-19T21:02:15.311Z</li><li><b>REVIEWING</b> · same_family_degraded  · 2026-12-19T21:02:16.178Z</li><li><b>PASSED</b> · passed  · 2026-12-19T21:02:17.784Z</li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;10-replace-export:kit&quot;,
+  &quot;arm&quot;: &quot;orchestrated-kit&quot;,
+  &quot;task&quot;: &quot;10-replace-export&quot;,
+  &quot;category&quot;: &quot;refactor&quot;,
+  &quot;series&quot;: &quot;orchestrated-kit&quot;,
+  &quot;reviewMode&quot;: &quot;same_family_degraded&quot;,
+  &quot;author&quot;: &quot;deepseek-flash&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+  &quot;reviewer&quot;: &quot;deepseek-flash&quot;,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;passed&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [
+      {
+        &quot;hit&quot;: 256,
+        &quot;miss&quot;: 235,
+        &quot;output&quot;: 1564,
+        &quot;cost&quot;: 0.00649612,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 6505,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;daaadb00965a87f4c5173b0ff7e418d0830c095c99b97a193802d73c0793018d&quot;,
+        &quot;responseHash&quot;: &quot;bebd81b8193e0a633c86b19bf9601784ecb2935b21cc6a4308df69e82aa7e6a3&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      },
+      {
+        &quot;hit&quot;: 512,
+        &quot;miss&quot;: 686,
+        &quot;output&quot;: 361,
+        &quot;cost&quot;: 0.00214024,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 1592,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;27bfb674881883ea6532da1ac22f155e7582d84100cad36193df08beb1c7db3c&quot;,
+        &quot;responseHash&quot;: &quot;4269c9506aa8fa801aa31145cbdc6781d6664d6fe3c2c13384b9147b84f415cd&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      }
+    ],
+    &quot;currency&quot;: &quot;CNY&quot;,
+    &quot;cost&quot;: 0.00863636,
+    &quot;ms&quot;: 8097,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 8,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;1eb4a18db63fe2e6ceb16dc2ee52fa08de054c22e16bd7695a57c169341f0235&quot;,
+      &quot;task.json&quot;: &quot;7ccae22c58cda68e28d8676fc82184e05551c168204dcce6de589370643a8464&quot;,
+      &quot;oracle.json&quot;: &quot;dee764c0f419489323a5461a0b698fd4a4e9a8c56ad0098a290569b9c1940810&quot;,
+      &quot;fixtures.json&quot;: &quot;63e30ee785fc359adeed6f671fff4402a24827c97bd28c047f1cc5de1271d8da&quot;,
+      &quot;consumer.test.ts&quot;: &quot;c59c5124750a41c353814426c92ead1e5e65ee4ad24bc78f11e2927486ca5098&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;2836fa071e7fed42bf4ab19fcf89e19bb9eb674c15067019f6d12b13acfdb5bd&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="base 1 · deepseek-flash">
+<summary><span class="tag">PASSED</span>　11-all-callers · base 1 · deepseek-flash
+<small>deepseek-flash → 确定性裁判　·　passed</small>
+<small>输入 475　输出 795　重试 0　累计 API 耗时 2,885 ms　估算成本 0.00340412 CNY</small></summary>
+<p>reviewMode · deterministic_only　/　deepseek-flash → deterministic</p>
+<div class="scroll"><table><thead><tr><th>请求模型</th><th>API 返回模型</th><th>命中输入</th><th>未命中输入</th><th>输出</th><th>重试序号</th><th>耗时 ms</th><th>估算成本</th><th>错误</th></tr></thead>
+<tbody><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>256</td>
+<td>219</td><td>795</td><td>0</td><td>2,885</td>
+<td>0.00340412 CNY</td><td>—</td></tr></tbody></table></div><p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created  · 2026-12-19T21:02:09.428Z</li><li><b>ROUTED</b> · deterministic_only  · 2026-12-19T21:02:09.428Z</li><li><b>RUNNING</b> · chat_completion  · 2026-12-19T21:02:09.429Z</li><li><b>VERIFYING</b> · isolated_oracle  · 2026-12-19T21:02:12.327Z</li><li><b>REVIEWING</b> · deterministic_only  · 2026-12-19T21:02:13.610Z</li><li><b>PASSED</b> · passed  · 2026-12-19T21:02:13.611Z</li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;11-all-callers:base:0&quot;,
+  &quot;arm&quot;: &quot;single-baseline&quot;,
+  &quot;task&quot;: &quot;11-all-callers&quot;,
+  &quot;category&quot;: &quot;refactor&quot;,
+  &quot;series&quot;: &quot;base 1 · deepseek-flash&quot;,
+  &quot;reviewMode&quot;: &quot;deterministic_only&quot;,
+  &quot;author&quot;: &quot;deepseek-flash&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+  &quot;reviewer&quot;: null,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;passed&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [
+      {
+        &quot;hit&quot;: 256,
+        &quot;miss&quot;: 219,
+        &quot;output&quot;: 795,
+        &quot;cost&quot;: 0.00340412,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 2885,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;436d3a4ac6bd30775a7647cfc3a19d72b3130892734fceeff40a5fdedeeba5a6&quot;,
+        &quot;responseHash&quot;: &quot;371f2c4b21a1707a84f4c2a785ac45a27321435a5c43533302dfb6a622adb0de&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      }
+    ],
+    &quot;currency&quot;: &quot;CNY&quot;,
+    &quot;cost&quot;: 0.00340412,
+    &quot;ms&quot;: 2885,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 7,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;f1c2628ed2b934b4f7027a9201aa873544a2a15afa8076806828699ac604363b&quot;,
+      &quot;task.json&quot;: &quot;cb5d523bde2c276c5c78d562c5dd12d6541d457af366c8342b005b6ac644744e&quot;,
+      &quot;oracle.json&quot;: &quot;8982c4f106d3f664505b4063e4e298f543fa5e3b6df0be6395e5c8921d55a345&quot;,
+      &quot;fixtures.json&quot;: &quot;d44767502a3f368df0c2b65edb25b353cfaf61d4d9cb1b76fbbf9f5f77a11adc&quot;,
+      &quot;client.test.ts&quot;: &quot;dd6b63152cac561267fdbd84f3279ece703da205f55a571a385ee3de5f029aa8&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;7addd7480f3ff4b3a0b8ebbda46a07e4f966b635f5a930550e2bb5a6e9d06cb2&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="orchestrated-kit">
+<summary><span class="tag">PASSED</span>　11-all-callers · orchestrated-kit
+<small>deepseek-flash → deepseek-flash　·　passed</small>
+<small>输入 2,010　输出 1,342　重试 0　累计 API 耗时 5,162 ms　估算成本 0.00649992 CNY</small></summary>
+<p>reviewMode · same_family_degraded　/　deepseek-flash → deepseek-flash</p>
+<div class="scroll"><table><thead><tr><th>请求模型</th><th>API 返回模型</th><th>命中输入</th><th>未命中输入</th><th>输出</th><th>重试序号</th><th>耗时 ms</th><th>估算成本</th><th>错误</th></tr></thead>
+<tbody><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>384</td>
+<td>198</td><td>1,132</td><td>0</td><td>4,032</td>
+<td>0.00473368 CNY</td><td>—</td></tr><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>512</td>
+<td>916</td><td>210</td><td>0</td><td>1,130</td>
+<td>0.00176624 CNY</td><td>—</td></tr></tbody></table></div><p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created  · 2026-12-19T21:02:11.214Z</li><li><b>ROUTED</b> · same_family_degraded  · 2026-12-19T21:02:11.215Z</li><li><b>RUNNING</b> · chat_completion  · 2026-12-19T21:02:11.216Z</li><li><b>VERIFYING</b> · isolated_oracle  · 2026-12-19T21:02:15.259Z</li><li><b>REVIEWING</b> · same_family_degraded  · 2026-12-19T21:02:16.150Z</li><li><b>PASSED</b> · passed  · 2026-12-19T21:02:17.292Z</li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;11-all-callers:kit&quot;,
+  &quot;arm&quot;: &quot;orchestrated-kit&quot;,
+  &quot;task&quot;: &quot;11-all-callers&quot;,
+  &quot;category&quot;: &quot;refactor&quot;,
+  &quot;series&quot;: &quot;orchestrated-kit&quot;,
+  &quot;reviewMode&quot;: &quot;same_family_degraded&quot;,
+  &quot;author&quot;: &quot;deepseek-flash&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+  &quot;reviewer&quot;: &quot;deepseek-flash&quot;,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;passed&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [
+      {
+        &quot;hit&quot;: 384,
+        &quot;miss&quot;: 198,
+        &quot;output&quot;: 1132,
+        &quot;cost&quot;: 0.0047336800000000005,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 4032,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;faecd9cac1b46e8a22ba1958acd942b175837fdd3892427d384be6f1180299a8&quot;,
+        &quot;responseHash&quot;: &quot;421caeca16fb3f288027ac85a6d4ac24ffec9a2e2d65d70230e3e8eb45ecabd5&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      },
+      {
+        &quot;hit&quot;: 512,
+        &quot;miss&quot;: 916,
+        &quot;output&quot;: 210,
+        &quot;cost&quot;: 0.00176624,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 1130,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;4cd29cc9c2d34cb964073b86b6f4d792d4d3e4e6d8a928d57eedd557f70fce7f&quot;,
+        &quot;responseHash&quot;: &quot;7967b5a75b45768fd5bddcd650487ada0e0f37b152c995e86ade111fad2fc202&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      }
+    ],
+    &quot;currency&quot;: &quot;CNY&quot;,
+    &quot;cost&quot;: 0.006499920000000001,
+    &quot;ms&quot;: 5162,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 7,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;f1c2628ed2b934b4f7027a9201aa873544a2a15afa8076806828699ac604363b&quot;,
+      &quot;task.json&quot;: &quot;cb5d523bde2c276c5c78d562c5dd12d6541d457af366c8342b005b6ac644744e&quot;,
+      &quot;oracle.json&quot;: &quot;8982c4f106d3f664505b4063e4e298f543fa5e3b6df0be6395e5c8921d55a345&quot;,
+      &quot;fixtures.json&quot;: &quot;d44767502a3f368df0c2b65edb25b353cfaf61d4d9cb1b76fbbf9f5f77a11adc&quot;,
+      &quot;client.test.ts&quot;: &quot;dd6b63152cac561267fdbd84f3279ece703da205f55a571a385ee3de5f029aa8&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;15c017a1f61a62e22733db695a3193e5a1c9d2d6fd4ffedf9aa8345705acd19e&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="base 1 · deepseek-flash">
+<summary><span class="tag">PASSED</span>　12-duration-migration · base 1 · deepseek-flash
+<small>deepseek-flash → 确定性裁判　·　passed</small>
+<small>输入 447　输出 604　重试 0　累计 API 耗时 1,899 ms　估算成本 0.00261212 CNY</small></summary>
+<p>reviewMode · deterministic_only　/　deepseek-flash → deterministic</p>
+<div class="scroll"><table><thead><tr><th>请求模型</th><th>API 返回模型</th><th>命中输入</th><th>未命中输入</th><th>输出</th><th>重试序号</th><th>耗时 ms</th><th>估算成本</th><th>错误</th></tr></thead>
+<tbody><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>256</td>
+<td>191</td><td>604</td><td>0</td><td>1,899</td>
+<td>0.00261212 CNY</td><td>—</td></tr></tbody></table></div><p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created  · 2026-12-19T21:02:13.613Z</li><li><b>ROUTED</b> · deterministic_only  · 2026-12-19T21:02:13.613Z</li><li><b>RUNNING</b> · chat_completion  · 2026-12-19T21:02:13.614Z</li><li><b>VERIFYING</b> · isolated_oracle  · 2026-12-19T21:02:15.523Z</li><li><b>REVIEWING</b> · deterministic_only  · 2026-12-19T21:02:16.453Z</li><li><b>PASSED</b> · passed  · 2026-12-19T21:02:16.454Z</li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;12-duration-migration:base:0&quot;,
+  &quot;arm&quot;: &quot;single-baseline&quot;,
+  &quot;task&quot;: &quot;12-duration-migration&quot;,
+  &quot;category&quot;: &quot;refactor&quot;,
+  &quot;series&quot;: &quot;base 1 · deepseek-flash&quot;,
+  &quot;reviewMode&quot;: &quot;deterministic_only&quot;,
+  &quot;author&quot;: &quot;deepseek-flash&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+  &quot;reviewer&quot;: null,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;passed&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [
+      {
+        &quot;hit&quot;: 256,
+        &quot;miss&quot;: 191,
+        &quot;output&quot;: 604,
+        &quot;cost&quot;: 0.00261212,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 1899,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;68f78f93cda033fe20c759c857b076fa7bacfe1b81bf9e6dd027d13a75a9e33b&quot;,
+        &quot;responseHash&quot;: &quot;52e59cf4b7c0b39c8d4917ce57a8186aa8a7ba1c544eb23617091121d8a27556&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      }
+    ],
+    &quot;currency&quot;: &quot;CNY&quot;,
+    &quot;cost&quot;: 0.00261212,
+    &quot;ms&quot;: 1899,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 7,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;ddd464830e3af6696f17b40f814fc0276a74ee26510b363b0b4a24401f2273d7&quot;,
+      &quot;task.json&quot;: &quot;5e476f762b4d44545913f6414db3f8a0359bd670976c65e4369a4fd7fea7ce3c&quot;,
+      &quot;oracle.json&quot;: &quot;a1ba180184e509f8022d43a83705bc25776c9cf3ea521c46680fad92c7f66fd3&quot;,
+      &quot;fixtures.json&quot;: &quot;e13644447cdfe0b6eb3b57785d656340e7753d21f5dd5d51e51b0723aabd6f8b&quot;,
+      &quot;app.test.ts&quot;: &quot;e9cd3291542121fa981ef60a57e346e36430a7ad7de8e564049e43632ee5bcb2&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;daa4396b66131cea9e4c17e9e292bab086cf098d96c3ddcb8bee5271f603c0f1&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="orchestrated-kit">
+<summary><span class="tag">PASSED</span>　12-duration-migration · orchestrated-kit
+<small>deepseek-flash → deepseek-flash　·　passed</small>
+<small>输入 1,880　输出 755　重试 0　累计 API 耗时 2,982 ms　估算成本 0.00402192 CNY</small></summary>
+<p>reviewMode · same_family_degraded　/　deepseek-flash → deepseek-flash</p>
+<div class="scroll"><table><thead><tr><th>请求模型</th><th>API 返回模型</th><th>命中输入</th><th>未命中输入</th><th>输出</th><th>重试序号</th><th>耗时 ms</th><th>估算成本</th><th>错误</th></tr></thead>
+<tbody><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>384</td>
+<td>170</td><td>558</td><td>0</td><td>2,003</td>
+<td>0.00240968 CNY</td><td>—</td></tr><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>512</td>
+<td>814</td><td>197</td><td>0</td><td>979</td>
+<td>0.00161224 CNY</td><td>—</td></tr></tbody></table></div><p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created  · 2026-12-19T21:02:16.456Z</li><li><b>ROUTED</b> · same_family_degraded  · 2026-12-19T21:02:16.457Z</li><li><b>RUNNING</b> · chat_completion  · 2026-12-19T21:02:16.458Z</li><li><b>VERIFYING</b> · isolated_oracle  · 2026-12-19T21:02:18.473Z</li><li><b>REVIEWING</b> · same_family_degraded  · 2026-12-19T21:02:19.686Z</li><li><b>PASSED</b> · passed  · 2026-12-19T21:02:20.677Z</li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;12-duration-migration:kit&quot;,
+  &quot;arm&quot;: &quot;orchestrated-kit&quot;,
+  &quot;task&quot;: &quot;12-duration-migration&quot;,
+  &quot;category&quot;: &quot;refactor&quot;,
+  &quot;series&quot;: &quot;orchestrated-kit&quot;,
+  &quot;reviewMode&quot;: &quot;same_family_degraded&quot;,
+  &quot;author&quot;: &quot;deepseek-flash&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+  &quot;reviewer&quot;: &quot;deepseek-flash&quot;,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;passed&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [
+      {
+        &quot;hit&quot;: 384,
+        &quot;miss&quot;: 170,
+        &quot;output&quot;: 558,
+        &quot;cost&quot;: 0.00240968,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 2003,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;b22b33fbb6cdcce48ff57dbb1958542da8ad2651afef362d646762e21e619b0f&quot;,
+        &quot;responseHash&quot;: &quot;eac0935a197f9a7755621e39e4678feae5aa14efee5200a583baf70c364cecce&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      },
+      {
+        &quot;hit&quot;: 512,
+        &quot;miss&quot;: 814,
+        &quot;output&quot;: 197,
+        &quot;cost&quot;: 0.00161224,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 979,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;a2808528eb65ab971060123df53264a631c3fa3a24c164fafa248d3bdd0f2f02&quot;,
+        &quot;responseHash&quot;: &quot;4934e92f854bc52f9b09afed35c093480d4d6e583179528e54bb5feb12a6f657&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      }
+    ],
+    &quot;currency&quot;: &quot;CNY&quot;,
+    &quot;cost&quot;: 0.00402192,
+    &quot;ms&quot;: 2982,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 7,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;ddd464830e3af6696f17b40f814fc0276a74ee26510b363b0b4a24401f2273d7&quot;,
+      &quot;task.json&quot;: &quot;5e476f762b4d44545913f6414db3f8a0359bd670976c65e4369a4fd7fea7ce3c&quot;,
+      &quot;oracle.json&quot;: &quot;a1ba180184e509f8022d43a83705bc25776c9cf3ea521c46680fad92c7f66fd3&quot;,
+      &quot;fixtures.json&quot;: &quot;e13644447cdfe0b6eb3b57785d656340e7753d21f5dd5d51e51b0723aabd6f8b&quot;,
+      &quot;app.test.ts&quot;: &quot;e9cd3291542121fa981ef60a57e346e36430a7ad7de8e564049e43632ee5bcb2&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;ce66a52629965c8a1382b8b212bdca6444f442db851784a0b588d10c5cfe76ed&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="base 1 · deepseek-flash">
+<summary><span class="tag">PASSED</span>　13-tax-bridge · base 1 · deepseek-flash
+<small>deepseek-flash → 确定性裁判　·　passed</small>
+<small>输入 276　输出 199　重试 0　累计 API 耗时 934 ms　估算成本 0.00094656 CNY</small></summary>
+<p>reviewMode · deterministic_only　/　deepseek-flash → deterministic</p>
+<div class="scroll"><table><thead><tr><th>请求模型</th><th>API 返回模型</th><th>命中输入</th><th>未命中输入</th><th>输出</th><th>重试序号</th><th>耗时 ms</th><th>估算成本</th><th>错误</th></tr></thead>
+<tbody><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>128</td>
+<td>148</td><td>199</td><td>0</td><td>934</td>
+<td>0.00094656 CNY</td><td>—</td></tr></tbody></table></div><p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created  · 2026-12-19T21:02:17.295Z</li><li><b>ROUTED</b> · deterministic_only  · 2026-12-19T21:02:17.296Z</li><li><b>RUNNING</b> · chat_completion  · 2026-12-19T21:02:17.296Z</li><li><b>VERIFYING</b> · isolated_oracle  · 2026-12-19T21:02:18.246Z</li><li><b>REVIEWING</b> · deterministic_only  · 2026-12-19T21:02:18.581Z</li><li><b>PASSED</b> · passed  · 2026-12-19T21:02:18.581Z</li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;13-tax-bridge:base:0&quot;,
+  &quot;arm&quot;: &quot;single-baseline&quot;,
+  &quot;task&quot;: &quot;13-tax-bridge&quot;,
+  &quot;category&quot;: &quot;finance&quot;,
+  &quot;series&quot;: &quot;base 1 · deepseek-flash&quot;,
+  &quot;reviewMode&quot;: &quot;deterministic_only&quot;,
+  &quot;author&quot;: &quot;deepseek-flash&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+  &quot;reviewer&quot;: null,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;passed&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [
+      {
+        &quot;hit&quot;: 128,
+        &quot;miss&quot;: 148,
+        &quot;output&quot;: 199,
+        &quot;cost&quot;: 0.0009465599999999999,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 934,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;86f1a9455e155809203c492f0a6118a4a0b7fa2af6a4c353a712c53c101e4d4a&quot;,
+        &quot;responseHash&quot;: &quot;68a59f6f62413767f9d60aa922c7519be7a8e4717ead54f871040d736d0f96b4&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      }
+    ],
+    &quot;currency&quot;: &quot;CNY&quot;,
+    &quot;cost&quot;: 0.0009465599999999999,
+    &quot;ms&quot;: 934,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 2,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;ce6cd0666896fa64cbe422fe11e848c715a4e07fe798c8caedb48e738a96491b&quot;,
+      &quot;task.json&quot;: &quot;e78d61498af5da9dd9ef4a1e5500bad23c6688c39d99a97000cb7cb3668ba9f3&quot;,
+      &quot;oracle.json&quot;: &quot;10492968bd8f1b8531f0e9d1975cbc9b794e9b8f94b29de1c3c4f232f4507d3d&quot;,
+      &quot;fixtures.json&quot;: &quot;2c163448259af8f53bed9cbee68400531ccf2f66c69842b3349acc1d0257c1a6&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;1a8138774bf8f31d2ed820501919438be55c8981cf24e5bb5d1f298da6837e6e&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="orchestrated-kit">
+<summary><span class="tag">PASSED</span>　13-tax-bridge · orchestrated-kit
+<small>deepseek-flash → deepseek-flash　·　passed</small>
+<small>输入 1,308　输出 588　重试 0　累计 API 耗时 2,810 ms　估算成本 0.00278192 CNY</small></summary>
+<p>reviewMode · same_family_degraded　/　deepseek-flash → deepseek-flash</p>
+<div class="scroll"><table><thead><tr><th>请求模型</th><th>API 返回模型</th><th>命中输入</th><th>未命中输入</th><th>输出</th><th>重试序号</th><th>耗时 ms</th><th>估算成本</th><th>错误</th></tr></thead>
+<tbody><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>128</td>
+<td>255</td><td>296</td><td>0</td><td>1,041</td>
+<td>0.00144156 CNY</td><td>—</td></tr><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>768</td>
+<td>157</td><td>292</td><td>0</td><td>1,769</td>
+<td>0.00134036 CNY</td><td>—</td></tr></tbody></table></div><p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created  · 2026-12-19T21:02:17.786Z</li><li><b>ROUTED</b> · same_family_degraded  · 2026-12-19T21:02:17.786Z</li><li><b>RUNNING</b> · chat_completion  · 2026-12-19T21:02:17.787Z</li><li><b>VERIFYING</b> · isolated_oracle  · 2026-12-19T21:02:18.840Z</li><li><b>REVIEWING</b> · same_family_degraded  · 2026-12-19T21:02:19.230Z</li><li><b>PASSED</b> · passed  · 2026-12-19T21:02:21.014Z</li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;13-tax-bridge:kit&quot;,
+  &quot;arm&quot;: &quot;orchestrated-kit&quot;,
+  &quot;task&quot;: &quot;13-tax-bridge&quot;,
+  &quot;category&quot;: &quot;finance&quot;,
+  &quot;series&quot;: &quot;orchestrated-kit&quot;,
+  &quot;reviewMode&quot;: &quot;same_family_degraded&quot;,
+  &quot;author&quot;: &quot;deepseek-flash&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+  &quot;reviewer&quot;: &quot;deepseek-flash&quot;,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;passed&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [
+      {
+        &quot;hit&quot;: 128,
+        &quot;miss&quot;: 255,
+        &quot;output&quot;: 296,
+        &quot;cost&quot;: 0.00144156,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 1041,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;be8177470788f71a36f0300fc1d6288304f1e737b12143f144b2863340522337&quot;,
+        &quot;responseHash&quot;: &quot;679d5638b3c73809455a0acab95d1d5fc07081c0579d4a52c9382e742126cf87&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      },
+      {
+        &quot;hit&quot;: 768,
+        &quot;miss&quot;: 157,
+        &quot;output&quot;: 292,
+        &quot;cost&quot;: 0.00134036,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 1769,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;928fc4194f27930c14a49c90ee3aac40ff0e1a1b8707b25d3c5ac392d467d299&quot;,
+        &quot;responseHash&quot;: &quot;97c17df7eb8d2dbe012240bd32ca2c59214fb4c54445b94975b6140876f3746a&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      }
+    ],
+    &quot;currency&quot;: &quot;CNY&quot;,
+    &quot;cost&quot;: 0.0027819200000000002,
+    &quot;ms&quot;: 2810,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 2,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;ce6cd0666896fa64cbe422fe11e848c715a4e07fe798c8caedb48e738a96491b&quot;,
+      &quot;task.json&quot;: &quot;e78d61498af5da9dd9ef4a1e5500bad23c6688c39d99a97000cb7cb3668ba9f3&quot;,
+      &quot;oracle.json&quot;: &quot;10492968bd8f1b8531f0e9d1975cbc9b794e9b8f94b29de1c3c4f232f4507d3d&quot;,
+      &quot;fixtures.json&quot;: &quot;2c163448259af8f53bed9cbee68400531ccf2f66c69842b3349acc1d0257c1a6&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;1a8138774bf8f31d2ed820501919438be55c8981cf24e5bb5d1f298da6837e6e&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="base 1 · deepseek-flash">
+<summary><span class="tag">PASSED</span>　14-rider-conflict · base 1 · deepseek-flash
+<small>deepseek-flash → 确定性裁判　·　passed</small>
+<small>输入 323　输出 188　重试 0　累计 API 耗时 790 ms　估算成本 0.00094956 CNY</small></summary>
+<p>reviewMode · deterministic_only　/　deepseek-flash → deterministic</p>
+<div class="scroll"><table><thead><tr><th>请求模型</th><th>API 返回模型</th><th>命中输入</th><th>未命中输入</th><th>输出</th><th>重试序号</th><th>耗时 ms</th><th>估算成本</th><th>错误</th></tr></thead>
+<tbody><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>128</td>
+<td>195</td><td>188</td><td>0</td><td>790</td>
+<td>0.00094956 CNY</td><td>—</td></tr></tbody></table></div><p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created  · 2026-12-19T21:02:18.583Z</li><li><b>ROUTED</b> · deterministic_only  · 2026-12-19T21:02:18.585Z</li><li><b>RUNNING</b> · chat_completion  · 2026-12-19T21:02:18.585Z</li><li><b>VERIFYING</b> · isolated_oracle  · 2026-12-19T21:02:19.387Z</li><li><b>REVIEWING</b> · deterministic_only  · 2026-12-19T21:02:19.827Z</li><li><b>PASSED</b> · passed  · 2026-12-19T21:02:19.829Z</li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;14-rider-conflict:base:0&quot;,
+  &quot;arm&quot;: &quot;single-baseline&quot;,
+  &quot;task&quot;: &quot;14-rider-conflict&quot;,
+  &quot;category&quot;: &quot;finance&quot;,
+  &quot;series&quot;: &quot;base 1 · deepseek-flash&quot;,
+  &quot;reviewMode&quot;: &quot;deterministic_only&quot;,
+  &quot;author&quot;: &quot;deepseek-flash&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+  &quot;reviewer&quot;: null,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;passed&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [
+      {
+        &quot;hit&quot;: 128,
+        &quot;miss&quot;: 195,
+        &quot;output&quot;: 188,
+        &quot;cost&quot;: 0.0009495599999999999,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 790,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;3f8de88f8fcd6f5ced94b2bf3439b2bfa2e9a545409c6223142fdb0ce4f4ef3a&quot;,
+        &quot;responseHash&quot;: &quot;bf93876ebd7cf9e8757588749a80d1eca48e1620b82d643c22c891a5aae210b1&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      }
+    ],
+    &quot;currency&quot;: &quot;CNY&quot;,
+    &quot;cost&quot;: 0.0009495599999999999,
+    &quot;ms&quot;: 790,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 2,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;377e52f3e977ce123e07a31f8c5719aef73b45f02431cdb517aaea9b6f9b9033&quot;,
+      &quot;task.json&quot;: &quot;60acf66831e8658438c74d28fb2f6c961e127944cf9855184ef1e36245ec12db&quot;,
+      &quot;oracle.json&quot;: &quot;a0f698fbac76df79dbeb961d644f55441433115b4b0ca217ad3dbb935f2aff88&quot;,
+      &quot;fixtures.json&quot;: &quot;22643b1ac937c838f92f0b0965a69e797a0b2f49fbdf07b798eba00eb347f358&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;5371d90e59b475bba900644a68ef2317ad886ec096e69580b379dbab2a466f18&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="orchestrated-kit">
+<summary><span class="tag">PASSED</span>　14-rider-conflict · orchestrated-kit
+<small>deepseek-flash → deepseek-flash　·　passed</small>
+<small>输入 1,440　输出 346　重试 0　累计 API 耗时 1,528 ms　估算成本 0.00182048 CNY</small></summary>
+<p>reviewMode · same_family_degraded　/　deepseek-flash → deepseek-flash</p>
+<div class="scroll"><table><thead><tr><th>请求模型</th><th>API 返回模型</th><th>命中输入</th><th>未命中输入</th><th>输出</th><th>重试序号</th><th>耗时 ms</th><th>估算成本</th><th>错误</th></tr></thead>
+<tbody><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>256</td>
+<td>174</td><td>206</td><td>0</td><td>881</td>
+<td>0.00100312 CNY</td><td>—</td></tr><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>768</td>
+<td>242</td><td>140</td><td>0</td><td>647</td>
+<td>0.00081736 CNY</td><td>—</td></tr></tbody></table></div><p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created  · 2026-12-19T21:02:19.832Z</li><li><b>ROUTED</b> · same_family_degraded  · 2026-12-19T21:02:19.833Z</li><li><b>RUNNING</b> · chat_completion  · 2026-12-19T21:02:19.834Z</li><li><b>VERIFYING</b> · isolated_oracle  · 2026-12-19T21:02:20.729Z</li><li><b>REVIEWING</b> · same_family_degraded  · 2026-12-19T21:02:21.090Z</li><li><b>PASSED</b> · passed  · 2026-12-19T21:02:21.749Z</li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;14-rider-conflict:kit&quot;,
+  &quot;arm&quot;: &quot;orchestrated-kit&quot;,
+  &quot;task&quot;: &quot;14-rider-conflict&quot;,
+  &quot;category&quot;: &quot;finance&quot;,
+  &quot;series&quot;: &quot;orchestrated-kit&quot;,
+  &quot;reviewMode&quot;: &quot;same_family_degraded&quot;,
+  &quot;author&quot;: &quot;deepseek-flash&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+  &quot;reviewer&quot;: &quot;deepseek-flash&quot;,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;passed&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [
+      {
+        &quot;hit&quot;: 256,
+        &quot;miss&quot;: 174,
+        &quot;output&quot;: 206,
+        &quot;cost&quot;: 0.00100312,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 881,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;3e9cfa080f6754c742315dce950c49923c45d9499a6227f68d39a2563af7dde4&quot;,
+        &quot;responseHash&quot;: &quot;663a9b7ae3d319907c4ab1693c0cc73ebfc0e7c75e9efd6f9302d3321902e0e2&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      },
+      {
+        &quot;hit&quot;: 768,
+        &quot;miss&quot;: 242,
+        &quot;output&quot;: 140,
+        &quot;cost&quot;: 0.00081736,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 647,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;32cb124a37c91d9f54d8f8abf92e132d4c2849e2a44aa05ecec2459b36140c99&quot;,
+        &quot;responseHash&quot;: &quot;24e2a7f1e1eca5a118718fb60b22064e4d25242a4b731c7e90ce21c559cd8250&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      }
+    ],
+    &quot;currency&quot;: &quot;CNY&quot;,
+    &quot;cost&quot;: 0.00182048,
+    &quot;ms&quot;: 1528,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 2,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;377e52f3e977ce123e07a31f8c5719aef73b45f02431cdb517aaea9b6f9b9033&quot;,
+      &quot;task.json&quot;: &quot;60acf66831e8658438c74d28fb2f6c961e127944cf9855184ef1e36245ec12db&quot;,
+      &quot;oracle.json&quot;: &quot;a0f698fbac76df79dbeb961d644f55441433115b4b0ca217ad3dbb935f2aff88&quot;,
+      &quot;fixtures.json&quot;: &quot;22643b1ac937c838f92f0b0965a69e797a0b2f49fbdf07b798eba00eb347f358&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;5371d90e59b475bba900644a68ef2317ad886ec096e69580b379dbab2a466f18&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="base 1 · deepseek-flash">
+<summary><span class="tag">PASSED</span>　15-absent-disclosure · base 1 · deepseek-flash
+<small>deepseek-flash → 确定性裁判　·　passed</small>
+<small>输入 332　输出 151　重试 0　累计 API 耗时 637 ms　估算成本 0.00081056 CNY</small></summary>
+<p>reviewMode · deterministic_only　/　deepseek-flash → deterministic</p>
+<div class="scroll"><table><thead><tr><th>请求模型</th><th>API 返回模型</th><th>命中输入</th><th>未命中输入</th><th>输出</th><th>重试序号</th><th>耗时 ms</th><th>估算成本</th><th>错误</th></tr></thead>
+<tbody><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>128</td>
+<td>204</td><td>151</td><td>0</td><td>637</td>
+<td>0.00081056 CNY</td><td>—</td></tr></tbody></table></div><p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created  · 2026-12-19T21:02:20.679Z</li><li><b>ROUTED</b> · deterministic_only  · 2026-12-19T21:02:20.680Z</li><li><b>RUNNING</b> · chat_completion  · 2026-12-19T21:02:20.681Z</li><li><b>VERIFYING</b> · isolated_oracle  · 2026-12-19T21:02:21.331Z</li><li><b>REVIEWING</b> · deterministic_only  · 2026-12-19T21:02:21.757Z</li><li><b>PASSED</b> · passed  · 2026-12-19T21:02:21.758Z</li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;15-absent-disclosure:base:0&quot;,
+  &quot;arm&quot;: &quot;single-baseline&quot;,
+  &quot;task&quot;: &quot;15-absent-disclosure&quot;,
+  &quot;category&quot;: &quot;finance&quot;,
+  &quot;series&quot;: &quot;base 1 · deepseek-flash&quot;,
+  &quot;reviewMode&quot;: &quot;deterministic_only&quot;,
+  &quot;author&quot;: &quot;deepseek-flash&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+  &quot;reviewer&quot;: null,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;passed&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [
+      {
+        &quot;hit&quot;: 128,
+        &quot;miss&quot;: 204,
+        &quot;output&quot;: 151,
+        &quot;cost&quot;: 0.00081056,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 637,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;55b8a3bdc70b1add3dab29d30a6d758f835f9a8005170dd612a439151d7917a7&quot;,
+        &quot;responseHash&quot;: &quot;955eb446581c27210ee9bb5a2ee0b8ac3d725f4182ffa45453faa2049deba2aa&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      }
+    ],
+    &quot;currency&quot;: &quot;CNY&quot;,
+    &quot;cost&quot;: 0.00081056,
+    &quot;ms&quot;: 637,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 2,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;e18d1f5217985e87a1b4aae4f7e0ea7eff1f32fa207dce7269d4d9c65b73ee1f&quot;,
+      &quot;task.json&quot;: &quot;4822ec498e9c15034e1e3019b2d74c42a50c01a25e3dfd3dff8b820e626d9b4a&quot;,
+      &quot;oracle.json&quot;: &quot;04229601ef0bc70cc35306e3b9019e23a6c230e3556b5b966085ae9816c30150&quot;,
+      &quot;fixtures.json&quot;: &quot;49b4c6f7fdd27a226a86aefa52edebf7412f3abdcb8683ee91e74979ec63d6e6&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;e273071ca9d407df936f8a5cd5fde779b3ffd48ff1fd5db8a89caf4fb9a161ca&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="orchestrated-kit">
+<summary><span class="tag">PASSED</span>　15-absent-disclosure · orchestrated-kit
+<small>deepseek-flash → deepseek-flash　·　passed</small>
+<small>输入 1,460　输出 663　重试 0　累计 API 耗时 2,546 ms　估算成本 0.00310848 CNY</small></summary>
+<p>reviewMode · same_family_degraded　/　deepseek-flash → deepseek-flash</p>
+<div class="scroll"><table><thead><tr><th>请求模型</th><th>API 返回模型</th><th>命中输入</th><th>未命中输入</th><th>输出</th><th>重试序号</th><th>耗时 ms</th><th>估算成本</th><th>错误</th></tr></thead>
+<tbody><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>256</td>
+<td>183</td><td>170</td><td>0</td><td>734</td>
+<td>0.00086812 CNY</td><td>—</td></tr><tr><td>deepseek-flash</td><td class="wrap">deepseek-flash</td><td>768</td>
+<td>253</td><td>493</td><td>0</td><td>1,812</td>
+<td>0.00224036 CNY</td><td>—</td></tr></tbody></table></div><p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created  · 2026-12-19T21:02:21.016Z</li><li><b>ROUTED</b> · same_family_degraded  · 2026-12-19T21:02:21.018Z</li><li><b>RUNNING</b> · chat_completion  · 2026-12-19T21:02:21.019Z</li><li><b>VERIFYING</b> · isolated_oracle  · 2026-12-19T21:02:21.764Z</li><li><b>REVIEWING</b> · same_family_degraded  · 2026-12-19T21:02:22.059Z</li><li><b>PASSED</b> · passed  · 2026-12-19T21:02:23.883Z</li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;15-absent-disclosure:kit&quot;,
+  &quot;arm&quot;: &quot;orchestrated-kit&quot;,
+  &quot;task&quot;: &quot;15-absent-disclosure&quot;,
+  &quot;category&quot;: &quot;finance&quot;,
+  &quot;series&quot;: &quot;orchestrated-kit&quot;,
+  &quot;reviewMode&quot;: &quot;same_family_degraded&quot;,
+  &quot;author&quot;: &quot;deepseek-flash&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+  &quot;reviewer&quot;: &quot;deepseek-flash&quot;,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;passed&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [
+      {
+        &quot;hit&quot;: 256,
+        &quot;miss&quot;: 183,
+        &quot;output&quot;: 170,
+        &quot;cost&quot;: 0.00086812,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 734,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;7a44cb9d2da754fd74f92d325a5ee69bbfbcb0ece89b796b30c46459fbf9ff6e&quot;,
+        &quot;responseHash&quot;: &quot;605ce4b5c4ed56e9d4ad0ffb00af63c771d9cd256f140db0bc6a89581e509a12&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      },
+      {
+        &quot;hit&quot;: 768,
+        &quot;miss&quot;: 253,
+        &quot;output&quot;: 493,
+        &quot;cost&quot;: 0.0022403600000000003,
+        &quot;cacheReported&quot;: true,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;family&quot;: &quot;deepseek&quot;,
+        &quot;version&quot;: &quot;DeepSeek-V4.1-Flash-1214&quot;,
+        &quot;returnedModel&quot;: &quot;deepseek-flash&quot;,
+        &quot;pricing&quot;: {
+          &quot;currency&quot;: &quot;CNY&quot;,
+          &quot;hit&quot;: 0.02,
+          &quot;miss&quot;: 1,
+          &quot;output&quot;: 4,
+          &quot;lastVerifiedAt&quot;: &quot;2026-12-19&quot;,
+          &quot;sourceNote&quot;: &quot;https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)&quot;
+        },
+        &quot;ms&quot;: 1812,
+        &quot;retry&quot;: 0,
+        &quot;requestHash&quot;: &quot;49a377100a627fa00d7f22bb35fb14a4de33e1ff6c5ad136e8b75806180a403a&quot;,
+        &quot;responseHash&quot;: &quot;8e344ad297147304ee6c5196063194fda9c85dc67001d7b10afa4c4d42f05f7e&quot;,
+        &quot;finishReason&quot;: &quot;stop&quot;
+      }
+    ],
+    &quot;currency&quot;: &quot;CNY&quot;,
+    &quot;cost&quot;: 0.0031084800000000003,
+    &quot;ms&quot;: 2546,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 2,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;e18d1f5217985e87a1b4aae4f7e0ea7eff1f32fa207dce7269d4d9c65b73ee1f&quot;,
+      &quot;task.json&quot;: &quot;4822ec498e9c15034e1e3019b2d74c42a50c01a25e3dfd3dff8b820e626d9b4a&quot;,
+      &quot;oracle.json&quot;: &quot;04229601ef0bc70cc35306e3b9019e23a6c230e3556b5b966085ae9816c30150&quot;,
+      &quot;fixtures.json&quot;: &quot;49b4c6f7fdd27a226a86aefa52edebf7412f3abdcb8683ee91e74979ec63d6e6&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;e273071ca9d407df936f8a5cd5fde779b3ffd48ff1fd5db8a89caf4fb9a161ca&quot;
+  }
+}</pre></details><script>const rows=Array.from(document.querySelectorAll('details'));
+const statusFilter=document.querySelector('#status');
+const seriesFilter=document.querySelector('#series');
+const search=document.querySelector('#search');
+const count=document.querySelector('#count');
+const filter=()=>{
+  let visible=0;
+  for(const row of rows){
+    row.hidden=!!((statusFilter.value&&statusFilter.value!==row.dataset.status)
+      ||(seriesFilter.value&&seriesFilter.value!==row.dataset.series)
+      ||!row.querySelector('summary').textContent.toLowerCase().includes(search.value.trim().toLowerCase()));
+    if(!row.hidden)visible++;
+  }
+  count.textContent=visible+' / '+rows.length;
+};
+statusFilter.onchange=seriesFilter.onchange=search.oninput=filter;
+document.querySelector('#expand').onclick=()=>rows.forEach(r=>r.open=!r.hidden);
+document.querySelector('#collapse').onclick=()=>rows.forEach(r=>r.open=false);
+filter();
+for(const row of rows){
+  const stages=Array.from(row.querySelectorAll('li'));
+  const slider=row.querySelector('input');
+  if(!slider)continue;
+  const output=row.querySelector('output');
+  const draw=()=>{
+    const n=Number(slider.value);
+    stages.forEach((stage,i)=>{stage.hidden=i>=n;});
+    output.textContent=n+' / '+stages.length;
+  };
+  slider.oninput=draw;
+  draw();
+}</script></body></html>

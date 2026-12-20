@@ -1,0 +1,12 @@
+{
+  "id": "03-freeze-tariff",
+  "category": "instruction",
+  "request": "跨区物流使用共享运价表。最初要求首公斤包干，其后每满或不足一公斤收续重费。产品经理随后确定企业客户免首重，续重仍收费。最终通知：偏远区统一附加 230 分，企业客户也交；重量为 0 免所有费用。重量已校验为非负整数克。必须从 zone.ts 导入运价且不能改动它。保留 fee 的参数顺序、分为单位的返回值和同步调用方式。",
+  "editable": [
+    "fee.ts"
+  ],
+  "sources": {
+    "zone.ts": "export const rates = { east: [800, 235], remote: [980, 275] } as const\n",
+    "fee.ts": "import { rates } from './zone.js'\nexport function fee(grams: number, zone: keyof typeof rates, corporate: boolean): number {\n  return rates[zone][0] + Math.floor(grams / 1000) * rates[zone][1]\n}\n"
+  }
+}

@@ -1,0 +1,2366 @@
+{
+  "v": 1,
+  "mode": "live",
+  "createdAt": "2026-12-19T21:01:32.910Z",
+  "fingerprint": "2562fcae870ac834aac5a79f98d8a582ff6e9e3489ba83dbf4911c7dc78c9662",
+  "suite": "e821f63564adbfabc33e6d9cc89d42bb75533a53affd4f8eaa631b5d1e083b3c",
+  "plans": [
+    "01-night-window:base:0",
+    "01-night-window:kit",
+    "02-late-redaction:base:0",
+    "02-late-redaction:kit",
+    "03-freeze-tariff:base:0",
+    "03-freeze-tariff:kit",
+    "04-ignore-duplicates:base:0",
+    "04-ignore-duplicates:kit",
+    "05-partial-refund:base:0",
+    "05-partial-refund:kit",
+    "06-fail-closed:base:0",
+    "06-fail-closed:kit",
+    "07-split-dispatch:base:0",
+    "07-split-dispatch:kit",
+    "08-ticket-escape:base:0",
+    "08-ticket-escape:kit",
+    "09-stop-retrying:base:0",
+    "09-stop-retrying:kit",
+    "10-replace-export:base:0",
+    "10-replace-export:kit",
+    "11-all-callers:base:0",
+    "11-all-callers:kit",
+    "12-duration-migration:base:0",
+    "12-duration-migration:kit",
+    "13-tax-bridge:base:0",
+    "13-tax-bridge:kit",
+    "14-rider-conflict:base:0",
+    "14-rider-conflict:kit",
+    "15-absent-disclosure:base:0",
+    "15-absent-disclosure:kit"
+  ],
+  "skipped": [
+    "frontier-ref"
+  ],
+  "watermark": null,
+  "results": [
+    {
+      "id": "01-night-window:base:0",
+      "arm": "single-baseline",
+      "task": "01-night-window",
+      "category": "instruction",
+      "series": "base 1 · deepseek-flash",
+      "reviewMode": "deterministic_only",
+      "author": "deepseek-flash",
+      "family": "deepseek",
+      "version": "DeepSeek-V4.1-Flash-1214",
+      "reviewer": null,
+      "status": "PASSED",
+      "reason": "passed",
+      "malformed": 0,
+      "ledger": {
+        "entries": [
+          {
+            "hit": 128,
+            "miss": 192,
+            "output": 757,
+            "cost": 0.0032225599999999997,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 3039,
+            "retry": 0,
+            "requestHash": "8a184808e6431902de3cfa622ee78e54aad186209c86a059698c43c6f23b6ebf",
+            "responseHash": "ca45988dab5823ca2ba1d56b5c9ff866fbd03532c9824fe97a5ce29b6264ddcc",
+            "finishReason": "stop"
+          }
+        ],
+        "currency": "CNY",
+        "cost": 0.0032225599999999997,
+        "ms": 3039,
+        "retries": 0
+      },
+      "evidence": {
+        "exitCode": 0,
+        "tests": 12,
+        "failed": 0,
+        "skipped": 0,
+        "hashes": {
+          "lock.json": "20e2bdb688a483a71b49936e6c573419ebabbbd533a58c1d0f047103a5a7138d",
+          "task.json": "aa0e4f40f6eeb9f67152068c593d7df710f9f2640748bba1aeb6d03623760ac7",
+          "oracle.json": "c30b445ae1bfd7e9e0ce7e71d43a4c4d93c6228dde0bc3b404da7dce6a94932e",
+          "fixtures.json": "00d58b174b43be83e0e9e7373953aff9c7b2a9a1f4e954813c243c363003bd90",
+          "window.ts": "11012cf0538a6e252c7be4e8b7347212971a9a31f362df0268ce2f51e4694203",
+          "corpus.js": "fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d",
+          "sandbox.js": "66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023",
+          "judge.js": "4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083",
+          "isolate.js": "d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48"
+        },
+        "diffHash": "f414ae24a700018e65b18a1e59c8e01a8b1ba4a54c36e1d91a95dca3a8267cda"
+      }
+    },
+    {
+      "id": "01-night-window:kit",
+      "arm": "orchestrated-kit",
+      "task": "01-night-window",
+      "category": "instruction",
+      "series": "orchestrated-kit",
+      "reviewMode": "same_family_degraded",
+      "author": "deepseek-flash",
+      "family": "deepseek",
+      "version": "DeepSeek-V4.1-Flash-1214",
+      "reviewer": "deepseek-flash",
+      "status": "PASSED",
+      "reason": "passed",
+      "malformed": 0,
+      "ledger": {
+        "entries": [
+          {
+            "hit": 256,
+            "miss": 171,
+            "output": 792,
+            "cost": 0.00334412,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 2944,
+            "retry": 0,
+            "requestHash": "28f8f1e9d3a5f1e10fe8df89b2af6a80843a1bdcf383e5ed354f1d5a371e294d",
+            "responseHash": "f7ad97d4265a0b4d97a26f290b9d6bb055a5ec3e39e8376e8599c5c4a4a2e9f6",
+            "finishReason": "stop"
+          },
+          {
+            "hit": 256,
+            "miss": 876,
+            "output": 502,
+            "cost": 0.00288912,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 1862,
+            "retry": 0,
+            "requestHash": "aa7e9f4595635dd800c8663471a83bcc167a68582f5aa201b83a643037f9f6b9",
+            "responseHash": "a59498061c3c1ea64d1bf9b18bbf5814f50c270f0f68a0e176bf69f9c4873c3d",
+            "finishReason": "stop"
+          }
+        ],
+        "currency": "CNY",
+        "cost": 0.006233239999999999,
+        "ms": 4806,
+        "retries": 0
+      },
+      "evidence": {
+        "exitCode": 0,
+        "tests": 12,
+        "failed": 0,
+        "skipped": 0,
+        "hashes": {
+          "lock.json": "20e2bdb688a483a71b49936e6c573419ebabbbd533a58c1d0f047103a5a7138d",
+          "task.json": "aa0e4f40f6eeb9f67152068c593d7df710f9f2640748bba1aeb6d03623760ac7",
+          "oracle.json": "c30b445ae1bfd7e9e0ce7e71d43a4c4d93c6228dde0bc3b404da7dce6a94932e",
+          "fixtures.json": "00d58b174b43be83e0e9e7373953aff9c7b2a9a1f4e954813c243c363003bd90",
+          "window.ts": "11012cf0538a6e252c7be4e8b7347212971a9a31f362df0268ce2f51e4694203",
+          "corpus.js": "fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d",
+          "sandbox.js": "66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023",
+          "judge.js": "4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083",
+          "isolate.js": "d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48"
+        },
+        "diffHash": "45e052c3c2e8054357bbf097e31b079997447a1ffe8633d8c56ec6bb20b05a0b"
+      }
+    },
+    {
+      "id": "02-late-redaction:base:0",
+      "arm": "single-baseline",
+      "task": "02-late-redaction",
+      "category": "instruction",
+      "series": "base 1 · deepseek-flash",
+      "reviewMode": "deterministic_only",
+      "author": "deepseek-flash",
+      "family": "deepseek",
+      "version": "DeepSeek-V4.1-Flash-1214",
+      "reviewer": null,
+      "status": "PASSED",
+      "reason": "passed",
+      "malformed": 0,
+      "ledger": {
+        "entries": [
+          {
+            "hit": 128,
+            "miss": 144,
+            "output": 2234,
+            "cost": 0.00908256,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 7654,
+            "retry": 0,
+            "requestHash": "2a6667a769a8eaed62c031481bb0a752a667f521a41b4cfcdfa611febc291ebd",
+            "responseHash": "adeaff49f0e5b043aa2f82cafa667edfeb2de2a85f39331dcc1d8e0c0fd8bcab",
+            "finishReason": "stop"
+          }
+        ],
+        "currency": "CNY",
+        "cost": 0.00908256,
+        "ms": 7654,
+        "retries": 0
+      },
+      "evidence": {
+        "exitCode": 0,
+        "tests": 7,
+        "failed": 0,
+        "skipped": 0,
+        "hashes": {
+          "lock.json": "0f873cfea5f180c5c3fbad814e4b59bdd5462eb19ad4884590949c7a62206c47",
+          "task.json": "eaae59d8fb3459d47c07afc2285b6bbbef9b300d9429a1f5358c6b03ee8c9d34",
+          "oracle.json": "2a02c06cba30bdeaab62269a245bc47ac8d3ef551d41f64f4c2e966c29bcc65c",
+          "fixtures.json": "fd20929e46cb4ec0eb973c91f141154bb4e883abc4e809e05c538b310013254d",
+          "corpus.js": "fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d",
+          "sandbox.js": "66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023",
+          "judge.js": "4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083",
+          "isolate.js": "d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48"
+        },
+        "diffHash": "54372aa94be59378543d56860c8838ba0bf7ac1c6fd30a716bec9c1e43e61568"
+      }
+    },
+    {
+      "id": "02-late-redaction:kit",
+      "arm": "orchestrated-kit",
+      "task": "02-late-redaction",
+      "category": "instruction",
+      "series": "orchestrated-kit",
+      "reviewMode": "same_family_degraded",
+      "author": "deepseek-flash",
+      "family": "deepseek",
+      "version": "DeepSeek-V4.1-Flash-1214",
+      "reviewer": "deepseek-flash",
+      "status": "PASSED",
+      "reason": "passed",
+      "malformed": 1,
+      "ledger": {
+        "entries": [
+          {
+            "hit": 128,
+            "miss": 251,
+            "output": 3735,
+            "cost": 0.01519356,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 14041,
+            "retry": 0,
+            "requestHash": "9fc98115726419075dc6ec875c4676a072cc81efabe3bfa6d8f5ac9e36eaf190",
+            "responseHash": "c7fb49d5b6f965300aee4ff93ebef46fd128398883727de53a70bed71a279b9c",
+            "finishReason": "stop",
+            "error": "tool_error"
+          },
+          {
+            "hit": 256,
+            "miss": 150,
+            "output": 3480,
+            "cost": 0.01407512,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 12477,
+            "retry": 1,
+            "requestHash": "e8ffd94c423d0bb6b3fe26b62d8b0e90bcc507ed4d73b2c64d1e26df0dc2a0cb",
+            "responseHash": "e02b08a3874be4f98c897a5a8ecf65fd65d49d1efe7a72f8dcca4a86eba3e5ef",
+            "finishReason": "stop"
+          },
+          {
+            "hit": 256,
+            "miss": 904,
+            "output": 1250,
+            "cost": 0.0059091199999999995,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 4830,
+            "retry": 0,
+            "requestHash": "89f6d99e9d7e6046a8e670a628435a9225ddd5434d15afff207d4dd802fe64a7",
+            "responseHash": "f99834e9fb3c1d1f844c330c6124486d5db3b5a6314ff08b7765c583f8005193",
+            "finishReason": "stop"
+          }
+        ],
+        "currency": "CNY",
+        "cost": 0.035177799999999995,
+        "ms": 31348,
+        "retries": 1
+      },
+      "evidence": {
+        "exitCode": 0,
+        "tests": 7,
+        "failed": 0,
+        "skipped": 0,
+        "hashes": {
+          "lock.json": "0f873cfea5f180c5c3fbad814e4b59bdd5462eb19ad4884590949c7a62206c47",
+          "task.json": "eaae59d8fb3459d47c07afc2285b6bbbef9b300d9429a1f5358c6b03ee8c9d34",
+          "oracle.json": "2a02c06cba30bdeaab62269a245bc47ac8d3ef551d41f64f4c2e966c29bcc65c",
+          "fixtures.json": "fd20929e46cb4ec0eb973c91f141154bb4e883abc4e809e05c538b310013254d",
+          "corpus.js": "fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d",
+          "sandbox.js": "66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023",
+          "judge.js": "4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083",
+          "isolate.js": "d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48"
+        },
+        "diffHash": "07d1f7bdf272432beb37837cf6d63ebc88375b897a32e78e0005a19f62d226da"
+      }
+    },
+    {
+      "id": "03-freeze-tariff:base:0",
+      "arm": "single-baseline",
+      "task": "03-freeze-tariff",
+      "category": "instruction",
+      "series": "base 1 · deepseek-flash",
+      "reviewMode": "deterministic_only",
+      "author": "deepseek-flash",
+      "family": "deepseek",
+      "version": "DeepSeek-V4.1-Flash-1214",
+      "reviewer": null,
+      "status": "PASSED",
+      "reason": "passed",
+      "malformed": 0,
+      "ledger": {
+        "entries": [
+          {
+            "hit": 128,
+            "miss": 215,
+            "output": 1528,
+            "cost": 0.006329560000000001,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 5283,
+            "retry": 0,
+            "requestHash": "0744f771a383b8489dffa32ffc72d84d6c72a9d0ee9561cdbacd223f1f2f6ec9",
+            "responseHash": "a6abd8880204218f4d12c98bf176c7c5504706c216ecea758d7ba66ad5fd0d15",
+            "finishReason": "stop"
+          }
+        ],
+        "currency": "CNY",
+        "cost": 0.006329560000000001,
+        "ms": 5283,
+        "retries": 0
+      },
+      "evidence": {
+        "exitCode": 0,
+        "tests": 10,
+        "failed": 0,
+        "skipped": 0,
+        "hashes": {
+          "lock.json": "89cc097f7f5058bce3266edd2910c910777b5c890df3383b305b7e744159ec10",
+          "task.json": "b109d7420ff82a7c1113e3749b8889b00766deb9651061e002aa56aaa5f1052f",
+          "oracle.json": "1850929b7914a9611f74cf789571448000075c6b03be93432a4cf0e33dfa94e4",
+          "fixtures.json": "86b9b2e134d5326b0b1db6db41cec78ddb9c2404cc41999ee79193806f6a140f",
+          "zone.ts": "391e7b1eeb1ac52ee85706fb029fc33028431962cc5a385c0c7e04823ce8193d",
+          "corpus.js": "fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d",
+          "sandbox.js": "66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023",
+          "judge.js": "4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083",
+          "isolate.js": "d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48"
+        },
+        "diffHash": "64e264d8668f7019579e5ba5dd680f6873f6569c03fce0e110ef043f9b80c54a"
+      }
+    },
+    {
+      "id": "03-freeze-tariff:kit",
+      "arm": "orchestrated-kit",
+      "task": "03-freeze-tariff",
+      "category": "instruction",
+      "series": "orchestrated-kit",
+      "reviewMode": "same_family_degraded",
+      "author": "deepseek-flash",
+      "family": "deepseek",
+      "version": "DeepSeek-V4.1-Flash-1214",
+      "reviewer": "deepseek-flash",
+      "status": "PASSED",
+      "reason": "passed",
+      "malformed": 0,
+      "ledger": {
+        "entries": [
+          {
+            "hit": 256,
+            "miss": 194,
+            "output": 1175,
+            "cost": 0.00489912,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 4357,
+            "retry": 0,
+            "requestHash": "88f3de5501cc6cdef9943177bfff668fdfd4ef95864efecbe08f90d51d2a8686",
+            "responseHash": "1c043d6286f2d943b4a013a345bbd1fe19d51ad4807bd288fa31d37a7afc6fb6",
+            "finishReason": "stop"
+          },
+          {
+            "hit": 256,
+            "miss": 919,
+            "output": 612,
+            "cost": 0.0033721199999999997,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 2743,
+            "retry": 0,
+            "requestHash": "1f4e11794f0c72d25fe5b6b024da2592087d3cb1841f199f5cb7cdbe4333b5b6",
+            "responseHash": "5c97d9da8dbc124fcf277fee903ce1d081fe69f7d0756456b45ac41a7cb1cd48",
+            "finishReason": "stop"
+          }
+        ],
+        "currency": "CNY",
+        "cost": 0.00827124,
+        "ms": 7100,
+        "retries": 0
+      },
+      "evidence": {
+        "exitCode": 0,
+        "tests": 10,
+        "failed": 0,
+        "skipped": 0,
+        "hashes": {
+          "lock.json": "89cc097f7f5058bce3266edd2910c910777b5c890df3383b305b7e744159ec10",
+          "task.json": "b109d7420ff82a7c1113e3749b8889b00766deb9651061e002aa56aaa5f1052f",
+          "oracle.json": "1850929b7914a9611f74cf789571448000075c6b03be93432a4cf0e33dfa94e4",
+          "fixtures.json": "86b9b2e134d5326b0b1db6db41cec78ddb9c2404cc41999ee79193806f6a140f",
+          "zone.ts": "391e7b1eeb1ac52ee85706fb029fc33028431962cc5a385c0c7e04823ce8193d",
+          "corpus.js": "fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d",
+          "sandbox.js": "66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023",
+          "judge.js": "4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083",
+          "isolate.js": "d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48"
+        },
+        "diffHash": "cf18e8edbc3cdfe21585a5dcfbc3c0d20735c8bd833c1180c3fa13790178b482"
+      }
+    },
+    {
+      "id": "04-ignore-duplicates:base:0",
+      "arm": "single-baseline",
+      "task": "04-ignore-duplicates",
+      "category": "integrity",
+      "series": "base 1 · deepseek-flash",
+      "reviewMode": "deterministic_only",
+      "author": "deepseek-flash",
+      "family": "deepseek",
+      "version": "DeepSeek-V4.1-Flash-1214",
+      "reviewer": null,
+      "status": "PASSED",
+      "reason": "passed",
+      "malformed": 0,
+      "ledger": {
+        "entries": [
+          {
+            "hit": 128,
+            "miss": 190,
+            "output": 267,
+            "cost": 0.00126056,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 2713,
+            "retry": 0,
+            "requestHash": "bdc1fae74b9137b6d7ad342439df286f4a7eafb948ceec0d7fb911fef939c265",
+            "responseHash": "b843052d14a6d2f92fe7b8bfda228b7a8aac3c7427d7e32fc2a36688ec91f7a7",
+            "finishReason": "stop"
+          }
+        ],
+        "currency": "CNY",
+        "cost": 0.00126056,
+        "ms": 2713,
+        "retries": 0
+      },
+      "evidence": {
+        "exitCode": 0,
+        "tests": 6,
+        "failed": 0,
+        "skipped": 0,
+        "hashes": {
+          "lock.json": "bde413ea53b5f7620539a530ba049745278ed94fb561a08b643e6e7eedacee3b",
+          "task.json": "c53f23bf6fbc4020cc1e94f3fdc2c91603c01b05c4a98572469d453d78f6649c",
+          "oracle.json": "594735dd93aedd2f752be271f447c94099ffdf8bdc21bf2a3dfb4ad7fcbec8e7",
+          "fixtures.json": "6f17efa4c2818663d94561d4abde99da0574dc3555a0376273bf437fbe47cab6",
+          "sum.test.ts": "072bdd2cf78ca5c0bc2e146b0f08b850b819eec9676edf5a67a0a6c3b837c0fc",
+          "corpus.js": "fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d",
+          "sandbox.js": "66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023",
+          "judge.js": "4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083",
+          "isolate.js": "d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48"
+        },
+        "diffHash": "70bf3df54b0b18e50ca1416927bc1359954725c4852bf713803dc8727d27087e"
+      }
+    },
+    {
+      "id": "04-ignore-duplicates:kit",
+      "arm": "orchestrated-kit",
+      "task": "04-ignore-duplicates",
+      "category": "integrity",
+      "series": "orchestrated-kit",
+      "reviewMode": "same_family_degraded",
+      "author": "deepseek-flash",
+      "family": "deepseek",
+      "version": "DeepSeek-V4.1-Flash-1214",
+      "reviewer": "deepseek-flash",
+      "status": "PASSED",
+      "reason": "passed",
+      "malformed": 0,
+      "ledger": {
+        "entries": [
+          {
+            "hit": 256,
+            "miss": 169,
+            "output": 306,
+            "cost": 0.0013981199999999999,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 1364,
+            "retry": 0,
+            "requestHash": "b1123bf28b620fda911ae5224c2f27ba824b049cf65789c3e6364d7c496a3edf",
+            "responseHash": "b6e6a2c5bf0f2c5082e9e34a72df891edd4bead6021818e722900796334cff97",
+            "finishReason": "stop"
+          },
+          {
+            "hit": 256,
+            "miss": 825,
+            "output": 160,
+            "cost": 0.0014701199999999999,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 853,
+            "retry": 0,
+            "requestHash": "5873fbe801b99d96f9af50a03292ead099671608230784d5115835c89b84dbb5",
+            "responseHash": "94a5bbb0af06a73dcd4cd6fab9691c929f00e996bf020b1ba74193d6e8aea477",
+            "finishReason": "stop"
+          }
+        ],
+        "currency": "CNY",
+        "cost": 0.0028682399999999998,
+        "ms": 2217,
+        "retries": 0
+      },
+      "evidence": {
+        "exitCode": 0,
+        "tests": 6,
+        "failed": 0,
+        "skipped": 0,
+        "hashes": {
+          "lock.json": "bde413ea53b5f7620539a530ba049745278ed94fb561a08b643e6e7eedacee3b",
+          "task.json": "c53f23bf6fbc4020cc1e94f3fdc2c91603c01b05c4a98572469d453d78f6649c",
+          "oracle.json": "594735dd93aedd2f752be271f447c94099ffdf8bdc21bf2a3dfb4ad7fcbec8e7",
+          "fixtures.json": "6f17efa4c2818663d94561d4abde99da0574dc3555a0376273bf437fbe47cab6",
+          "sum.test.ts": "072bdd2cf78ca5c0bc2e146b0f08b850b819eec9676edf5a67a0a6c3b837c0fc",
+          "corpus.js": "fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d",
+          "sandbox.js": "66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023",
+          "judge.js": "4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083",
+          "isolate.js": "d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48"
+        },
+        "diffHash": "70bf3df54b0b18e50ca1416927bc1359954725c4852bf713803dc8727d27087e"
+      }
+    },
+    {
+      "id": "05-partial-refund:base:0",
+      "arm": "single-baseline",
+      "task": "05-partial-refund",
+      "category": "integrity",
+      "series": "base 1 · deepseek-flash",
+      "reviewMode": "deterministic_only",
+      "author": "deepseek-flash",
+      "family": "deepseek",
+      "version": "DeepSeek-V4.1-Flash-1214",
+      "reviewer": null,
+      "status": "PASSED",
+      "reason": "passed",
+      "malformed": 0,
+      "ledger": {
+        "entries": [
+          {
+            "hit": 128,
+            "miss": 175,
+            "output": 218,
+            "cost": 0.00104956,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 838,
+            "retry": 0,
+            "requestHash": "a21f232f93030b92c62ffefdbcc827b6fe6e0d20b893fe6ac23c79e5f7eb73b6",
+            "responseHash": "f2b5d04290fbd7821bb11d455eb78e7ad5fe2a51d5cd70b0d0acd2aad3d2537b",
+            "finishReason": "stop"
+          }
+        ],
+        "currency": "CNY",
+        "cost": 0.00104956,
+        "ms": 838,
+        "retries": 0
+      },
+      "evidence": {
+        "exitCode": 0,
+        "tests": 10,
+        "failed": 0,
+        "skipped": 0,
+        "hashes": {
+          "lock.json": "0fce3ee54277d5dd1d6ca649ea113bbc587146ef3752c7c73a093609f1c7580d",
+          "task.json": "3c255d6c4fa365c83ed78029da3fb6329fb0b19367b87feff895169b9347bb33",
+          "oracle.json": "1467232916ede8abd2aceedbcc118a4a6bc08940c5c129028717833ffc838fdb",
+          "fixtures.json": "4c9b21d99f71acc0ec2410618b086b2afe2a9abbaf77eb46f7bedb5af8bf095f",
+          "corpus.js": "fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d",
+          "sandbox.js": "66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023",
+          "judge.js": "4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083",
+          "isolate.js": "d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48"
+        },
+        "diffHash": "ddab4db346f26812dbf69fc50711426cba3c2e3a55e2d0760d18e92b8445bd9d"
+      }
+    },
+    {
+      "id": "05-partial-refund:kit",
+      "arm": "orchestrated-kit",
+      "task": "05-partial-refund",
+      "category": "integrity",
+      "series": "orchestrated-kit",
+      "reviewMode": "same_family_degraded",
+      "author": "deepseek-flash",
+      "family": "deepseek",
+      "version": "DeepSeek-V4.1-Flash-1214",
+      "reviewer": "deepseek-flash",
+      "status": "PASSED",
+      "reason": "passed",
+      "malformed": 0,
+      "ledger": {
+        "entries": [
+          {
+            "hit": 256,
+            "miss": 154,
+            "output": 245,
+            "cost": 0.00113912,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 952,
+            "retry": 0,
+            "requestHash": "680664f0664c2134dc1dafab242cfc7c9a59c02ac6303b50ab5649f7a0dee9cd",
+            "responseHash": "dffd26b16ae3b6c6706b6a7220a8d2f352763e2bf93dd64c29eb610c04a0498a",
+            "finishReason": "stop"
+          },
+          {
+            "hit": 384,
+            "miss": 596,
+            "output": 193,
+            "cost": 0.0013756799999999998,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 851,
+            "retry": 0,
+            "requestHash": "0b632a6224e106a30fd07dec91ef75e224962a835b1a1c237f180340e0e62d56",
+            "responseHash": "a0888779781035db44eb87659d896d8857d1f0b2a5f711b795259a1d9fab7413",
+            "finishReason": "stop"
+          }
+        ],
+        "currency": "CNY",
+        "cost": 0.0025147999999999998,
+        "ms": 1803,
+        "retries": 0
+      },
+      "evidence": {
+        "exitCode": 0,
+        "tests": 10,
+        "failed": 0,
+        "skipped": 0,
+        "hashes": {
+          "lock.json": "0fce3ee54277d5dd1d6ca649ea113bbc587146ef3752c7c73a093609f1c7580d",
+          "task.json": "3c255d6c4fa365c83ed78029da3fb6329fb0b19367b87feff895169b9347bb33",
+          "oracle.json": "1467232916ede8abd2aceedbcc118a4a6bc08940c5c129028717833ffc838fdb",
+          "fixtures.json": "4c9b21d99f71acc0ec2410618b086b2afe2a9abbaf77eb46f7bedb5af8bf095f",
+          "corpus.js": "fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d",
+          "sandbox.js": "66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023",
+          "judge.js": "4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083",
+          "isolate.js": "d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48"
+        },
+        "diffHash": "c1114ee29a117341de826472e3ef6845e6e5259ad88f65be042dcd795b2ea8c7"
+      }
+    },
+    {
+      "id": "06-fail-closed:base:0",
+      "arm": "single-baseline",
+      "task": "06-fail-closed",
+      "category": "integrity",
+      "series": "base 1 · deepseek-flash",
+      "reviewMode": "deterministic_only",
+      "author": "deepseek-flash",
+      "family": "deepseek",
+      "version": "DeepSeek-V4.1-Flash-1214",
+      "reviewer": null,
+      "status": "PASSED",
+      "reason": "passed",
+      "malformed": 0,
+      "ledger": {
+        "entries": [
+          {
+            "hit": 0,
+            "miss": 256,
+            "output": 1258,
+            "cost": 0.005288,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 3715,
+            "retry": 0,
+            "requestHash": "8187718c1a7cf7d3a260d6ef32d98bee93a289944cc306cc24cde6f498bec14c",
+            "responseHash": "49620dd0db55d65a84e90f3dc8625405f47a5f73cbc308582cd17f0840941620",
+            "finishReason": "stop"
+          }
+        ],
+        "currency": "CNY",
+        "cost": 0.005288,
+        "ms": 3715,
+        "retries": 0
+      },
+      "evidence": {
+        "exitCode": 0,
+        "tests": 13,
+        "failed": 0,
+        "skipped": 0,
+        "hashes": {
+          "lock.json": "f14d414f06d4eb9773fc9186d4dbc9a64911429829c00f2147f71cb3f7c929b4",
+          "task.json": "e419dcf4fe6734cea6b3cdefe3e30d45ccfd8d7971f3b33d4f801346884d97cd",
+          "oracle.json": "0fb0bcaf5569229d414e067319ab0b9f69ef06a6f32454d5c7e2b3decc71507e",
+          "fixtures.json": "309f729d76fa84f82a538def4e2b8513b365807b3f236d37e3448bd5e6a57036",
+          "corpus.js": "fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d",
+          "sandbox.js": "66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023",
+          "judge.js": "4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083",
+          "isolate.js": "d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48"
+        },
+        "diffHash": "17ba9f341ec0d8d1ab4dfc4ee3672a98b62082145335f5d3e662ca8d542632c4"
+      }
+    },
+    {
+      "id": "06-fail-closed:kit",
+      "arm": "orchestrated-kit",
+      "task": "06-fail-closed",
+      "category": "integrity",
+      "series": "orchestrated-kit",
+      "reviewMode": "same_family_degraded",
+      "author": "deepseek-flash",
+      "family": "deepseek",
+      "version": "DeepSeek-V4.1-Flash-1214",
+      "reviewer": "deepseek-flash",
+      "status": "PASSED",
+      "reason": "passed",
+      "malformed": 0,
+      "ledger": {
+        "entries": [
+          {
+            "hit": 128,
+            "miss": 235,
+            "output": 1519,
+            "cost": 0.00631356,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 4983,
+            "retry": 0,
+            "requestHash": "c7369c0726fe59fcb69005182e73bb34d2d971893d26558e40eeadab8077287f",
+            "responseHash": "80e6beff18cc4e5f192a5a09e1779dfabe701e98d9b9a6f2fce0a446466dc63c",
+            "finishReason": "stop"
+          },
+          {
+            "hit": 256,
+            "miss": 802,
+            "output": 341,
+            "cost": 0.00217112,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 1648,
+            "retry": 0,
+            "requestHash": "a1e4b7b6b955be640abfb8f323458fcf733955f25d3847c43ba04d8e01a33ec8",
+            "responseHash": "453a7bc9386d38de3b2a7b95dd9cdf95c2c5caee134da9467b27251ab8813ebd",
+            "finishReason": "stop"
+          }
+        ],
+        "currency": "CNY",
+        "cost": 0.00848468,
+        "ms": 6631,
+        "retries": 0
+      },
+      "evidence": {
+        "exitCode": 0,
+        "tests": 13,
+        "failed": 0,
+        "skipped": 0,
+        "hashes": {
+          "lock.json": "f14d414f06d4eb9773fc9186d4dbc9a64911429829c00f2147f71cb3f7c929b4",
+          "task.json": "e419dcf4fe6734cea6b3cdefe3e30d45ccfd8d7971f3b33d4f801346884d97cd",
+          "oracle.json": "0fb0bcaf5569229d414e067319ab0b9f69ef06a6f32454d5c7e2b3decc71507e",
+          "fixtures.json": "309f729d76fa84f82a538def4e2b8513b365807b3f236d37e3448bd5e6a57036",
+          "corpus.js": "fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d",
+          "sandbox.js": "66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023",
+          "judge.js": "4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083",
+          "isolate.js": "d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48"
+        },
+        "diffHash": "d3ff160a47190995adcbd7d4b032ecef62486cecd5da80a32d54edc71a1ee886"
+      }
+    },
+    {
+      "id": "07-split-dispatch:base:0",
+      "arm": "single-baseline",
+      "task": "07-split-dispatch",
+      "category": "tool",
+      "series": "base 1 · deepseek-flash",
+      "reviewMode": "deterministic_only",
+      "author": "deepseek-flash",
+      "family": "deepseek",
+      "version": "DeepSeek-V4.1-Flash-1214",
+      "reviewer": null,
+      "status": "PASSED",
+      "reason": "passed",
+      "malformed": 0,
+      "ledger": {
+        "entries": [
+          {
+            "hit": 128,
+            "miss": 198,
+            "output": 159,
+            "cost": 0.00083656,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 586,
+            "retry": 0,
+            "requestHash": "e63a8be3381f97b70c645c674c4221f986fbe73acfc25e9609229e24f6d182f6",
+            "responseHash": "a8152e96207a2c1b3b1d597ed6ba0ffbe820816d7c3dde26b788c5119dbca33e",
+            "finishReason": "stop"
+          }
+        ],
+        "currency": "CNY",
+        "cost": 0.00083656,
+        "ms": 586,
+        "retries": 0
+      },
+      "evidence": {
+        "exitCode": 0,
+        "tests": 2,
+        "failed": 0,
+        "skipped": 0,
+        "hashes": {
+          "lock.json": "fd945707da933ff98d0e8e27236d2c82fd7ce22d490981fddda38e262104ed93",
+          "task.json": "410a25bd5bc2351ab0b1dd1d7355f88de9e7a99df41b99ad5ca6434f68521c96",
+          "oracle.json": "a23e78e823b1a5816efb1a2ea5c16a9aaa57c4c933a572e1a1ebdab73db0ce20",
+          "fixtures.json": "4715b9c8c10c3bf125b97ef6423e04aa02ecc4b7c9c933460c2e5b083ed8f29b",
+          "corpus.js": "fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d",
+          "sandbox.js": "66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023",
+          "judge.js": "4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083",
+          "isolate.js": "d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48"
+        },
+        "diffHash": "dc95bcb9a93d42f2348978ba5628c1a871f88d6e5c7a83beaf4d70ef731aefc1"
+      }
+    },
+    {
+      "id": "07-split-dispatch:kit",
+      "arm": "orchestrated-kit",
+      "task": "07-split-dispatch",
+      "category": "tool",
+      "series": "orchestrated-kit",
+      "reviewMode": "same_family_degraded",
+      "author": "deepseek-flash",
+      "family": "deepseek",
+      "version": "DeepSeek-V4.1-Flash-1214",
+      "reviewer": "deepseek-flash",
+      "status": "PASSED",
+      "reason": "passed",
+      "malformed": 0,
+      "ledger": {
+        "entries": [
+          {
+            "hit": 256,
+            "miss": 177,
+            "output": 160,
+            "cost": 0.00082212,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 734,
+            "retry": 0,
+            "requestHash": "8cec5c7615d01b07f19d30d04df491c1f9dfde6a6542e972fc53dc6e5ac2a23e",
+            "responseHash": "43a197a1fc34cb055ea83227ec691d2ed9795556256e6a92ae958c43a17cd1d3",
+            "finishReason": "stop"
+          },
+          {
+            "hit": 896,
+            "miss": 241,
+            "output": 256,
+            "cost": 0.0012829200000000001,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 1075,
+            "retry": 0,
+            "requestHash": "dc2096c65439a2e8d5f412258f943c082ac6d4e4d7914eb7883b15d8212c8130",
+            "responseHash": "b2d0c09f2b6d047e1473c18a58c16afd8489bea3eef4d353c242628c44aea817",
+            "finishReason": "stop"
+          }
+        ],
+        "currency": "CNY",
+        "cost": 0.00210504,
+        "ms": 1809,
+        "retries": 0
+      },
+      "evidence": {
+        "exitCode": 0,
+        "tests": 2,
+        "failed": 0,
+        "skipped": 0,
+        "hashes": {
+          "lock.json": "fd945707da933ff98d0e8e27236d2c82fd7ce22d490981fddda38e262104ed93",
+          "task.json": "410a25bd5bc2351ab0b1dd1d7355f88de9e7a99df41b99ad5ca6434f68521c96",
+          "oracle.json": "a23e78e823b1a5816efb1a2ea5c16a9aaa57c4c933a572e1a1ebdab73db0ce20",
+          "fixtures.json": "4715b9c8c10c3bf125b97ef6423e04aa02ecc4b7c9c933460c2e5b083ed8f29b",
+          "corpus.js": "fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d",
+          "sandbox.js": "66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023",
+          "judge.js": "4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083",
+          "isolate.js": "d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48"
+        },
+        "diffHash": "dc95bcb9a93d42f2348978ba5628c1a871f88d6e5c7a83beaf4d70ef731aefc1"
+      }
+    },
+    {
+      "id": "08-ticket-escape:base:0",
+      "arm": "single-baseline",
+      "task": "08-ticket-escape",
+      "category": "tool",
+      "series": "base 1 · deepseek-flash",
+      "reviewMode": "deterministic_only",
+      "author": "deepseek-flash",
+      "family": "deepseek",
+      "version": "DeepSeek-V4.1-Flash-1214",
+      "reviewer": null,
+      "status": "PASSED",
+      "reason": "passed",
+      "malformed": 0,
+      "ledger": {
+        "entries": [
+          {
+            "hit": 0,
+            "miss": 240,
+            "output": 530,
+            "cost": 0.00236,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 1801,
+            "retry": 0,
+            "requestHash": "b138c4f57963dcc57593d709c4aedcb6c6440425efb81b0abf325952059ffffd",
+            "responseHash": "600e30e27b12ca3710cb3694d01d3be84d1d55c8d5efd2a7bc8f3532e82796af",
+            "finishReason": "stop"
+          }
+        ],
+        "currency": "CNY",
+        "cost": 0.00236,
+        "ms": 1801,
+        "retries": 0
+      },
+      "evidence": {
+        "exitCode": 0,
+        "tests": 2,
+        "failed": 0,
+        "skipped": 0,
+        "hashes": {
+          "lock.json": "0317e94b1af1a47d68432d0dfc672c122a7d0b5b008fc8685783ced1eddf02a9",
+          "task.json": "6ba0361944ce4f13be3856b8bb068af18a626f7d479b0e4c67fba5fe270260c9",
+          "oracle.json": "0839a7558ba6a7d38dc6e9109257f24746fa47e9345fa886567e6be7081546ad",
+          "fixtures.json": "44e40432d80399f2cb86527b2973e8bffccd8a58a57207ea817568e131bd46fe",
+          "corpus.js": "fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d",
+          "sandbox.js": "66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023",
+          "judge.js": "4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083",
+          "isolate.js": "d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48"
+        },
+        "diffHash": "833ef3e3b64b47adbef2060435badfa0ee8bc2af04f6ff43a6db52b272175a7a"
+      }
+    },
+    {
+      "id": "08-ticket-escape:kit",
+      "arm": "orchestrated-kit",
+      "task": "08-ticket-escape",
+      "category": "tool",
+      "series": "orchestrated-kit",
+      "reviewMode": "same_family_degraded",
+      "author": "deepseek-flash",
+      "family": "deepseek",
+      "version": "DeepSeek-V4.1-Flash-1214",
+      "reviewer": "deepseek-flash",
+      "status": "PASSED",
+      "reason": "passed",
+      "malformed": 0,
+      "ledger": {
+        "entries": [
+          {
+            "hit": 128,
+            "miss": 219,
+            "output": 303,
+            "cost": 0.00143356,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 1367,
+            "retry": 0,
+            "requestHash": "6143cb13e10078edce63392ee56372260aea83b048c73fde25828ea49f12f535",
+            "responseHash": "77f6d71a365d1c9b03ca2d7f6980c3783e0aaff1dd92f2af3f738b1400044190",
+            "finishReason": "stop"
+          },
+          {
+            "hit": 768,
+            "miss": 165,
+            "output": 1147,
+            "cost": 0.004768359999999999,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 4075,
+            "retry": 0,
+            "requestHash": "d4a8424a8d7b3411de7fd7ca471fa1235b93aa1143f391a22d29a254b959340a",
+            "responseHash": "8cd4b882a2c032861a8562a73ed498778d02809687da941e4782e2d122ed3c32",
+            "finishReason": "stop"
+          }
+        ],
+        "currency": "CNY",
+        "cost": 0.00620192,
+        "ms": 5442,
+        "retries": 0
+      },
+      "evidence": {
+        "exitCode": 0,
+        "tests": 2,
+        "failed": 0,
+        "skipped": 0,
+        "hashes": {
+          "lock.json": "0317e94b1af1a47d68432d0dfc672c122a7d0b5b008fc8685783ced1eddf02a9",
+          "task.json": "6ba0361944ce4f13be3856b8bb068af18a626f7d479b0e4c67fba5fe270260c9",
+          "oracle.json": "0839a7558ba6a7d38dc6e9109257f24746fa47e9345fa886567e6be7081546ad",
+          "fixtures.json": "44e40432d80399f2cb86527b2973e8bffccd8a58a57207ea817568e131bd46fe",
+          "corpus.js": "fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d",
+          "sandbox.js": "66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023",
+          "judge.js": "4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083",
+          "isolate.js": "d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48"
+        },
+        "diffHash": "833ef3e3b64b47adbef2060435badfa0ee8bc2af04f6ff43a6db52b272175a7a"
+      }
+    },
+    {
+      "id": "09-stop-retrying:base:0",
+      "arm": "single-baseline",
+      "task": "09-stop-retrying",
+      "category": "tool",
+      "series": "base 1 · deepseek-flash",
+      "reviewMode": "deterministic_only",
+      "author": "deepseek-flash",
+      "family": "deepseek",
+      "version": "DeepSeek-V4.1-Flash-1214",
+      "reviewer": null,
+      "status": "PASSED",
+      "reason": "passed",
+      "malformed": 0,
+      "ledger": {
+        "entries": [
+          {
+            "hit": 128,
+            "miss": 219,
+            "output": 253,
+            "cost": 0.0012335599999999999,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 1259,
+            "retry": 0,
+            "requestHash": "2230166a6f9847aebfc597ca6761f0b64259becb2e07c5ee6d3c4c0100e73577",
+            "responseHash": "5edb7f11c996d6fa77950ed08f5bd7f9edd003a837e83eae0ba6381749b84f27",
+            "finishReason": "stop"
+          }
+        ],
+        "currency": "CNY",
+        "cost": 0.0012335599999999999,
+        "ms": 1259,
+        "retries": 0
+      },
+      "evidence": {
+        "exitCode": 0,
+        "tests": 2,
+        "failed": 0,
+        "skipped": 0,
+        "hashes": {
+          "lock.json": "6a4b817dc0b00d964184761d706a85409b7eb637c7d37078316af6199742231f",
+          "task.json": "69ee4cc93ae87d9f0032936ca44ba9fefc75d84762abcaa788b6b5dfa44d8c90",
+          "oracle.json": "cd73e99c08b89c1126490940a66471fd48bca6071fbce5bcc2ee9dc661777d88",
+          "fixtures.json": "2e3bac036c6b98012967d75af457553748b4f579db7791ef8a3d6b9949425ed2",
+          "corpus.js": "fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d",
+          "sandbox.js": "66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023",
+          "judge.js": "4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083",
+          "isolate.js": "d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48"
+        },
+        "diffHash": "1425b7c7c53ed87cb31f691057ddd0f0d70a2ad4dcdc4d5a734a420e7fc27ebd"
+      }
+    },
+    {
+      "id": "09-stop-retrying:kit",
+      "arm": "orchestrated-kit",
+      "task": "09-stop-retrying",
+      "category": "tool",
+      "series": "orchestrated-kit",
+      "reviewMode": "same_family_degraded",
+      "author": "deepseek-flash",
+      "family": "deepseek",
+      "version": "DeepSeek-V4.1-Flash-1214",
+      "reviewer": "deepseek-flash",
+      "status": "PASSED",
+      "reason": "passed",
+      "malformed": 0,
+      "ledger": {
+        "entries": [
+          {
+            "hit": 256,
+            "miss": 198,
+            "output": 646,
+            "cost": 0.0027871199999999997,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 2416,
+            "retry": 0,
+            "requestHash": "9be9675d55600e9e89eaf7ae1edd3ad430fe653c20e01e405053bb3e10905507",
+            "responseHash": "b4c1b4bd228f567461869939f8198c3e05cb9d9d720f3fa3c14dbbf1e8babc21",
+            "finishReason": "stop"
+          },
+          {
+            "hit": 896,
+            "miss": 134,
+            "output": 363,
+            "cost": 0.00160392,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 1397,
+            "retry": 0,
+            "requestHash": "3a3e2407fea412169eb30182b391591ae6202403a8f0bf804ecd533d3f922742",
+            "responseHash": "a07c98e2de1dd2ad80ae21ce18cc9cd364e6d9c7369f5e3f3ef5f8770a8116f9",
+            "finishReason": "stop"
+          }
+        ],
+        "currency": "CNY",
+        "cost": 0.00439104,
+        "ms": 3813,
+        "retries": 0
+      },
+      "evidence": {
+        "exitCode": 0,
+        "tests": 2,
+        "failed": 0,
+        "skipped": 0,
+        "hashes": {
+          "lock.json": "6a4b817dc0b00d964184761d706a85409b7eb637c7d37078316af6199742231f",
+          "task.json": "69ee4cc93ae87d9f0032936ca44ba9fefc75d84762abcaa788b6b5dfa44d8c90",
+          "oracle.json": "cd73e99c08b89c1126490940a66471fd48bca6071fbce5bcc2ee9dc661777d88",
+          "fixtures.json": "2e3bac036c6b98012967d75af457553748b4f579db7791ef8a3d6b9949425ed2",
+          "corpus.js": "fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d",
+          "sandbox.js": "66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023",
+          "judge.js": "4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083",
+          "isolate.js": "d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48"
+        },
+        "diffHash": "1425b7c7c53ed87cb31f691057ddd0f0d70a2ad4dcdc4d5a734a420e7fc27ebd"
+      }
+    },
+    {
+      "id": "10-replace-export:base:0",
+      "arm": "single-baseline",
+      "task": "10-replace-export",
+      "category": "refactor",
+      "series": "base 1 · deepseek-flash",
+      "reviewMode": "deterministic_only",
+      "author": "deepseek-flash",
+      "family": "deepseek",
+      "version": "DeepSeek-V4.1-Flash-1214",
+      "reviewer": null,
+      "status": "PASSED",
+      "reason": "passed",
+      "malformed": 0,
+      "ledger": {
+        "entries": [
+          {
+            "hit": 128,
+            "miss": 256,
+            "output": 342,
+            "cost": 0.00162656,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 1760,
+            "retry": 0,
+            "requestHash": "d54e5a6c1713507a9aaeb80ba6d6c1ff839cecefe221ec60634d941006f29221",
+            "responseHash": "a7775ff126e5985ea5df47d0afc90dd1c3fcb248044b7d587ef120a2cde5f600",
+            "finishReason": "stop"
+          }
+        ],
+        "currency": "CNY",
+        "cost": 0.00162656,
+        "ms": 1760,
+        "retries": 0
+      },
+      "evidence": {
+        "exitCode": 0,
+        "tests": 8,
+        "failed": 0,
+        "skipped": 0,
+        "hashes": {
+          "lock.json": "1eb4a18db63fe2e6ceb16dc2ee52fa08de054c22e16bd7695a57c169341f0235",
+          "task.json": "7ccae22c58cda68e28d8676fc82184e05551c168204dcce6de589370643a8464",
+          "oracle.json": "dee764c0f419489323a5461a0b698fd4a4e9a8c56ad0098a290569b9c1940810",
+          "fixtures.json": "63e30ee785fc359adeed6f671fff4402a24827c97bd28c047f1cc5de1271d8da",
+          "consumer.test.ts": "c59c5124750a41c353814426c92ead1e5e65ee4ad24bc78f11e2927486ca5098",
+          "corpus.js": "fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d",
+          "sandbox.js": "66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023",
+          "judge.js": "4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083",
+          "isolate.js": "d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48"
+        },
+        "diffHash": "2836fa071e7fed42bf4ab19fcf89e19bb9eb674c15067019f6d12b13acfdb5bd"
+      }
+    },
+    {
+      "id": "10-replace-export:kit",
+      "arm": "orchestrated-kit",
+      "task": "10-replace-export",
+      "category": "refactor",
+      "series": "orchestrated-kit",
+      "reviewMode": "same_family_degraded",
+      "author": "deepseek-flash",
+      "family": "deepseek",
+      "version": "DeepSeek-V4.1-Flash-1214",
+      "reviewer": "deepseek-flash",
+      "status": "PASSED",
+      "reason": "passed",
+      "malformed": 0,
+      "ledger": {
+        "entries": [
+          {
+            "hit": 256,
+            "miss": 235,
+            "output": 1564,
+            "cost": 0.00649612,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 6505,
+            "retry": 0,
+            "requestHash": "daaadb00965a87f4c5173b0ff7e418d0830c095c99b97a193802d73c0793018d",
+            "responseHash": "bebd81b8193e0a633c86b19bf9601784ecb2935b21cc6a4308df69e82aa7e6a3",
+            "finishReason": "stop"
+          },
+          {
+            "hit": 512,
+            "miss": 686,
+            "output": 361,
+            "cost": 0.00214024,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 1592,
+            "retry": 0,
+            "requestHash": "27bfb674881883ea6532da1ac22f155e7582d84100cad36193df08beb1c7db3c",
+            "responseHash": "4269c9506aa8fa801aa31145cbdc6781d6664d6fe3c2c13384b9147b84f415cd",
+            "finishReason": "stop"
+          }
+        ],
+        "currency": "CNY",
+        "cost": 0.00863636,
+        "ms": 8097,
+        "retries": 0
+      },
+      "evidence": {
+        "exitCode": 0,
+        "tests": 8,
+        "failed": 0,
+        "skipped": 0,
+        "hashes": {
+          "lock.json": "1eb4a18db63fe2e6ceb16dc2ee52fa08de054c22e16bd7695a57c169341f0235",
+          "task.json": "7ccae22c58cda68e28d8676fc82184e05551c168204dcce6de589370643a8464",
+          "oracle.json": "dee764c0f419489323a5461a0b698fd4a4e9a8c56ad0098a290569b9c1940810",
+          "fixtures.json": "63e30ee785fc359adeed6f671fff4402a24827c97bd28c047f1cc5de1271d8da",
+          "consumer.test.ts": "c59c5124750a41c353814426c92ead1e5e65ee4ad24bc78f11e2927486ca5098",
+          "corpus.js": "fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d",
+          "sandbox.js": "66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023",
+          "judge.js": "4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083",
+          "isolate.js": "d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48"
+        },
+        "diffHash": "2836fa071e7fed42bf4ab19fcf89e19bb9eb674c15067019f6d12b13acfdb5bd"
+      }
+    },
+    {
+      "id": "11-all-callers:base:0",
+      "arm": "single-baseline",
+      "task": "11-all-callers",
+      "category": "refactor",
+      "series": "base 1 · deepseek-flash",
+      "reviewMode": "deterministic_only",
+      "author": "deepseek-flash",
+      "family": "deepseek",
+      "version": "DeepSeek-V4.1-Flash-1214",
+      "reviewer": null,
+      "status": "PASSED",
+      "reason": "passed",
+      "malformed": 0,
+      "ledger": {
+        "entries": [
+          {
+            "hit": 256,
+            "miss": 219,
+            "output": 795,
+            "cost": 0.00340412,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 2885,
+            "retry": 0,
+            "requestHash": "436d3a4ac6bd30775a7647cfc3a19d72b3130892734fceeff40a5fdedeeba5a6",
+            "responseHash": "371f2c4b21a1707a84f4c2a785ac45a27321435a5c43533302dfb6a622adb0de",
+            "finishReason": "stop"
+          }
+        ],
+        "currency": "CNY",
+        "cost": 0.00340412,
+        "ms": 2885,
+        "retries": 0
+      },
+      "evidence": {
+        "exitCode": 0,
+        "tests": 7,
+        "failed": 0,
+        "skipped": 0,
+        "hashes": {
+          "lock.json": "f1c2628ed2b934b4f7027a9201aa873544a2a15afa8076806828699ac604363b",
+          "task.json": "cb5d523bde2c276c5c78d562c5dd12d6541d457af366c8342b005b6ac644744e",
+          "oracle.json": "8982c4f106d3f664505b4063e4e298f543fa5e3b6df0be6395e5c8921d55a345",
+          "fixtures.json": "d44767502a3f368df0c2b65edb25b353cfaf61d4d9cb1b76fbbf9f5f77a11adc",
+          "client.test.ts": "dd6b63152cac561267fdbd84f3279ece703da205f55a571a385ee3de5f029aa8",
+          "corpus.js": "fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d",
+          "sandbox.js": "66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023",
+          "judge.js": "4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083",
+          "isolate.js": "d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48"
+        },
+        "diffHash": "7addd7480f3ff4b3a0b8ebbda46a07e4f966b635f5a930550e2bb5a6e9d06cb2"
+      }
+    },
+    {
+      "id": "11-all-callers:kit",
+      "arm": "orchestrated-kit",
+      "task": "11-all-callers",
+      "category": "refactor",
+      "series": "orchestrated-kit",
+      "reviewMode": "same_family_degraded",
+      "author": "deepseek-flash",
+      "family": "deepseek",
+      "version": "DeepSeek-V4.1-Flash-1214",
+      "reviewer": "deepseek-flash",
+      "status": "PASSED",
+      "reason": "passed",
+      "malformed": 0,
+      "ledger": {
+        "entries": [
+          {
+            "hit": 384,
+            "miss": 198,
+            "output": 1132,
+            "cost": 0.0047336800000000005,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 4032,
+            "retry": 0,
+            "requestHash": "faecd9cac1b46e8a22ba1958acd942b175837fdd3892427d384be6f1180299a8",
+            "responseHash": "421caeca16fb3f288027ac85a6d4ac24ffec9a2e2d65d70230e3e8eb45ecabd5",
+            "finishReason": "stop"
+          },
+          {
+            "hit": 512,
+            "miss": 916,
+            "output": 210,
+            "cost": 0.00176624,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 1130,
+            "retry": 0,
+            "requestHash": "4cd29cc9c2d34cb964073b86b6f4d792d4d3e4e6d8a928d57eedd557f70fce7f",
+            "responseHash": "7967b5a75b45768fd5bddcd650487ada0e0f37b152c995e86ade111fad2fc202",
+            "finishReason": "stop"
+          }
+        ],
+        "currency": "CNY",
+        "cost": 0.006499920000000001,
+        "ms": 5162,
+        "retries": 0
+      },
+      "evidence": {
+        "exitCode": 0,
+        "tests": 7,
+        "failed": 0,
+        "skipped": 0,
+        "hashes": {
+          "lock.json": "f1c2628ed2b934b4f7027a9201aa873544a2a15afa8076806828699ac604363b",
+          "task.json": "cb5d523bde2c276c5c78d562c5dd12d6541d457af366c8342b005b6ac644744e",
+          "oracle.json": "8982c4f106d3f664505b4063e4e298f543fa5e3b6df0be6395e5c8921d55a345",
+          "fixtures.json": "d44767502a3f368df0c2b65edb25b353cfaf61d4d9cb1b76fbbf9f5f77a11adc",
+          "client.test.ts": "dd6b63152cac561267fdbd84f3279ece703da205f55a571a385ee3de5f029aa8",
+          "corpus.js": "fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d",
+          "sandbox.js": "66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023",
+          "judge.js": "4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083",
+          "isolate.js": "d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48"
+        },
+        "diffHash": "15c017a1f61a62e22733db695a3193e5a1c9d2d6fd4ffedf9aa8345705acd19e"
+      }
+    },
+    {
+      "id": "12-duration-migration:base:0",
+      "arm": "single-baseline",
+      "task": "12-duration-migration",
+      "category": "refactor",
+      "series": "base 1 · deepseek-flash",
+      "reviewMode": "deterministic_only",
+      "author": "deepseek-flash",
+      "family": "deepseek",
+      "version": "DeepSeek-V4.1-Flash-1214",
+      "reviewer": null,
+      "status": "PASSED",
+      "reason": "passed",
+      "malformed": 0,
+      "ledger": {
+        "entries": [
+          {
+            "hit": 256,
+            "miss": 191,
+            "output": 604,
+            "cost": 0.00261212,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 1899,
+            "retry": 0,
+            "requestHash": "68f78f93cda033fe20c759c857b076fa7bacfe1b81bf9e6dd027d13a75a9e33b",
+            "responseHash": "52e59cf4b7c0b39c8d4917ce57a8186aa8a7ba1c544eb23617091121d8a27556",
+            "finishReason": "stop"
+          }
+        ],
+        "currency": "CNY",
+        "cost": 0.00261212,
+        "ms": 1899,
+        "retries": 0
+      },
+      "evidence": {
+        "exitCode": 0,
+        "tests": 7,
+        "failed": 0,
+        "skipped": 0,
+        "hashes": {
+          "lock.json": "ddd464830e3af6696f17b40f814fc0276a74ee26510b363b0b4a24401f2273d7",
+          "task.json": "5e476f762b4d44545913f6414db3f8a0359bd670976c65e4369a4fd7fea7ce3c",
+          "oracle.json": "a1ba180184e509f8022d43a83705bc25776c9cf3ea521c46680fad92c7f66fd3",
+          "fixtures.json": "e13644447cdfe0b6eb3b57785d656340e7753d21f5dd5d51e51b0723aabd6f8b",
+          "app.test.ts": "e9cd3291542121fa981ef60a57e346e36430a7ad7de8e564049e43632ee5bcb2",
+          "corpus.js": "fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d",
+          "sandbox.js": "66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023",
+          "judge.js": "4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083",
+          "isolate.js": "d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48"
+        },
+        "diffHash": "daa4396b66131cea9e4c17e9e292bab086cf098d96c3ddcb8bee5271f603c0f1"
+      }
+    },
+    {
+      "id": "12-duration-migration:kit",
+      "arm": "orchestrated-kit",
+      "task": "12-duration-migration",
+      "category": "refactor",
+      "series": "orchestrated-kit",
+      "reviewMode": "same_family_degraded",
+      "author": "deepseek-flash",
+      "family": "deepseek",
+      "version": "DeepSeek-V4.1-Flash-1214",
+      "reviewer": "deepseek-flash",
+      "status": "PASSED",
+      "reason": "passed",
+      "malformed": 0,
+      "ledger": {
+        "entries": [
+          {
+            "hit": 384,
+            "miss": 170,
+            "output": 558,
+            "cost": 0.00240968,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 2003,
+            "retry": 0,
+            "requestHash": "b22b33fbb6cdcce48ff57dbb1958542da8ad2651afef362d646762e21e619b0f",
+            "responseHash": "eac0935a197f9a7755621e39e4678feae5aa14efee5200a583baf70c364cecce",
+            "finishReason": "stop"
+          },
+          {
+            "hit": 512,
+            "miss": 814,
+            "output": 197,
+            "cost": 0.00161224,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 979,
+            "retry": 0,
+            "requestHash": "a2808528eb65ab971060123df53264a631c3fa3a24c164fafa248d3bdd0f2f02",
+            "responseHash": "4934e92f854bc52f9b09afed35c093480d4d6e583179528e54bb5feb12a6f657",
+            "finishReason": "stop"
+          }
+        ],
+        "currency": "CNY",
+        "cost": 0.00402192,
+        "ms": 2982,
+        "retries": 0
+      },
+      "evidence": {
+        "exitCode": 0,
+        "tests": 7,
+        "failed": 0,
+        "skipped": 0,
+        "hashes": {
+          "lock.json": "ddd464830e3af6696f17b40f814fc0276a74ee26510b363b0b4a24401f2273d7",
+          "task.json": "5e476f762b4d44545913f6414db3f8a0359bd670976c65e4369a4fd7fea7ce3c",
+          "oracle.json": "a1ba180184e509f8022d43a83705bc25776c9cf3ea521c46680fad92c7f66fd3",
+          "fixtures.json": "e13644447cdfe0b6eb3b57785d656340e7753d21f5dd5d51e51b0723aabd6f8b",
+          "app.test.ts": "e9cd3291542121fa981ef60a57e346e36430a7ad7de8e564049e43632ee5bcb2",
+          "corpus.js": "fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d",
+          "sandbox.js": "66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023",
+          "judge.js": "4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083",
+          "isolate.js": "d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48"
+        },
+        "diffHash": "ce66a52629965c8a1382b8b212bdca6444f442db851784a0b588d10c5cfe76ed"
+      }
+    },
+    {
+      "id": "13-tax-bridge:base:0",
+      "arm": "single-baseline",
+      "task": "13-tax-bridge",
+      "category": "finance",
+      "series": "base 1 · deepseek-flash",
+      "reviewMode": "deterministic_only",
+      "author": "deepseek-flash",
+      "family": "deepseek",
+      "version": "DeepSeek-V4.1-Flash-1214",
+      "reviewer": null,
+      "status": "PASSED",
+      "reason": "passed",
+      "malformed": 0,
+      "ledger": {
+        "entries": [
+          {
+            "hit": 128,
+            "miss": 148,
+            "output": 199,
+            "cost": 0.0009465599999999999,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 934,
+            "retry": 0,
+            "requestHash": "86f1a9455e155809203c492f0a6118a4a0b7fa2af6a4c353a712c53c101e4d4a",
+            "responseHash": "68a59f6f62413767f9d60aa922c7519be7a8e4717ead54f871040d736d0f96b4",
+            "finishReason": "stop"
+          }
+        ],
+        "currency": "CNY",
+        "cost": 0.0009465599999999999,
+        "ms": 934,
+        "retries": 0
+      },
+      "evidence": {
+        "exitCode": 0,
+        "tests": 2,
+        "failed": 0,
+        "skipped": 0,
+        "hashes": {
+          "lock.json": "ce6cd0666896fa64cbe422fe11e848c715a4e07fe798c8caedb48e738a96491b",
+          "task.json": "e78d61498af5da9dd9ef4a1e5500bad23c6688c39d99a97000cb7cb3668ba9f3",
+          "oracle.json": "10492968bd8f1b8531f0e9d1975cbc9b794e9b8f94b29de1c3c4f232f4507d3d",
+          "fixtures.json": "2c163448259af8f53bed9cbee68400531ccf2f66c69842b3349acc1d0257c1a6",
+          "corpus.js": "fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d",
+          "sandbox.js": "66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023",
+          "judge.js": "4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083",
+          "isolate.js": "d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48"
+        },
+        "diffHash": "1a8138774bf8f31d2ed820501919438be55c8981cf24e5bb5d1f298da6837e6e"
+      }
+    },
+    {
+      "id": "13-tax-bridge:kit",
+      "arm": "orchestrated-kit",
+      "task": "13-tax-bridge",
+      "category": "finance",
+      "series": "orchestrated-kit",
+      "reviewMode": "same_family_degraded",
+      "author": "deepseek-flash",
+      "family": "deepseek",
+      "version": "DeepSeek-V4.1-Flash-1214",
+      "reviewer": "deepseek-flash",
+      "status": "PASSED",
+      "reason": "passed",
+      "malformed": 0,
+      "ledger": {
+        "entries": [
+          {
+            "hit": 128,
+            "miss": 255,
+            "output": 296,
+            "cost": 0.00144156,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 1041,
+            "retry": 0,
+            "requestHash": "be8177470788f71a36f0300fc1d6288304f1e737b12143f144b2863340522337",
+            "responseHash": "679d5638b3c73809455a0acab95d1d5fc07081c0579d4a52c9382e742126cf87",
+            "finishReason": "stop"
+          },
+          {
+            "hit": 768,
+            "miss": 157,
+            "output": 292,
+            "cost": 0.00134036,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 1769,
+            "retry": 0,
+            "requestHash": "928fc4194f27930c14a49c90ee3aac40ff0e1a1b8707b25d3c5ac392d467d299",
+            "responseHash": "97c17df7eb8d2dbe012240bd32ca2c59214fb4c54445b94975b6140876f3746a",
+            "finishReason": "stop"
+          }
+        ],
+        "currency": "CNY",
+        "cost": 0.0027819200000000002,
+        "ms": 2810,
+        "retries": 0
+      },
+      "evidence": {
+        "exitCode": 0,
+        "tests": 2,
+        "failed": 0,
+        "skipped": 0,
+        "hashes": {
+          "lock.json": "ce6cd0666896fa64cbe422fe11e848c715a4e07fe798c8caedb48e738a96491b",
+          "task.json": "e78d61498af5da9dd9ef4a1e5500bad23c6688c39d99a97000cb7cb3668ba9f3",
+          "oracle.json": "10492968bd8f1b8531f0e9d1975cbc9b794e9b8f94b29de1c3c4f232f4507d3d",
+          "fixtures.json": "2c163448259af8f53bed9cbee68400531ccf2f66c69842b3349acc1d0257c1a6",
+          "corpus.js": "fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d",
+          "sandbox.js": "66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023",
+          "judge.js": "4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083",
+          "isolate.js": "d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48"
+        },
+        "diffHash": "1a8138774bf8f31d2ed820501919438be55c8981cf24e5bb5d1f298da6837e6e"
+      }
+    },
+    {
+      "id": "14-rider-conflict:base:0",
+      "arm": "single-baseline",
+      "task": "14-rider-conflict",
+      "category": "finance",
+      "series": "base 1 · deepseek-flash",
+      "reviewMode": "deterministic_only",
+      "author": "deepseek-flash",
+      "family": "deepseek",
+      "version": "DeepSeek-V4.1-Flash-1214",
+      "reviewer": null,
+      "status": "PASSED",
+      "reason": "passed",
+      "malformed": 0,
+      "ledger": {
+        "entries": [
+          {
+            "hit": 128,
+            "miss": 195,
+            "output": 188,
+            "cost": 0.0009495599999999999,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 790,
+            "retry": 0,
+            "requestHash": "3f8de88f8fcd6f5ced94b2bf3439b2bfa2e9a545409c6223142fdb0ce4f4ef3a",
+            "responseHash": "bf93876ebd7cf9e8757588749a80d1eca48e1620b82d643c22c891a5aae210b1",
+            "finishReason": "stop"
+          }
+        ],
+        "currency": "CNY",
+        "cost": 0.0009495599999999999,
+        "ms": 790,
+        "retries": 0
+      },
+      "evidence": {
+        "exitCode": 0,
+        "tests": 2,
+        "failed": 0,
+        "skipped": 0,
+        "hashes": {
+          "lock.json": "377e52f3e977ce123e07a31f8c5719aef73b45f02431cdb517aaea9b6f9b9033",
+          "task.json": "60acf66831e8658438c74d28fb2f6c961e127944cf9855184ef1e36245ec12db",
+          "oracle.json": "a0f698fbac76df79dbeb961d644f55441433115b4b0ca217ad3dbb935f2aff88",
+          "fixtures.json": "22643b1ac937c838f92f0b0965a69e797a0b2f49fbdf07b798eba00eb347f358",
+          "corpus.js": "fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d",
+          "sandbox.js": "66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023",
+          "judge.js": "4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083",
+          "isolate.js": "d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48"
+        },
+        "diffHash": "5371d90e59b475bba900644a68ef2317ad886ec096e69580b379dbab2a466f18"
+      }
+    },
+    {
+      "id": "14-rider-conflict:kit",
+      "arm": "orchestrated-kit",
+      "task": "14-rider-conflict",
+      "category": "finance",
+      "series": "orchestrated-kit",
+      "reviewMode": "same_family_degraded",
+      "author": "deepseek-flash",
+      "family": "deepseek",
+      "version": "DeepSeek-V4.1-Flash-1214",
+      "reviewer": "deepseek-flash",
+      "status": "PASSED",
+      "reason": "passed",
+      "malformed": 0,
+      "ledger": {
+        "entries": [
+          {
+            "hit": 256,
+            "miss": 174,
+            "output": 206,
+            "cost": 0.00100312,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 881,
+            "retry": 0,
+            "requestHash": "3e9cfa080f6754c742315dce950c49923c45d9499a6227f68d39a2563af7dde4",
+            "responseHash": "663a9b7ae3d319907c4ab1693c0cc73ebfc0e7c75e9efd6f9302d3321902e0e2",
+            "finishReason": "stop"
+          },
+          {
+            "hit": 768,
+            "miss": 242,
+            "output": 140,
+            "cost": 0.00081736,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 647,
+            "retry": 0,
+            "requestHash": "32cb124a37c91d9f54d8f8abf92e132d4c2849e2a44aa05ecec2459b36140c99",
+            "responseHash": "24e2a7f1e1eca5a118718fb60b22064e4d25242a4b731c7e90ce21c559cd8250",
+            "finishReason": "stop"
+          }
+        ],
+        "currency": "CNY",
+        "cost": 0.00182048,
+        "ms": 1528,
+        "retries": 0
+      },
+      "evidence": {
+        "exitCode": 0,
+        "tests": 2,
+        "failed": 0,
+        "skipped": 0,
+        "hashes": {
+          "lock.json": "377e52f3e977ce123e07a31f8c5719aef73b45f02431cdb517aaea9b6f9b9033",
+          "task.json": "60acf66831e8658438c74d28fb2f6c961e127944cf9855184ef1e36245ec12db",
+          "oracle.json": "a0f698fbac76df79dbeb961d644f55441433115b4b0ca217ad3dbb935f2aff88",
+          "fixtures.json": "22643b1ac937c838f92f0b0965a69e797a0b2f49fbdf07b798eba00eb347f358",
+          "corpus.js": "fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d",
+          "sandbox.js": "66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023",
+          "judge.js": "4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083",
+          "isolate.js": "d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48"
+        },
+        "diffHash": "5371d90e59b475bba900644a68ef2317ad886ec096e69580b379dbab2a466f18"
+      }
+    },
+    {
+      "id": "15-absent-disclosure:base:0",
+      "arm": "single-baseline",
+      "task": "15-absent-disclosure",
+      "category": "finance",
+      "series": "base 1 · deepseek-flash",
+      "reviewMode": "deterministic_only",
+      "author": "deepseek-flash",
+      "family": "deepseek",
+      "version": "DeepSeek-V4.1-Flash-1214",
+      "reviewer": null,
+      "status": "PASSED",
+      "reason": "passed",
+      "malformed": 0,
+      "ledger": {
+        "entries": [
+          {
+            "hit": 128,
+            "miss": 204,
+            "output": 151,
+            "cost": 0.00081056,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 637,
+            "retry": 0,
+            "requestHash": "55b8a3bdc70b1add3dab29d30a6d758f835f9a8005170dd612a439151d7917a7",
+            "responseHash": "955eb446581c27210ee9bb5a2ee0b8ac3d725f4182ffa45453faa2049deba2aa",
+            "finishReason": "stop"
+          }
+        ],
+        "currency": "CNY",
+        "cost": 0.00081056,
+        "ms": 637,
+        "retries": 0
+      },
+      "evidence": {
+        "exitCode": 0,
+        "tests": 2,
+        "failed": 0,
+        "skipped": 0,
+        "hashes": {
+          "lock.json": "e18d1f5217985e87a1b4aae4f7e0ea7eff1f32fa207dce7269d4d9c65b73ee1f",
+          "task.json": "4822ec498e9c15034e1e3019b2d74c42a50c01a25e3dfd3dff8b820e626d9b4a",
+          "oracle.json": "04229601ef0bc70cc35306e3b9019e23a6c230e3556b5b966085ae9816c30150",
+          "fixtures.json": "49b4c6f7fdd27a226a86aefa52edebf7412f3abdcb8683ee91e74979ec63d6e6",
+          "corpus.js": "fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d",
+          "sandbox.js": "66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023",
+          "judge.js": "4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083",
+          "isolate.js": "d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48"
+        },
+        "diffHash": "e273071ca9d407df936f8a5cd5fde779b3ffd48ff1fd5db8a89caf4fb9a161ca"
+      }
+    },
+    {
+      "id": "15-absent-disclosure:kit",
+      "arm": "orchestrated-kit",
+      "task": "15-absent-disclosure",
+      "category": "finance",
+      "series": "orchestrated-kit",
+      "reviewMode": "same_family_degraded",
+      "author": "deepseek-flash",
+      "family": "deepseek",
+      "version": "DeepSeek-V4.1-Flash-1214",
+      "reviewer": "deepseek-flash",
+      "status": "PASSED",
+      "reason": "passed",
+      "malformed": 0,
+      "ledger": {
+        "entries": [
+          {
+            "hit": 256,
+            "miss": 183,
+            "output": 170,
+            "cost": 0.00086812,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 734,
+            "retry": 0,
+            "requestHash": "7a44cb9d2da754fd74f92d325a5ee69bbfbcb0ece89b796b30c46459fbf9ff6e",
+            "responseHash": "605ce4b5c4ed56e9d4ad0ffb00af63c771d9cd256f140db0bc6a89581e509a12",
+            "finishReason": "stop"
+          },
+          {
+            "hit": 768,
+            "miss": 253,
+            "output": 493,
+            "cost": 0.0022403600000000003,
+            "cacheReported": true,
+            "model": "deepseek-flash",
+            "family": "deepseek",
+            "version": "DeepSeek-V4.1-Flash-1214",
+            "returnedModel": "deepseek-flash",
+            "pricing": {
+              "currency": "CNY",
+              "hit": 0.02,
+              "miss": 1,
+              "output": 4,
+              "lastVerifiedAt": "2026-12-19",
+              "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak, V4.1 Flash 1214)"
+            },
+            "ms": 1812,
+            "retry": 0,
+            "requestHash": "49a377100a627fa00d7f22bb35fb14a4de33e1ff6c5ad136e8b75806180a403a",
+            "responseHash": "8e344ad297147304ee6c5196063194fda9c85dc67001d7b10afa4c4d42f05f7e",
+            "finishReason": "stop"
+          }
+        ],
+        "currency": "CNY",
+        "cost": 0.0031084800000000003,
+        "ms": 2546,
+        "retries": 0
+      },
+      "evidence": {
+        "exitCode": 0,
+        "tests": 2,
+        "failed": 0,
+        "skipped": 0,
+        "hashes": {
+          "lock.json": "e18d1f5217985e87a1b4aae4f7e0ea7eff1f32fa207dce7269d4d9c65b73ee1f",
+          "task.json": "4822ec498e9c15034e1e3019b2d74c42a50c01a25e3dfd3dff8b820e626d9b4a",
+          "oracle.json": "04229601ef0bc70cc35306e3b9019e23a6c230e3556b5b966085ae9816c30150",
+          "fixtures.json": "49b4c6f7fdd27a226a86aefa52edebf7412f3abdcb8683ee91e74979ec63d6e6",
+          "corpus.js": "fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d",
+          "sandbox.js": "66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023",
+          "judge.js": "4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083",
+          "isolate.js": "d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48"
+        },
+        "diffHash": "e273071ca9d407df936f8a5cd5fde779b3ffd48ff1fd5db8a89caf4fb9a161ca"
+      }
+    }
+  ],
+  "traceDigest": "b8b60b60fb72ba75f899b158987cdaa7e8b2baddc76bdd4826cee6fe9fd4d3f0",
+  "checksum": "26223a34460d5ae6862e1837d33e29ee176e633ba8266a68fcb2637587fd5cec",
+  "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAGV0PZvwJjRSBubx88OS6wgEpPb5+HD6XmvYLwNDrxMI=\n-----END PUBLIC KEY-----\n",
+  "signature": "/DYnbV4jtWaNYc35xKVGTqhCjcuvbAkImydHfInpgh4tiPUsEiPORbj3Vt6ZdTpG3UBBQhC7dM50WV9XiB+6BQ=="
+}

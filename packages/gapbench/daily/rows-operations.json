@@ -1,0 +1,1419 @@
+[
+  {
+    "id": "ledger-5",
+    "domain": "ledger",
+    "level": "moderate",
+    "question": "联采设计软件收到月度结算单，原价 301650 分，整单抵扣优惠 14000 分。附表 team 为小组编号，seats 为开通席位数，days 为有效天数，paid 为该组已预付的人民币分。以各组席位数乘有效天数为权重分摊优惠后的金额，先向下取整到分，剩余每分按未取整金额的小数余数从大到小依次分发，同余数按组编号升序。每组独立结算，不跨组抵销。给出应补款各组的补款总额 dueFen、多付各组应退的总额 refundFen、需补款组数 count，以及补款金额最大的组编号 largest，同额取编号最小者。",
+    "rows": [
+      {
+        "team": "T16",
+        "seats": 14,
+        "days": 29,
+        "paid": 24154
+      },
+      {
+        "team": "T03",
+        "seats": 7,
+        "days": 26,
+        "paid": 21492
+      },
+      {
+        "team": "T01",
+        "seats": 3,
+        "days": 30,
+        "paid": 24242
+      },
+      {
+        "team": "T17",
+        "seats": 9,
+        "days": 19,
+        "paid": 24385
+      },
+      {
+        "team": "T05",
+        "seats": 11,
+        "days": 22,
+        "paid": 14008
+      },
+      {
+        "team": "T18",
+        "seats": 8,
+        "days": 27,
+        "paid": 20126
+      },
+      {
+        "team": "T09",
+        "seats": 6,
+        "days": 27,
+        "paid": 17810
+      },
+      {
+        "team": "T11",
+        "seats": 9,
+        "days": 15,
+        "paid": 18635
+      },
+      {
+        "team": "T13",
+        "seats": 12,
+        "days": 14,
+        "paid": 10254
+      },
+      {
+        "team": "T06",
+        "seats": 7,
+        "days": 17,
+        "paid": 20561
+      },
+      {
+        "team": "T08",
+        "seats": 9,
+        "days": 18,
+        "paid": 15669
+      },
+      {
+        "team": "T07",
+        "seats": 12,
+        "days": 29,
+        "paid": 13600
+      },
+      {
+        "team": "T15",
+        "seats": 12,
+        "days": 26,
+        "paid": 16872
+      },
+      {
+        "team": "T10",
+        "seats": 14,
+        "days": 14,
+        "paid": 16579
+      },
+      {
+        "team": "T02",
+        "seats": 7,
+        "days": 29,
+        "paid": 18800
+      },
+      {
+        "team": "T12",
+        "seats": 14,
+        "days": 27,
+        "paid": 12606
+      },
+      {
+        "team": "T04",
+        "seats": 12,
+        "days": 18,
+        "paid": 19830
+      },
+      {
+        "team": "T14",
+        "seats": 7,
+        "days": 23,
+        "paid": 23850
+      }
+    ],
+    "expected": {
+      "dueFen": 46417,
+      "refundFen": 92240,
+      "count": 6,
+      "largest": "T12"
+    }
+  },
+  {
+    "id": "ledger-6",
+    "domain": "ledger",
+    "level": "moderate",
+    "question": "税务台账导出含多次更正。no 为票号，v 是版本号，fen 是含税人民币分，vat 是百分比税率（13 表示 13%），ok 表示当前版本有效。按票号只保留最大版本的整行，再剔除无效票，旧版不恢复。负数是红票，应冲减收入及税额。先对每张有效票的含税金额绝对值除以（1 + 税率），四舍五入到整数分，再恢复正负号得到不含税额；税额等于含税额减不含税额。请给出有效票数 count（含红票）、有效红票数 credits、冲减后的不含税合计 netFen、税额合计 taxFen、含税合计 grossFen，三项金额均为整数分。",
+    "rows": [
+      {
+        "no": "I02",
+        "v": 1,
+        "fen": 50104,
+        "vat": 9,
+        "ok": true
+      },
+      {
+        "no": "I03",
+        "v": 3,
+        "fen": -15875,
+        "vat": 9,
+        "ok": true
+      },
+      {
+        "no": "I01",
+        "v": 1,
+        "fen": 62698,
+        "vat": 9,
+        "ok": true
+      },
+      {
+        "no": "I05",
+        "v": 1,
+        "fen": 81624,
+        "vat": 6,
+        "ok": true
+      },
+      {
+        "no": "I07",
+        "v": 1,
+        "fen": 80608,
+        "vat": 9,
+        "ok": true
+      },
+      {
+        "no": "I14",
+        "v": 1,
+        "fen": 10004,
+        "vat": 6,
+        "ok": true
+      },
+      {
+        "no": "I03",
+        "v": 2,
+        "fen": -42696,
+        "vat": 9,
+        "ok": true
+      },
+      {
+        "no": "I15",
+        "v": 1,
+        "fen": 79469,
+        "vat": 9,
+        "ok": true
+      },
+      {
+        "no": "I13",
+        "v": 1,
+        "fen": -29126,
+        "vat": 6,
+        "ok": true
+      },
+      {
+        "no": "I08",
+        "v": 1,
+        "fen": -84932,
+        "vat": 13,
+        "ok": true
+      },
+      {
+        "no": "I08",
+        "v": 2,
+        "fen": -82718,
+        "vat": 13,
+        "ok": false
+      },
+      {
+        "no": "I13",
+        "v": 2,
+        "fen": -25825,
+        "vat": 6,
+        "ok": true
+      },
+      {
+        "no": "I11",
+        "v": 1,
+        "fen": 64549,
+        "vat": 6,
+        "ok": true
+      },
+      {
+        "no": "I10",
+        "v": 1,
+        "fen": 57229,
+        "vat": 6,
+        "ok": true
+      },
+      {
+        "no": "I03",
+        "v": 1,
+        "fen": -41917,
+        "vat": 9,
+        "ok": true
+      },
+      {
+        "no": "I09",
+        "v": 2,
+        "fen": 48102,
+        "vat": 6,
+        "ok": true
+      },
+      {
+        "no": "I12",
+        "v": 1,
+        "fen": 41837,
+        "vat": 6,
+        "ok": true
+      },
+      {
+        "no": "I04",
+        "v": 2,
+        "fen": 32311,
+        "vat": 9,
+        "ok": true
+      },
+      {
+        "no": "I06",
+        "v": 1,
+        "fen": 37155,
+        "vat": 13,
+        "ok": true
+      },
+      {
+        "no": "I16",
+        "v": 1,
+        "fen": 44220,
+        "vat": 6,
+        "ok": true
+      },
+      {
+        "no": "I01",
+        "v": 2,
+        "fen": 67099,
+        "vat": 9,
+        "ok": true
+      },
+      {
+        "no": "I15",
+        "v": 2,
+        "fen": 79895,
+        "vat": 9,
+        "ok": false
+      },
+      {
+        "no": "I04",
+        "v": 1,
+        "fen": 29645,
+        "vat": 9,
+        "ok": false
+      },
+      {
+        "no": "I09",
+        "v": 1,
+        "fen": 50898,
+        "vat": 6,
+        "ok": true
+      }
+    ],
+    "expected": {
+      "count": 14,
+      "credits": 2,
+      "netFen": 532967,
+      "taxFen": 40175,
+      "grossFen": 573142
+    }
+  },
+  {
+    "id": "schedule-5",
+    "domain": "schedule",
+    "level": "moderate",
+    "question": "为跨区团队选一次连续 60 分钟的线上例会。附表 d 是同月日期数字，p 是人员代码，tz 是当地相对 UTC 的整数小时偏移，s 和 e 为当地当天可用窗口起止时间，must 为是否必须参加。各窗口换算到 UTC 后仍在同一日期。只有整场落在窗口内才算可参加，允许恰好从 s 开始或到 e 结束。候选开始时间按 UTC 每 15 分钟一档。必须覆盖所有必到者，再最大化全程可参加的人数；同人数选最早的日期和时刻。给出 day（日期整数）、utc（开始时刻 HH:mm）、count（含必到者的总人数）与 people（所有可全程参加的人员代码数组，按代码升序）。",
+    "rows": [
+      {
+        "d": 16,
+        "p": "P5",
+        "tz": 3,
+        "s": "14:45",
+        "e": "16:45",
+        "must": false
+      },
+      {
+        "d": 16,
+        "p": "P2",
+        "tz": -5,
+        "s": "07:30",
+        "e": "08:30",
+        "must": false
+      },
+      {
+        "d": 15,
+        "p": "P2",
+        "tz": -5,
+        "s": "08:30",
+        "e": "09:30",
+        "must": false
+      },
+      {
+        "d": 16,
+        "p": "P3",
+        "tz": 0,
+        "s": "12:30",
+        "e": "15:15",
+        "must": true
+      },
+      {
+        "d": 17,
+        "p": "P4",
+        "tz": 1,
+        "s": "14:45",
+        "e": "16:45",
+        "must": false
+      },
+      {
+        "d": 15,
+        "p": "P6",
+        "tz": 5,
+        "s": "17:45",
+        "e": "20:00",
+        "must": true
+      },
+      {
+        "d": 17,
+        "p": "P1",
+        "tz": -7,
+        "s": "06:00",
+        "e": "08:45",
+        "must": true
+      },
+      {
+        "d": 17,
+        "p": "P3",
+        "tz": 0,
+        "s": "12:45",
+        "e": "15:00",
+        "must": true
+      },
+      {
+        "d": 17,
+        "p": "P6",
+        "tz": 5,
+        "s": "17:45",
+        "e": "20:30",
+        "must": true
+      },
+      {
+        "d": 16,
+        "p": "P4",
+        "tz": 1,
+        "s": "13:45",
+        "e": "15:30",
+        "must": false
+      },
+      {
+        "d": 15,
+        "p": "P1",
+        "tz": -7,
+        "s": "06:00",
+        "e": "08:15",
+        "must": true
+      },
+      {
+        "d": 16,
+        "p": "P7",
+        "tz": 8,
+        "s": "20:30",
+        "e": "21:30",
+        "must": false
+      },
+      {
+        "d": 17,
+        "p": "P5",
+        "tz": 3,
+        "s": "15:00",
+        "e": "16:00",
+        "must": false
+      },
+      {
+        "d": 17,
+        "p": "P7",
+        "tz": 8,
+        "s": "19:30",
+        "e": "20:30",
+        "must": false
+      },
+      {
+        "d": 15,
+        "p": "P5",
+        "tz": 3,
+        "s": "17:30",
+        "e": "19:15",
+        "must": false
+      },
+      {
+        "d": 15,
+        "p": "P4",
+        "tz": 1,
+        "s": "13:15",
+        "e": "14:45",
+        "must": false
+      },
+      {
+        "d": 15,
+        "p": "P7",
+        "tz": 8,
+        "s": "21:30",
+        "e": "22:30",
+        "must": false
+      },
+      {
+        "d": 17,
+        "p": "P2",
+        "tz": -5,
+        "s": "09:30",
+        "e": "11:30",
+        "must": false
+      },
+      {
+        "d": 16,
+        "p": "P6",
+        "tz": 5,
+        "s": "18:00",
+        "e": "20:00",
+        "must": true
+      },
+      {
+        "d": 16,
+        "p": "P1",
+        "tz": -7,
+        "s": "05:30",
+        "e": "07:45",
+        "must": true
+      },
+      {
+        "d": 15,
+        "p": "P3",
+        "tz": 0,
+        "s": "12:45",
+        "e": "15:30",
+        "must": true
+      }
+    ],
+    "expected": {
+      "day": 15,
+      "utc": "13:30",
+      "count": 5,
+      "people": [
+        "P1",
+        "P2",
+        "P3",
+        "P6",
+        "P7"
+      ]
+    }
+  },
+  {
+    "id": "schedule-6",
+    "domain": "schedule",
+    "level": "moderate",
+    "question": "维修台一人从 08:30 开工，12:00 至 13:00 休息，其余时间工作至清单完成。job 为工单，ready 为最早开工时间，due 为承诺完成时间，min 为所需分钟数，rank 越小优先级越高，cancel 为真则取消。工单不可拆分或抢占。每次空闲时仅考虑已到 ready 且能在下次休息前做完的工单，允许 12:00 恰好完工。先按 rank 升序，再按 due 早者优先，仍同按 job 升序。没有可做工单时逐分钟等待，午休期间不接单。给出最后完工时刻 finish（HH:mm）、逾期工单数 late、各单逾期分钟合计 delay（逾期按完工减 due 的正数，含午休时间）与延误最久的工单编号 worst，并列取编号最小者。",
+    "rows": [
+      {
+        "job": "J11",
+        "ready": "13:10",
+        "due": "15:20",
+        "min": 25,
+        "rank": 1,
+        "cancel": false
+      },
+      {
+        "job": "J04",
+        "ready": "09:30",
+        "due": "10:25",
+        "min": 30,
+        "rank": 3,
+        "cancel": false
+      },
+      {
+        "job": "J02",
+        "ready": "08:35",
+        "due": "10:30",
+        "min": 30,
+        "rank": 1,
+        "cancel": true
+      },
+      {
+        "job": "J16",
+        "ready": "12:15",
+        "due": "13:50",
+        "min": 20,
+        "rank": 1,
+        "cancel": false
+      },
+      {
+        "job": "J13",
+        "ready": "11:40",
+        "due": "12:30",
+        "min": 25,
+        "rank": 2,
+        "cancel": true
+      },
+      {
+        "job": "J19",
+        "ready": "10:40",
+        "due": "11:20",
+        "min": 10,
+        "rank": 3,
+        "cancel": false
+      },
+      {
+        "job": "J14",
+        "ready": "11:50",
+        "due": "13:05",
+        "min": 30,
+        "rank": 2,
+        "cancel": false
+      },
+      {
+        "job": "J09",
+        "ready": "10:05",
+        "due": "12:00",
+        "min": 10,
+        "rank": 1,
+        "cancel": false
+      },
+      {
+        "job": "J01",
+        "ready": "12:55",
+        "due": "14:00",
+        "min": 25,
+        "rank": 2,
+        "cancel": false
+      },
+      {
+        "job": "J05",
+        "ready": "08:55",
+        "due": "10:20",
+        "min": 35,
+        "rank": 2,
+        "cancel": false
+      },
+      {
+        "job": "J07",
+        "ready": "10:15",
+        "due": "12:05",
+        "min": 10,
+        "rank": 1,
+        "cancel": false
+      },
+      {
+        "job": "J06",
+        "ready": "13:10",
+        "due": "14:00",
+        "min": 10,
+        "rank": 1,
+        "cancel": true
+      },
+      {
+        "job": "J15",
+        "ready": "13:20",
+        "due": "15:10",
+        "min": 35,
+        "rank": 2,
+        "cancel": false
+      },
+      {
+        "job": "J08",
+        "ready": "10:55",
+        "due": "13:00",
+        "min": 10,
+        "rank": 3,
+        "cancel": false
+      },
+      {
+        "job": "J03",
+        "ready": "12:25",
+        "due": "13:25",
+        "min": 30,
+        "rank": 2,
+        "cancel": false
+      },
+      {
+        "job": "J10",
+        "ready": "09:05",
+        "due": "10:25",
+        "min": 20,
+        "rank": 2,
+        "cancel": false
+      },
+      {
+        "job": "J18",
+        "ready": "13:15",
+        "due": "15:20",
+        "min": 20,
+        "rank": 3,
+        "cancel": false
+      },
+      {
+        "job": "J17",
+        "ready": "10:10",
+        "due": "12:20",
+        "min": 30,
+        "rank": 2,
+        "cancel": false
+      },
+      {
+        "job": "J12",
+        "ready": "09:55",
+        "due": "11:25",
+        "min": 30,
+        "rank": 2,
+        "cancel": false
+      }
+    ],
+    "expected": {
+      "finish": "16:05",
+      "late": 6,
+      "delay": 330,
+      "worst": "J03"
+    }
+  },
+  {
+    "id": "tables-5",
+    "domain": "tables",
+    "level": "moderate",
+    "question": "连锁店结算销售提成。附表 no 为销售单号，v 为版本，shop 为门店代码，qty 为售出件数，price 为每件含税实收分数，back 为其中已全额退款的件数，ok 表示单据是否有效。每单先按最大版本覆盖整行（门店也可能变更），再忽略无效单。同店所有有效单汇总净销量与退款后净收入。各店分别按本店净收入的 3% 计算提成并向下取整到分，再汇总。请给出净销量合计 units、按 A、B、C、D 顺序排列的门店净收入整数分数组 byShop、提成总分数 bonusFen 及净收入最高的门店代码 top（同额取字母序最小者）。",
+    "rows": [
+      {
+        "no": "S05",
+        "v": 1,
+        "shop": "A",
+        "qty": 2,
+        "price": 2586,
+        "back": 0,
+        "ok": true
+      },
+      {
+        "no": "S04",
+        "v": 2,
+        "shop": "D",
+        "qty": 5,
+        "price": 3820,
+        "back": 2,
+        "ok": true
+      },
+      {
+        "no": "S18",
+        "v": 1,
+        "shop": "B",
+        "qty": 6,
+        "price": 3759,
+        "back": 0,
+        "ok": true
+      },
+      {
+        "no": "S16",
+        "v": 1,
+        "shop": "D",
+        "qty": 8,
+        "price": 2381,
+        "back": 2,
+        "ok": true
+      },
+      {
+        "no": "S14",
+        "v": 1,
+        "shop": "B",
+        "qty": 8,
+        "price": 4904,
+        "back": 0,
+        "ok": true
+      },
+      {
+        "no": "S02",
+        "v": 1,
+        "shop": "B",
+        "qty": 8,
+        "price": 3492,
+        "back": 2,
+        "ok": true
+      },
+      {
+        "no": "S17",
+        "v": 2,
+        "shop": "A",
+        "qty": 2,
+        "price": 2770,
+        "back": 2,
+        "ok": true
+      },
+      {
+        "no": "S08",
+        "v": 1,
+        "shop": "D",
+        "qty": 3,
+        "price": 4573,
+        "back": 1,
+        "ok": true
+      },
+      {
+        "no": "S10",
+        "v": 1,
+        "shop": "B",
+        "qty": 7,
+        "price": 1463,
+        "back": 2,
+        "ok": true
+      },
+      {
+        "no": "S01",
+        "v": 2,
+        "shop": "A",
+        "qty": 3,
+        "price": 6566,
+        "back": 3,
+        "ok": true
+      },
+      {
+        "no": "S06",
+        "v": 1,
+        "shop": "B",
+        "qty": 5,
+        "price": 3138,
+        "back": 2,
+        "ok": false
+      },
+      {
+        "no": "S03",
+        "v": 1,
+        "shop": "C",
+        "qty": 6,
+        "price": 3457,
+        "back": 0,
+        "ok": true
+      },
+      {
+        "no": "S01",
+        "v": 3,
+        "shop": "C",
+        "qty": 3,
+        "price": 6566,
+        "back": 0,
+        "ok": true
+      },
+      {
+        "no": "S01",
+        "v": 1,
+        "shop": "A",
+        "qty": 3,
+        "price": 6566,
+        "back": 0,
+        "ok": true
+      },
+      {
+        "no": "S09",
+        "v": 1,
+        "shop": "A",
+        "qty": 7,
+        "price": 3226,
+        "back": 1,
+        "ok": true
+      },
+      {
+        "no": "S13",
+        "v": 1,
+        "shop": "A",
+        "qty": 7,
+        "price": 4909,
+        "back": 1,
+        "ok": true
+      },
+      {
+        "no": "S11",
+        "v": 1,
+        "shop": "C",
+        "qty": 5,
+        "price": 3209,
+        "back": 0,
+        "ok": true
+      },
+      {
+        "no": "S17",
+        "v": 1,
+        "shop": "A",
+        "qty": 2,
+        "price": 2770,
+        "back": 2,
+        "ok": true
+      },
+      {
+        "no": "S04",
+        "v": 1,
+        "shop": "D",
+        "qty": 5,
+        "price": 3820,
+        "back": 0,
+        "ok": true
+      },
+      {
+        "no": "S15",
+        "v": 1,
+        "shop": "C",
+        "qty": 6,
+        "price": 5557,
+        "back": 2,
+        "ok": true
+      },
+      {
+        "no": "S07",
+        "v": 1,
+        "shop": "C",
+        "qty": 8,
+        "price": 5724,
+        "back": 1,
+        "ok": true
+      },
+      {
+        "no": "S06",
+        "v": 2,
+        "shop": "B",
+        "qty": 5,
+        "price": 3138,
+        "back": 4,
+        "ok": true
+      },
+      {
+        "no": "S12",
+        "v": 1,
+        "shop": "D",
+        "qty": 8,
+        "price": 3150,
+        "back": 1,
+        "ok": true
+      },
+      {
+        "no": "S11",
+        "v": 2,
+        "shop": "C",
+        "qty": 5,
+        "price": 3209,
+        "back": 2,
+        "ok": false
+      },
+      {
+        "no": "S13",
+        "v": 2,
+        "shop": "A",
+        "qty": 7,
+        "price": 4909,
+        "back": 0,
+        "ok": true
+      }
+    ],
+    "expected": {
+      "units": 79,
+      "byShop": [
+        58891,
+        93191,
+        102736,
+        56942
+      ],
+      "bonusFen": 9351,
+      "top": "C"
+    }
+  },
+  {
+    "id": "tables-6",
+    "domain": "tables",
+    "level": "moderate",
+    "question": "盘点后生成补货建议。附表 sku 为商品代码，seq 为同一商品的事件顺序号，op 为操作，n 为件数。按商品分别按 seq 从小到大处理。count 是实盘结果，直接覆盖此前的在库件数；in 增加入库，out 减少在库，hold 是额外预留，累计后只从期末在库件数中扣一次得到可用量。期初在库和预留均为 0。可用量严格低于 15 件才需补货，对每种需补货商品，按每箱 8 件，订使到货后该商品可用量至少为 24 件的最少整箱数。请给出按 A、B、C、D、E 顺序的期末可用量整数数组 available、需补货商品的代码数组 reorder（按字母升序）、合计订购箱数 boxes 和到货后所有商品的可用总件数 after。",
+    "rows": [
+      {
+        "sku": "C",
+        "seq": 2,
+        "op": "in",
+        "n": 9
+      },
+      {
+        "sku": "D",
+        "seq": 4,
+        "op": "count",
+        "n": 23
+      },
+      {
+        "sku": "A",
+        "seq": 3,
+        "op": "out",
+        "n": 8
+      },
+      {
+        "sku": "E",
+        "seq": 5,
+        "op": "out",
+        "n": 6
+      },
+      {
+        "sku": "A",
+        "seq": 1,
+        "op": "count",
+        "n": 29
+      },
+      {
+        "sku": "A",
+        "seq": 2,
+        "op": "in",
+        "n": 10
+      },
+      {
+        "sku": "A",
+        "seq": 6,
+        "op": "hold",
+        "n": 4
+      },
+      {
+        "sku": "C",
+        "seq": 6,
+        "op": "hold",
+        "n": 1
+      },
+      {
+        "sku": "B",
+        "seq": 3,
+        "op": "out",
+        "n": 9
+      },
+      {
+        "sku": "E",
+        "seq": 1,
+        "op": "count",
+        "n": 32
+      },
+      {
+        "sku": "B",
+        "seq": 6,
+        "op": "hold",
+        "n": 3
+      },
+      {
+        "sku": "E",
+        "seq": 3,
+        "op": "out",
+        "n": 6
+      },
+      {
+        "sku": "A",
+        "seq": 4,
+        "op": "count",
+        "n": 19
+      },
+      {
+        "sku": "D",
+        "seq": 2,
+        "op": "in",
+        "n": 5
+      },
+      {
+        "sku": "C",
+        "seq": 5,
+        "op": "out",
+        "n": 6
+      },
+      {
+        "sku": "D",
+        "seq": 6,
+        "op": "hold",
+        "n": 4
+      },
+      {
+        "sku": "C",
+        "seq": 3,
+        "op": "out",
+        "n": 9
+      },
+      {
+        "sku": "D",
+        "seq": 1,
+        "op": "count",
+        "n": 31
+      },
+      {
+        "sku": "C",
+        "seq": 1,
+        "op": "count",
+        "n": 34
+      },
+      {
+        "sku": "D",
+        "seq": 3,
+        "op": "out",
+        "n": 9
+      },
+      {
+        "sku": "B",
+        "seq": 1,
+        "op": "count",
+        "n": 20
+      },
+      {
+        "sku": "B",
+        "seq": 4,
+        "op": "count",
+        "n": 33
+      },
+      {
+        "sku": "E",
+        "seq": 6,
+        "op": "hold",
+        "n": 6
+      },
+      {
+        "sku": "C",
+        "seq": 4,
+        "op": "count",
+        "n": 25
+      },
+      {
+        "sku": "B",
+        "seq": 5,
+        "op": "out",
+        "n": 8
+      },
+      {
+        "sku": "E",
+        "seq": 2,
+        "op": "in",
+        "n": 10
+      },
+      {
+        "sku": "D",
+        "seq": 5,
+        "op": "out",
+        "n": 5
+      },
+      {
+        "sku": "B",
+        "seq": 2,
+        "op": "in",
+        "n": 9
+      },
+      {
+        "sku": "E",
+        "seq": 4,
+        "op": "count",
+        "n": 19
+      },
+      {
+        "sku": "A",
+        "seq": 5,
+        "op": "out",
+        "n": 8
+      }
+    ],
+    "expected": {
+      "available": [
+        7,
+        22,
+        18,
+        14,
+        7
+      ],
+      "reorder": [
+        "A",
+        "D",
+        "E"
+      ],
+      "boxes": 8,
+      "after": 132
+    }
+  },
+  {
+    "id": "decision-5",
+    "domain": "decision",
+    "level": "moderate",
+    "question": "社区服务周在不同片区征集项目。附表 plan 为项目代码，zone 为片区，cost 为执行费用元，hours 为占用志愿工时，reach 为预计覆盖人数，ok 表示是否已获许可。仅可选择获许可的项目，每个项目均不可拆分或重复选择。片区内活动场地冲突，每个片区至多选一项，且必须覆盖片区 N。总支出不超过 2300 元，总工时不超过 17。不同片区覆盖人数可直接相加。目标依次为覆盖人数最多、总支出最低、总工时最少，仍相同则取升序代码拼接后字典序最小的方案。给出所选项目代码升序数组 chosen、覆盖总人数 people、支出总元数 cost、总工时 hours 和剩余预算元数 left。",
+    "rows": [
+      {
+        "plan": "P03",
+        "zone": "S",
+        "cost": 850,
+        "hours": 6,
+        "reach": 105,
+        "ok": false
+      },
+      {
+        "plan": "P04",
+        "zone": "W",
+        "cost": 400,
+        "hours": 2,
+        "reach": 150,
+        "ok": true
+      },
+      {
+        "plan": "P02",
+        "zone": "E",
+        "cost": 850,
+        "hours": 3,
+        "reach": 195,
+        "ok": true
+      },
+      {
+        "plan": "P13",
+        "zone": "N",
+        "cost": 750,
+        "hours": 7,
+        "reach": 115,
+        "ok": false
+      },
+      {
+        "plan": "P16",
+        "zone": "W",
+        "cost": 400,
+        "hours": 6,
+        "reach": 195,
+        "ok": true
+      },
+      {
+        "plan": "P11",
+        "zone": "S",
+        "cost": 500,
+        "hours": 7,
+        "reach": 100,
+        "ok": true
+      },
+      {
+        "plan": "P07",
+        "zone": "S",
+        "cost": 700,
+        "hours": 4,
+        "reach": 165,
+        "ok": true
+      },
+      {
+        "plan": "P12",
+        "zone": "W",
+        "cost": 400,
+        "hours": 3,
+        "reach": 80,
+        "ok": true
+      },
+      {
+        "plan": "P09",
+        "zone": "N",
+        "cost": 550,
+        "hours": 6,
+        "reach": 125,
+        "ok": true
+      },
+      {
+        "plan": "P06",
+        "zone": "E",
+        "cost": 700,
+        "hours": 3,
+        "reach": 175,
+        "ok": true
+      },
+      {
+        "plan": "P10",
+        "zone": "E",
+        "cost": 800,
+        "hours": 7,
+        "reach": 120,
+        "ok": false
+      },
+      {
+        "plan": "P01",
+        "zone": "N",
+        "cost": 850,
+        "hours": 4,
+        "reach": 80,
+        "ok": true
+      },
+      {
+        "plan": "P15",
+        "zone": "S",
+        "cost": 550,
+        "hours": 5,
+        "reach": 145,
+        "ok": true
+      },
+      {
+        "plan": "P05",
+        "zone": "N",
+        "cost": 800,
+        "hours": 4,
+        "reach": 205,
+        "ok": true
+      },
+      {
+        "plan": "P08",
+        "zone": "W",
+        "cost": 750,
+        "hours": 6,
+        "reach": 155,
+        "ok": true
+      },
+      {
+        "plan": "P14",
+        "zone": "E",
+        "cost": 450,
+        "hours": 6,
+        "reach": 195,
+        "ok": true
+      }
+    ],
+    "expected": {
+      "chosen": [
+        "P04",
+        "P05",
+        "P14",
+        "P15"
+      ],
+      "people": 695,
+      "cost": 2200,
+      "hours": 17,
+      "left": 100
+    }
+  },
+  {
+    "id": "decision-6",
+    "domain": "decision",
+    "level": "moderate",
+    "question": "给三个仓库安排调拨，A 需 48 件、B 需 72 件、C 需 56 件。每仓只能由一家承运商整批配送，一家承运商最多服务两个仓。表中 code 是承运商代码，zone 是仓库，cap 是该线路的独立容量件数，unit 是每件运费元，days 是到货天数。每条选中线路都必须容量充足且在 3 天内到货（含 3 天）。fee 为该承运商的一次性提货费，同一家服务两仓只收一次。目标依次为含提货费总价最低、最晚到货天数最小，仍同则取按 A、B、C 顺序拼接承运商代码后字典序最小的方案。给出三个仓的承运商代码数组 carriers（按 A、B、C 顺序，保留重复代码）、提货费合计 pickup、含提货费总价 cost（均为整数元）、最晚到货天数 days。",
+    "rows": [
+      {
+        "code": "L",
+        "zone": "C",
+        "fee": 60,
+        "cap": 52,
+        "unit": 3,
+        "days": 4
+      },
+      {
+        "code": "Q",
+        "zone": "C",
+        "fee": 150,
+        "cap": 75,
+        "unit": 3,
+        "days": 2
+      },
+      {
+        "code": "K",
+        "zone": "C",
+        "fee": 130,
+        "cap": 50,
+        "unit": 8,
+        "days": 4
+      },
+      {
+        "code": "K",
+        "zone": "A",
+        "fee": 130,
+        "cap": 68,
+        "unit": 4,
+        "days": 4
+      },
+      {
+        "code": "M",
+        "zone": "B",
+        "fee": 130,
+        "cap": 92,
+        "unit": 4,
+        "days": 3
+      },
+      {
+        "code": "Q",
+        "zone": "A",
+        "fee": 150,
+        "cap": 56,
+        "unit": 4,
+        "days": 4
+      },
+      {
+        "code": "P",
+        "zone": "B",
+        "fee": 140,
+        "cap": 88,
+        "unit": 8,
+        "days": 1
+      },
+      {
+        "code": "L",
+        "zone": "A",
+        "fee": 60,
+        "cap": 83,
+        "unit": 7,
+        "days": 3
+      },
+      {
+        "code": "M",
+        "zone": "C",
+        "fee": 130,
+        "cap": 99,
+        "unit": 6,
+        "days": 1
+      },
+      {
+        "code": "N",
+        "zone": "A",
+        "fee": 80,
+        "cap": 55,
+        "unit": 4,
+        "days": 1
+      },
+      {
+        "code": "P",
+        "zone": "C",
+        "fee": 140,
+        "cap": 45,
+        "unit": 3,
+        "days": 1
+      },
+      {
+        "code": "M",
+        "zone": "A",
+        "fee": 130,
+        "cap": 69,
+        "unit": 3,
+        "days": 1
+      },
+      {
+        "code": "N",
+        "zone": "C",
+        "fee": 80,
+        "cap": 77,
+        "unit": 7,
+        "days": 2
+      },
+      {
+        "code": "P",
+        "zone": "A",
+        "fee": 140,
+        "cap": 44,
+        "unit": 7,
+        "days": 4
+      },
+      {
+        "code": "L",
+        "zone": "B",
+        "fee": 60,
+        "cap": 63,
+        "unit": 6,
+        "days": 2
+      },
+      {
+        "code": "Q",
+        "zone": "B",
+        "fee": 150,
+        "cap": 59,
+        "unit": 6,
+        "days": 2
+      },
+      {
+        "code": "N",
+        "zone": "B",
+        "fee": 80,
+        "cap": 46,
+        "unit": 9,
+        "days": 2
+      },
+      {
+        "code": "K",
+        "zone": "B",
+        "fee": 130,
+        "cap": 83,
+        "unit": 4,
+        "days": 2
+      }
+    ],
+    "expected": {
+      "carriers": [
+        "M",
+        "M",
+        "Q"
+      ],
+      "pickup": 280,
+      "cost": 880,
+      "days": 3
+    }
+  }
+]

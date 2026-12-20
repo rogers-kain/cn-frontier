@@ -1,0 +1,12 @@
+{
+  "id": "returns",
+  "domain": "logic",
+  "level": "moderate",
+  "question": "每行是订单流水。按订单 order 累计有符号金额 cents，允许退款。返回总净额 net 和余额严格大于零的订单数 open。金额、合计均为安全范围内的整数分。",
+  "fields": {"net": "integer", "open": "integer"},
+  "examples": [
+    {"rows": [], "output": {"net": 0, "open": 0}},
+    {"rows": [{"order":"A","cents":300},{"order":"A","cents":-300},{"order":"B","cents":200}],"output":{"net":200,"open":1}},
+    {"rows": [{"order":"A","cents":-30},{"order":"A","cents":10}],"output":{"net":-20,"open":0}}
+  ]
+}

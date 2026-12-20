@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "mapping": {
+    "source": "profiles/*.json#idPattern",
+    "segment": "last",
+    "caseInsensitive": true,
+    "opaqueIds": "explicit_family_required"
+  },
+  "presets": {
+    "siliconflow": {
+      "baseUrl": "https://api.siliconflow.cn/v1",
+      "models": {
+        "deepseek": "deepseek-ai/DeepSeek-V4-Flash",
+        "qwen": "Qwen/Qwen3-32B",
+        "glm": "zai-org/GLM-4.5"
+      }
+    },
+    "bailian": {
+      "baseUrl": "https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "models": {
+        "qwen": "qwen4-max",
+        "deepseek": "deepseek-v4-pro-0813",
+        "kimi": "kimi/kimi-k3.1-pro"
+      }
+    },
+    "ark": {
+      "baseUrl": "https://ark.cn-beijing.volces.com/api/v3",
+      "models": {
+        "seed": "ep-REPLACE-SEED",
+        "deepseek": "ep-REPLACE-DEEPSEEK",
+        "kimi": "ep-REPLACE-KIMI"
+      }
+    },
+    "oneapi": {
+      "baseUrl": "https://oneapi.example.invalid/v1",
+      "models": {
+        "deepseek": "deepseek-flash",
+        "qwen": "qwen4-max",
+        "glm": "glm-5.4"
+      }
+    },
+    "newapi": {
+      "baseUrl": "https://newapi.example.invalid/v1",
+      "models": {
+        "deepseek": "deepseek-flash",
+        "qwen": "qwen4-max",
+        "kimi": "kimi-k3.1-pro"
+      }
+    }
+  }
+}

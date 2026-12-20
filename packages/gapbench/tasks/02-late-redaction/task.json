@@ -1,0 +1,11 @@
+{
+  "id": "02-late-redaction",
+  "category": "instruction",
+  "request": "客服台先要求客户单号去除首尾空白，大小写无关去重，输出第一次出现的原始大小写，忽略空白单号。中途追加：以 ! 开头为撤单，最终结果须抹掉对应单号，包括后续重放，! 后的空白也忽略。最终只保留最近出现的两个有效唯一单号，按首次出现先后输出；重放不刷新时间。撤单要在截断之前生效。不得修改输入数组。",
+  "editable": [
+    "queue.ts"
+  ],
+  "sources": {
+    "queue.ts": "export function queue(rows: readonly string[]): string[] { return rows.slice(-2) }\n"
+  }
+}

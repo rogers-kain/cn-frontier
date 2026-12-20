@@ -1,0 +1,55 @@
+{
+  "id": "decision",
+  "domain": "decision",
+  "level": "moderate",
+  "question": "展台从附表中恰选三件设备，每件限一次。总功率 watt 不超过 500，至少一件 backup 为真，A 和 C 不能同时选。设备价 price 合计不足 600 元时加收运费 50 元，否则免运费。含运费预算最多 620 元。最大化总分 score，同分先选含运费实付最低的组合，再取编号升序拼接后字典序最小的组合。返回升序编号数组 chosen、总分 points 和实付 paid（元）。",
+  "fields": {
+    "chosen": "string[]",
+    "points": "integer",
+    "paid": "integer"
+  },
+  "rows": [
+    {
+      "id": "A",
+      "price": 230,
+      "watt": 190,
+      "score": 31,
+      "backup": false
+    },
+    {
+      "id": "B",
+      "price": 175,
+      "watt": 150,
+      "score": 28,
+      "backup": true
+    },
+    {
+      "id": "C",
+      "price": 245,
+      "watt": 135,
+      "score": 32,
+      "backup": false
+    },
+    {
+      "id": "D",
+      "price": 210,
+      "watt": 170,
+      "score": 28,
+      "backup": false
+    },
+    {
+      "id": "E",
+      "price": 150,
+      "watt": 110,
+      "score": 21,
+      "backup": true
+    },
+    {
+      "id": "F",
+      "price": 170,
+      "watt": 145,
+      "score": 23,
+      "backup": false
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "dataLevel": "public",
+  "models": [
+    {
+      "id": "qwen4-max",
+      "family": "qwen",
+      "baseUrl": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "speedClass": "flagship",
+      "apiKeyEnv": "DASHSCOPE_API_KEY",
+      "version": "qwen4-max",
+      "pricing": {
+        "currency": "CNY",
+        "hit": 12,
+        "miss": 12,
+        "output": 36,
+        "lastVerifiedAt": "2026-12-20",
+        "sourceNote": "https://help.aliyun.com/zh/model-studio/qwen4-max (synthetic trial CNY ceiling, verify rates before use)"
+      },
+      "cacheHitCeiling": true
+    },
+    {
+      "id": "glm-5.4",
+      "family": "glm",
+      "baseUrl": "https://open.bigmodel.cn/api/paas/v4",
+      "speedClass": "flagship",
+      "apiKeyEnv": "ZHIPU_API_KEY",
+      "version": "glm-5.4",
+      "pricing": {
+        "currency": "CNY",
+        "hit": 10,
+        "miss": 10,
+        "output": 32,
+        "lastVerifiedAt": "2026-12-20",
+        "sourceNote": "https://docs.bigmodel.cn/cn/guide/start/pricing.md (synthetic trial CNY ceiling, verify rates before use)"
+      },
+      "cacheHitCeiling": true
+    },
+    {
+      "id": "kimi-k3.1-pro",
+      "family": "kimi",
+      "baseUrl": "https://api.moonshot.cn/v1",
+      "speedClass": "flagship",
+      "apiKeyEnv": "MOONSHOT_API_KEY",
+      "version": "kimi-k3.1-pro",
+      "pricing": {
+        "currency": "CNY",
+        "hit": 26,
+        "miss": 26,
+        "output": 75,
+        "lastVerifiedAt": "2026-12-20",
+        "sourceNote": "https://platform.moonshot.cn/docs/pricing/chat (synthetic trial CNY ceiling, verify rates before use)"
+      },
+      "cacheHitCeiling": true
+    }
+  ]
+}

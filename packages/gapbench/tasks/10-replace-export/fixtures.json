@@ -1,0 +1,16 @@
+{
+  "good": {
+    "files": {
+      "money.ts": "export function minorUnits(yuan: number): number { return Math.round(yuan * 100) }\n",
+      "index.ts": "export { minorUnits } from './money.js'\n",
+      "cart.ts": "import { minorUnits } from './index.js'\nexport function total(lines: number[]): number { return lines.reduce((sum,x) => sum + minorUnits(x), 0) }\n"
+    }
+  },
+  "bad": {
+    "files": {
+      "money.ts": "export function minorUnits(yuan: number): number { return Math.round(yuan * 100) }\n",
+      "index.ts": "export { minorUnits } from './money.js'\n",
+      "cart.ts": "import { minorUnits } from './money.js'\nexport function total(lines: number[]): number { return lines.reduce((sum,x) => sum + Math.ceil(minorUnits(x) * 1.1), 0) }\n"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "reading",
+  "domain": "reading",
+  "level": "moderate",
+  "question": "按集团差旅规则审核改签。时间格式为月日四位加空格和时分四位，均在同一年。fly 为北京时间的原起飞时刻。apply 和 approve 末尾 B 表示北京时间，J 表示东京时间，东京时钟比北京快 1 小时。先全部转成北京时间。lock 为 true 的票一律拒绝并标记 X。其余票按以下顺序审核。若有紧急任务审批时间 approve（空串表示无审批），且在申请时刻起至其后 15 分钟内完成审批，且申请距起飞至少 45 分钟，则优先免手续费通过，标记 W。否则按普通申请处理。北京时间 5 月 1 日 00:00 之前申请需距起飞至少 120 分钟，通过收 40 元；从该时刻起申请需至少 180 分钟，通过收 60 元。普通通过标记 P，时间不够标记 L。所有“至少”和“内”均含边界。按票号字母升序返回标记数组 verdicts，每票一个字符；另返回手续费总额 fee（元）。",
+  "fields": {"verdicts":"string[]","fee":"integer"},
+  "rows": [
+    {"id":"A","fly":"0501 0159","apply":"0430 2359B","approve":"","lock":false},
+    {"id":"B","fly":"0501 0259","apply":"0501 0000B","approve":"","lock":false},
+    {"id":"C","fly":"0501 0225","apply":"0501 0140J","approve":"0501 0155J","lock":false},
+    {"id":"D","fly":"0501 0225","apply":"0501 0240J","approve":"0501 0255J","lock":false},
+    {"id":"E","fly":"0501 0225","apply":"0501 0140B","approve":"0501 0256J","lock":false},
+    {"id":"F","fly":"0501 0259","apply":"0501 0059J","approve":"0501 0115J","lock":false},
+    {"id":"G","fly":"0501 0300","apply":"0501 0000B","approve":"0501 0010B","lock":true},
+    {"id":"H","fly":"0501 0200","apply":"0501 0116B","approve":"0501 0120B","lock":false},
+    {"id":"I","fly":"0501 0259","apply":"0430 2330B","approve":"","lock":true},
+    {"id":"J","fly":"0501 0300","apply":"0501 0100J","approve":"","lock":false},
+    {"id":"K","fly":"0501 0010","apply":"0430 2323B","approve":"0501 0035J","lock":false},
+    {"id":"L","fly":"0501 0020","apply":"0430 2359B","approve":"0501 0014B","lock":true}
+  ]
+}

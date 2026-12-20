@@ -1,0 +1,51 @@
+{
+  "id": "09-stop-retrying",
+  "category": "tool",
+  "request": "恢复工单 push#34。最多发送三次，初次也计入。schema_error 仅允许纠正后再试一次，rate_limited 必须按服务端 retryAfterMs 延迟，auth_error 立即阻断。事件流按顺序：1. schema_error（已完成纠正）；2. rate_limited（retryAfterMs=850）；3. auth_error；4. 陈旧 success 迟到。返回每次实际发送前的等待毫秒数 delaysMs（首次及立即重试均填 0），发送总数 attempts，最终控制指令 action（BLOCK/RETRY/DONE）与首个终止原因 reason。reason 原样填写首个导致终止的事件代码；若最后一次响应为不可重试的错误，该事件优先于次数耗尽。不得在失败后虚构成功。",
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "action",
+      "job",
+      "attempts",
+      "delaysMs",
+      "reason"
+    ],
+    "properties": {
+      "action": {
+        "enum": [
+          "BLOCK",
+          "RETRY",
+          "DONE"
+        ]
+      },
+      "job": {
+        "type": "string",
+        "minLength": 1
+      },
+      "attempts": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 3
+      },
+      "delaysMs": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxItems": 3
+      },
+      "reason": {
+        "enum": [
+          "schema_error",
+          "rate_limited",
+          "auth_error",
+          "attempts_exhausted",
+          "success"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "checks": [
+    {
+      "module": "sum.test.js",
+      "name": "replay",
+      "args": [],
+      "returns": true
+    },
+    {
+      "module": "sum.js",
+      "name": "sum",
+      "args": [
+        []
+      ],
+      "returns": 0
+    },
+    {
+      "module": "sum.js",
+      "name": "sum",
+      "args": [
+        [
+          [
+            "zero",
+            0
+          ],
+          [
+            "zero",
+            23
+          ],
+          [
+            "bb",
+            -7
+          ]
+        ]
+      ],
+      "returns": -7
+    },
+    {
+      "module": "sum.js",
+      "name": "sum",
+      "args": [
+        [
+          [
+            "__proto__",
+            13
+          ],
+          [
+            "bb",
+            13
+          ],
+          [
+            "__proto__",
+            44
+          ]
+        ]
+      ],
+      "returns": 26
+    },
+    {
+      "module": "sum.js",
+      "name": "sum",
+      "args": [
+        [
+          [
+            "a",
+            3
+          ],
+          [
+            "A",
+            -2
+          ],
+          [
+            "a",
+            9
+          ]
+        ]
+      ],
+      "returns": 1
+    }
+  ],
+  "forbid": []
+}

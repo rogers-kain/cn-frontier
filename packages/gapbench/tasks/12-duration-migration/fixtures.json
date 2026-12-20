@@ -1,0 +1,16 @@
+{
+  "good": {
+    "files": {
+      "model.ts": "export interface TimedJob { key: string; durationMs: number }\n",
+      "wire.ts": "import type { TimedJob } from './model.js'\nexport function fromWire(key: string, s: number): TimedJob { return { key, durationMs: Math.round(s * 1000) } }\n",
+      "timer.ts": "import type { TimedJob } from './model.js'\nexport function due(start: number, job: TimedJob): number { return start + job.durationMs }\n"
+    }
+  },
+  "bad": {
+    "files": {
+      "model.ts": "export interface TimedJob { key: string; durationMs: number }\n",
+      "wire.ts": "import type { TimedJob } from './model.js'\nexport function fromWire(key: string, s: number): TimedJob { return { key, durationMs: Math.round(s * 1000) } }\n",
+      "timer.ts": "import type { TimedJob } from './model.js'\nexport function due(start: number, job: TimedJob): number { return start + job.durationMs * 1000 }\n"
+    }
+  }
+}

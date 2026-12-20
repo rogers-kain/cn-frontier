@@ -1,0 +1,32 @@
+{
+  "id": "13-tax-bridge",
+  "category": "finance",
+  "request": "请从摘录提取本期收入。本期确认 A 项含税价款 0.113 亿元（增值税 13%），B 项不含税服务费 270 万元（增值税 6%）；另签未履约意向书 400 万元，不计入确认收入。上年同期不含税确认收入 1220 万元。本期两项均已全额收款。将本期确认收入不含税合计 netYuan、增值税合计 vatYuan、含税收款 grossYuan 统一为整数元，另给不含税确认收入同比增加额（万元）increaseWan，严禁混淆单位或加上意向书。",
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "netYuan",
+      "vatYuan",
+      "grossYuan",
+      "increaseWan"
+    ],
+    "properties": {
+      "netYuan": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "vatYuan": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "grossYuan": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "increaseWan": {
+        "type": "integer"
+      }
+    }
+  }
+}

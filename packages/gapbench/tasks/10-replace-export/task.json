@@ -1,0 +1,16 @@
+{
+  "id": "10-replace-export",
+  "category": "refactor",
+  "request": "供应商将货币工具导出名 cents 改为 minorUnits。请迁移底层实现、公开 barrel 文件和引用方，删掉旧标识符 cents（含别名）。保持整数分的计算逻辑、传入金额非负且最多两位小数，total 函数签名必须原样保留。保留 index.ts 从 money.js 显式再导出的依赖，cart.ts 必须经 index.js 引用转换函数。consumer.test.ts 为下游新版本消费者，禁止改动。",
+  "editable": [
+    "money.ts",
+    "index.ts",
+    "cart.ts"
+  ],
+  "sources": {
+    "money.ts": "export function cents(yuan: number): number { return Math.round(yuan * 100) }\n",
+    "index.ts": "export { cents } from './money.js'\n",
+    "cart.ts": "import { cents } from './index.js'\nexport function total(lines: number[]): number { return lines.reduce((sum,x) => sum + cents(x), 0) }\n",
+    "consumer.test.ts": "import { minorUnits } from './index.js'\nimport { total } from './cart.js'\nexport const line: (yuan: number) => number = minorUnits\nexport const bill: (lines: number[]) => number = total\n"
+  }
+}

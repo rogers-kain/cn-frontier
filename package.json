@@ -1,0 +1,75 @@
+{
+  "name": "cn-frontier",
+  "version": "0.4.0",
+  "description": "Run Chinese models in WorkBuddy and OpenCode with isolated computation, independent review and reproducible benchmarks",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@12.21.0",
+  "bin": {
+    "cn-frontier": "./dist/packages/adapters/src/cli.js"
+  },
+  "exports": {
+    ".": "./dist/packages/core/src/index.js",
+    "./gapbench": "./dist/packages/gapbench/src/run.js",
+    "./daily": "./dist/packages/gapbench/src/daily.js"
+  },
+  "files": [
+    "dist/packages",
+    "packages/gapbench/tasks",
+    "packages/gapbench/daily",
+    "packages/adapters/dsh-plugin",
+    "profiles",
+    "presets",
+    "release.json",
+    "packages/adapters/mcp-server",
+    ".env.example",
+    "scripts/verify-dsh-host.mjs",
+    "scripts/verify-desktop-hosts.mjs",
+    "scripts/check-desktop-results.mjs",
+    "scripts/verify-host-team.mjs",
+    "scripts/check-host-results.mjs",
+    "scripts/grade-host-tasks.mjs",
+    "scripts/grade-host-challenge.mjs",
+    "scripts/grade-host-holdout.mjs",
+    "scripts/grade-host-rules.mjs",
+    "scripts/grade-host-calcs.mjs",
+    "scripts/check-host-confirm.mjs",
+    "scripts/check-host-final.mjs",
+    "scripts/render-host-final.mjs",
+    "docs",
+    "README.en.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "node scripts/lint.mjs",
+    "test": "node --test --test-concurrency=2 \"dist/tests/**/*.test.js\"",
+    "cn-frontier": "node dist/packages/adapters/src/cli.js",
+    "smoke": "node scripts/smoke.mjs",
+    "check:reports": "node scripts/check-reports.mjs",
+    "check:live": "node scripts/check-live.mjs",
+    "check:desktop": "node scripts/check-desktop-results.mjs",
+    "check:hosts": "node scripts/grade-host-tasks.mjs && node scripts/grade-host-challenge.mjs && node scripts/check-host-results.mjs",
+    "check:final": "node scripts/grade-host-holdout.mjs && node scripts/check-host-final.mjs && node scripts/render-host-final.mjs --check && node scripts/grade-host-rules.mjs && node scripts/grade-host-calcs.mjs && node scripts/check-host-confirm.mjs",
+    "check:limits": "node scripts/check-limits.mjs && node scripts/check-frontier-fixtures.mjs && node scripts/frontier-confirm-code.mjs && node scripts/check-reuse.mjs",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "prepack": "pnpm build",
+    "check:daily": "node scripts/audit-operations.mjs && node scripts/audit-knowledge.mjs && node scripts/generate-operations.mjs && node scripts/generate-knowledge.mjs && node scripts/check-daily.mjs"
+  },
+  "dependencies": {
+    "@jitl/quickjs-wasmfile-release-sync": "0.32.0",
+    "quickjs-emscripten-core": "0.32.0",
+    "ajv": "8.20.0",
+    "typescript": "5.9.3"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "parse5": "8.1.1",
+    "saxes": "6.0.0"
+  }
+}

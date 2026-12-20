@@ -1,0 +1,88 @@
+{
+  "checks": [
+    {
+      "module": "wire.js",
+      "name": "fromWire",
+      "args": [
+        "a",
+        0.0025
+      ],
+      "returns": {
+        "key": "a",
+        "durationMs": 3
+      }
+    },
+    {
+      "module": "wire.js",
+      "name": "fromWire",
+      "args": [
+        "0",
+        0
+      ],
+      "returns": {
+        "key": "0",
+        "durationMs": 0
+      }
+    },
+    {
+      "module": "timer.js",
+      "name": "due",
+      "args": [
+        535,
+        {
+          "key": "foo",
+          "durationMs": 987
+        }
+      ],
+      "returns": 1522
+    },
+    {
+      "module": "timer.js",
+      "name": "due",
+      "args": [
+        0,
+        {
+          "key": "x",
+          "durationMs": 1
+        }
+      ],
+      "returns": 1
+    },
+    {
+      "module": "timer.js",
+      "name": "due",
+      "args": [
+        790,
+        {
+          "key": "y",
+          "durationMs": 0
+        }
+      ],
+      "returns": 790
+    },
+    {
+      "module": "app.test.js",
+      "name": "probe",
+      "args": [
+        "Δ",
+        2.9813
+      ],
+      "returns": [
+        "Δ",
+        2998
+      ]
+    }
+  ],
+  "forbid": [
+    "Job",
+    "seconds"
+  ],
+  "imports": {
+    "wire.ts": [
+      "./model.js"
+    ],
+    "timer.ts": [
+      "./model.js"
+    ]
+  }
+}

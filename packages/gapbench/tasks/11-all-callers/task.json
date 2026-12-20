@@ -1,0 +1,16 @@
+{
+  "id": "11-all-callers",
+  "category": "refactor",
+  "request": "消息渠道尝试上线具名参数，send 从 (topic, body, urgent) 三个参数改为单一对象 {topic: string, body: string, urgent: boolean}。从 bus.ts 导出 Envelope 类型，send 显式使用 Envelope。迁移紧急告警与普通摘要两个调用端，二者必须调用导入的 send，send 不保留旧签名或重载。保持 alert 和 digest 的导出签名不变，保留原有主题、优先级与串行化行为。",
+  "editable": [
+    "bus.ts",
+    "alert.ts",
+    "digest.ts"
+  ],
+  "sources": {
+    "bus.ts": "export function send(topic: string, body: string, urgent: boolean): string {\n  return (urgent ? '!' : '.') + topic + ':' + body\n}\n",
+    "alert.ts": "import { send } from './bus.js'\nexport function alert(body: string) { return send('alarm', body, true) }\n",
+    "digest.ts": "import { send } from './bus.js'\nexport function digest(rows: string[]) { return send('daily', rows.join('|'), false) }\n",
+    "client.test.ts": "import { send, type Envelope } from './bus.js'\nconst input: Envelope = {topic: 'x', body: 'y', urgent: true}\nexport const signature: [Envelope] = [] as unknown as Parameters<typeof send>\nexport const result: string = send(input)\ntype LegacySend = (topic: string, body: string, urgent: boolean) => unknown\nexport const legacyRejected: typeof send extends LegacySend ? false : true = true\n"
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "deepseek-v4-pro": {
+    "probe": {
+      "at": "2026-12-19T20:13:10.457Z",
+      "valid": 4,
+      "exact": 4,
+      "tags": [],
+      "temperature": "no_observed_difference"
+    },
+    "calibration": {
+      "at": "2026-12-19T20:15:52.920Z",
+      "rounds": 2,
+      "results": [
+        {
+          "task": "unit_conversion",
+          "patch": "modePrefix",
+          "status": "inconclusive_jitter",
+          "baseline": [
+            false,
+            false
+          ],
+          "patched": [
+            false,
+            true
+          ],
+          "jitter": true
+        },
+        {
+          "task": "nested_record",
+          "patch": "systemPatch",
+          "status": "retain_candidate",
+          "baseline": [
+            false,
+            false
+          ],
+          "patched": [
+            true,
+            true
+          ],
+          "jitter": false
+        }
+      ]
+    }
+  },
+  "qwen4-max": {
+    "probe": {
+      "at": "2026-12-19T20:13:12.074Z",
+      "valid": 3,
+      "exact": 3,
+      "tags": [],
+      "temperature": "unstable"
+    },
+    "calibration": {
+      "at": "2026-12-19T20:14:03.038Z",
+      "rounds": 2,
+      "results": [
+        {
+          "task": "unit_conversion",
+          "patch": "modePrefix",
+          "status": "disable_candidate",
+          "baseline": [
+            false,
+            false
+          ],
+          "patched": [
+            false,
+            false
+          ],
+          "jitter": false
+        },
+        {
+          "task": "nested_record",
+          "patch": "systemPatch",
+          "status": "disable_candidate",
+          "baseline": [
+            false,
+            false
+          ],
+          "patched": [
+            false,
+            false
+          ],
+          "jitter": false
+        }
+      ]
+    }
+  },
+  "glm-5.4": {
+    "probe": {
+      "at": "2026-12-19T20:13:16.684Z",
+      "valid": 4,
+      "exact": 4,
+      "tags": [],
+      "temperature": "not_tested_fixed_reasoning"
+    },
+    "calibration": {
+      "at": "2026-12-19T20:14:01.757Z",
+      "rounds": 2,
+      "results": [
+        {
+          "task": "unit_conversion",
+          "patch": "modePrefix",
+          "status": "inconclusive_jitter",
+          "baseline": [
+            true,
+            false
+          ],
+          "patched": [
+            true,
+            true
+          ],
+          "jitter": true
+        },
+        {
+          "task": "nested_record",
+          "patch": "systemPatch",
+          "status": "saturated_candidate",
+          "baseline": [
+            true,
+            true
+          ],
+          "patched": [
+            true,
+            true
+          ],
+          "jitter": false
+        }
+      ]
+    }
+  },
+  "kimi-k3.1-pro": {
+    "probe": {
+      "at": "2026-12-19T20:13:21.526Z",
+      "valid": 4,
+      "exact": 4,
+      "tags": [],
+      "temperature": "not_tested_fixed_reasoning"
+    },
+    "calibration": {
+      "at": "2026-12-19T20:14:15.252Z",
+      "rounds": 2,
+      "results": [
+        {
+          "task": "unit_conversion",
+          "patch": "modePrefix",
+          "status": "saturated_candidate",
+          "baseline": [
+            true,
+            true
+          ],
+          "patched": [
+            true,
+            true
+          ],
+          "jitter": false
+        },
+        {
+          "task": "nested_record",
+          "patch": "systemPatch",
+          "status": "saturated_candidate",
+          "baseline": [
+            true,
+            true
+          ],
+          "patched": [
+            true,
+            true
+          ],
+          "jitter": false
+        }
+      ]
+    }
+  }
+}

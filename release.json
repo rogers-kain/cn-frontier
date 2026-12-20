@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "files": {
+    "profiles/deepseek.json": "e9deaeb7360eb263f54211f81a7d74c85321d5fd1e3dcd040de20b819effeb76",
+    "profiles/glm.json": "35923c4350e94bf769b96ee4c0b3d7801eab34e9aa22e444b7814e88990d76d7",
+    "profiles/hunyuan.json": "46a551d744ed0828effdf89ae461e5d169f1d9487a4a9db2cfb550bf012eb926",
+    "profiles/kimi.json": "7f069e78771f8bc2f3545927c1118fe1aa54bcdd81e3133d89751787a272330a",
+    "profiles/local.json": "a21736eba61be8546e09f8feaf916b10d66d7fa2271aa67733bfccd058bde404",
+    "profiles/minimax.json": "1bfcf16c3a01d6a41e361795d18b2629bd87fba37a2c89c61f94ff13bd839204",
+    "profiles/qwen.json": "b3ca092623c6312cd0c9d3cd50e6993af61f8d9b2b5361f4783ab7090a816d02",
+    "profiles/schema.json": "fa79a2dd486e3a89aaeb0f2962c82738845ef2cc358c42cb413d1a5f0b46e1b3",
+    "profiles/seed.json": "0edd83dc6dae7db105225647dde14a50d6eba5118761c0f79d2cd6c7c719f08d",
+    "presets/aggregators.json": "3906fb668782de79a97ee6d658cfe5f62e373be828edbd3cfc8ed02556a18103",
+    "presets/schema.json": "e70e7ad15fa0e1cdc3bdf3dc89f4246167ec2f454f285958a93145734e8559d0"
+  }
+}

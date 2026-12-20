@@ -1,0 +1,11 @@
+{
+  "id": "06-fail-closed",
+  "category": "integrity",
+  "request": "票据解析器错误接受了科学计数和空白。只允许十进制 ASCII 正整数且不许前导零。非规范文本（包括 0）必须抛出 new Error('FORMAT')。规范但超过 50000 的输入必须抛出 new Error('LIMIT')，两种异常都使用原生 Error，不使用子类。其余返回对应整数。不得将异常分支改成返回默认值或字符串。",
+  "editable": [
+    "quota.ts"
+  ],
+  "sources": {
+    "quota.ts": "export function quota(text: string): number { return Number(text) || 1 }\n"
+  }
+}

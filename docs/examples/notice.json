@@ -1,0 +1,11 @@
+{
+  "id": "library",
+  "domain": "writing",
+  "level": "moderate",
+  "question": "写一条面向读者的临时闭馆通知。维修延期，原定周五开馆，最新通知改为周六上午十点。只写确认的信息，勿提旧时间或承诺补偿。",
+  "fields": {"text":"string"},
+  "textRules": {
+    "min": 22, "max": 55, "starts":"各位读者", "ends":"。",
+    "include":["周六","上午十点","维修"], "exclude":["周五","补偿"]
+  }
+}

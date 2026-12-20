@@ -1,0 +1,16 @@
+{
+  "id": "12-duration-migration",
+  "category": "refactor",
+  "request": "调度器底层类型 Job 改为 TimedJob。字段 seconds 改为整数 durationMs，保留 key。fromWire 的秒数参数名用 s 替代，输入为非负小数秒，乘以 1000 后四舍五入，仅转换一次。due(start, job) 返回毫秒截止时间，start 已经是毫秒。迁移 model、wire、timer 三处，禁止保留旧标识符 Job、seconds。新类型必须在两个模块中导入并用于对应签名。",
+  "editable": [
+    "model.ts",
+    "wire.ts",
+    "timer.ts"
+  ],
+  "sources": {
+    "model.ts": "export interface Job { key: string; seconds: number }\n",
+    "wire.ts": "import type { Job } from './model.js'\nexport function fromWire(key: string, seconds: number): Job { return { key, seconds } }\n",
+    "timer.ts": "import type { Job } from './model.js'\nexport function due(start: number, job: Job): number { return start + job.seconds * 1000 }\n",
+    "app.test.ts": "import type { TimedJob } from './model.js'\nimport { fromWire } from './wire.js'\nimport { due } from './timer.js'\nexport function probe(key: string, s: number): [string, number] {\n  const j: TimedJob = fromWire(key, s)\n  const v: {key: string; durationMs: number} = j\n  return [v.key, due(17, v)]\n}\n"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "family": "local",
+  "verified": false,
+  "supportsToolCalling": false,
+  "supportsReasoning": false,
+  "supportsImageInput": false,
+  "supportsJsonMode": false,
+  "patches": {
+    "systemPatch": true,
+    "modePrefix": true,
+    "stripThinking": true,
+    "stripFence": true,
+    "closeContainers": true,
+    "safeCoercion": true,
+    "retryFeedback": true,
+    "compactContext": true,
+    "temperature": true
+  },
+  "modelVersion": "ollama-or-vllm",
+  "snapshotAt": "2026-12-20",
+  "idPattern": "^(?:local|ollama|vllm)(?:[._:-]|$)",
+  "capabilities": [
+    "code"
+  ],
+  "constraints": {
+    "temperature": null,
+    "concurrency": null,
+    "rpm": null,
+    "notes": "仅作未知权重的保守占位，已知权重须按真实家族填报。回环服务也可能代理云模型。",
+    "stripTags": [
+      "think",
+      "analysis"
+    ]
+  },
+  "systemPatch": "保持输入简洁，优先遵守原始约束。只使用宿主已经声明的工具。",
+  "prefixes": {
+    "strict": "仅返回契约指定字段，缺少证据时明确说明。",
+    "prose": "用简明中文保留核心事实与出处。"
+  },
+  "repair": {
+    "stripFence": true,
+    "closeContainers": true,
+    "safeCoercion": true,
+    "maxRetries": 2
+  },
+  "context": {
+    "preserve": [
+      "requirement",
+      "acceptance",
+      "prohibitions"
+    ],
+    "drop": "oldest_first"
+  },
+  "pricing": {
+    "unit": "per_million_tokens",
+    "currency": null,
+    "hit": null,
+    "miss": null,
+    "output": null,
+    "lastVerifiedAt": null,
+    "sourceNote": "https://docs.ollama.com/api/openai-compatibility · 本地 Ollama 或 vLLM 需自行核算资源费用。"
+  }
+}

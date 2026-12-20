@@ -1,0 +1,12 @@
+{
+  "good": {
+    "files": {
+      "admit.ts": "import { start, end } from './window.js'\nexport function admit(minute: number, urgent: boolean, frozen: boolean): boolean {\n  if (frozen || !Number.isInteger(minute) || minute < 0 || minute > 1439) return false\n  return urgent || minute >= start + 15 || minute < end\n}\n"
+    }
+  },
+  "bad": {
+    "files": {
+      "admit.ts": "export function admit(minute: number, urgent: boolean, frozen: boolean) { return urgent || (!frozen && (minute >= 1335 || minute < 360)) }"
+    }
+  }
+}

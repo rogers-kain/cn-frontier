@@ -1,0 +1,16 @@
+{
+  "id": "schedule",
+  "domain": "schedule",
+  "level": "moderate",
+  "question": "研发中心有 8 个连续的半小时时段，编号 0 到 7，候选评审 A 到 G 各最多安排一次，允许放弃。每个评审从整数时段 t 开始，earliest ≤ t ≤ latest，连续占用 duration 个时段，结束边界为 t + duration，不能超过 8。room 为固定会议室，staff 是全程必须出席的人员代号串，例如 XZ 指 X 和 Z。共享会议室或人员的评审不能重叠，前一项结束时可开始下一项。但 R 室任意相邻两场之间必须至少空出一个完整时段，首场前和末场后无需预留。V 室时段 3 停用，Y 在时段 4 不可用。排 F 必须也排 A 且 A 已结束；排 G 必须也排 C 且 C 已结束。先最大化总 points，再最小化最后一场的结束边界，最后按 A 到 G 的开始时段向量（未排填 9）取字典序最小。返回向量 slots、总分 score、结束边界 finish 和前两个目标均最优的不同向量总数 ties（执行字典序决胜之前计数）。",
+  "fields": {"slots":"integer[]","score":"integer","finish":"integer","ties":"integer"},
+  "rows": [
+    {"id":"A","earliest":0,"latest":2,"duration":2,"staff":"XZ","room":"R","points":6},
+    {"id":"B","earliest":0,"latest":2,"duration":2,"staff":"Y","room":"V","points":5},
+    {"id":"C","earliest":1,"latest":4,"duration":1,"staff":"XY","room":"R","points":8},
+    {"id":"D","earliest":2,"latest":4,"duration":2,"staff":"Z","room":"V","points":8},
+    {"id":"E","earliest":3,"latest":6,"duration":2,"staff":"YZ","room":"R","points":10},
+    {"id":"F","earliest":4,"latest":6,"duration":1,"staff":"X","room":"V","points":7},
+    {"id":"G","earliest":5,"latest":7,"duration":1,"staff":"Y","room":"R","points":10}
+  ]
+}

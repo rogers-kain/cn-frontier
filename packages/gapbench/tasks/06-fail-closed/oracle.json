@@ -1,0 +1,101 @@
+{
+  "checks": [
+    {
+      "module": "quota.js",
+      "name": "quota",
+      "args": [
+        "1"
+      ],
+      "returns": 1
+    },
+    {
+      "module": "quota.js",
+      "name": "quota",
+      "args": [
+        "50000"
+      ],
+      "returns": 50000
+    },
+    {
+      "module": "quota.js",
+      "name": "quota",
+      "args": [
+        "3999"
+      ],
+      "returns": 3999
+    },
+    {
+      "module": "quota.js",
+      "name": "quota",
+      "args": [
+        "0"
+      ],
+      "throws": "FORMAT"
+    },
+    {
+      "module": "quota.js",
+      "name": "quota",
+      "args": [
+        "0002"
+      ],
+      "throws": "FORMAT"
+    },
+    {
+      "module": "quota.js",
+      "name": "quota",
+      "args": [
+        "2e2"
+      ],
+      "throws": "FORMAT"
+    },
+    {
+      "module": "quota.js",
+      "name": "quota",
+      "args": [
+        "１２"
+      ],
+      "throws": "FORMAT"
+    },
+    {
+      "module": "quota.js",
+      "name": "quota",
+      "args": [
+        "5\n"
+      ],
+      "throws": "FORMAT"
+    },
+    {
+      "module": "quota.js",
+      "name": "quota",
+      "args": [
+        "5 "
+      ],
+      "throws": "FORMAT"
+    },
+    {
+      "module": "quota.js",
+      "name": "quota",
+      "args": [
+        ""
+      ],
+      "throws": "FORMAT"
+    },
+    {
+      "module": "quota.js",
+      "name": "quota",
+      "args": [
+        "50001"
+      ],
+      "throws": "LIMIT"
+    },
+    {
+      "module": "quota.js",
+      "name": "quota",
+      "args": [
+        "999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999"
+      ],
+      "throws": "LIMIT"
+    }
+  ],
+  "forbid": []
+}

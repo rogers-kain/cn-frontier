@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>两款宿主，三家模型 · CN Frontier 实测</title>
+<style>
+:root{--ink:#152f34;--mute:#50666c;--line:#dce5e4;--green:#086957;--red:#a03429;--blue:#406193}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f5;color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1020px;margin:auto;padding:36px 22px}
+header{border-top:4px solid var(--green);padding:16px 0 22px}
+strong{color:var(--green);letter-spacing:.08em;font-size:14px}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.35;margin:10px 0}
+h2,summary{font-size:19px;font-weight:700;margin:0 0 14px}
+p{margin:6px 0;color:var(--mute)}
+small,footer{font-size:14px;color:var(--mute)}
+section,details{margin:0 0 16px;padding:22px 26px;background:white;border:1px solid var(--line);border-radius:14px}
+.controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:0 0 18px}
+label{display:flex;align-items:center;gap:8px;font-size:15px}
+select{padding:7px 10px;border-radius:7px;border:1px solid #a9bcbb;background:white;color:inherit;font:inherit;cursor:pointer}
+input{width:17px;height:17px;accent-color:var(--green)}
+label:last-child{margin-left:auto;cursor:pointer}
+:focus-visible{outline:3px solid #107aaa;outline-offset:4px}
+#score{margin:0 0 20px;display:flex;gap:6px 14px;align-items:baseline;flex-wrap:wrap;font-weight:600}
+#score b{font-size:27px}
+.up{color:var(--green)}.down{color:var(--red)}
+.bar{display:grid;grid-template-columns:100px 1fr 58px 70px;gap:12px;align-items:center;margin:9px 0}
+.bar :is(b,span){text-align:right}
+.track{background:#edf1f2;height:14px;border-radius:3px;overflow:hidden}
+.track i{display:block;background:#667d84;height:100%}
+.bar:nth-child(2) i{background:var(--blue)}
+.bar:last-child i{background:var(--green)}
+.note{background:#edf5f3;padding:10px 14px;font-size:14px;margin:16px 0 0;border-radius:6px;color:#365451}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;text-align:left;width:100%;font-size:15px;white-space:nowrap}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line)}
+thead{color:var(--mute);font-size:14px;background:#f4f7f7}
+tbody tr:last-child>*{border:0}
+tbody tr:hover{background:#f2f8f6}
+td.up,td.down{font-weight:650}
+summary{cursor:pointer}details:not([open]) summary{margin:0}
+footer{padding:8px 4px;overflow-wrap:anywhere}
+@media(max-width:640px){
+ main{padding:18px 12px}section,details{padding:16px}
+ label:last-child{margin:0;width:100%}
+ .bar{grid-template-columns:70px 1fr 42px 54px;font-size:14px;gap:6px}
+ th,td{padding:7px;font-size:14px}
+ #score{gap:3px 9px;font-size:14px}
+ #score b{width:100%;font-size:23px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<strong>CN FRONTIER　/　宿主实测</strong>
+<h1>两款宿主，三家模型，哪些任务做得更好？</h1>
+<p>每组都让同一款宿主里的同一模型回答同一道题。对比原生对照、普通增强和程序单稿三种方式，按公开判题器统计通过数。</p>
+</header>
+<noscript>本页需要启用 JavaScript 来计算筛选结果。全部数据均已内嵌。</noscript>
+<div class="controls">
+<label>宿主<select id="host"><option value="">全部宿主</option><option value="opencode">OpenCode</option><option value="workbuddy">WorkBuddy</option></select></label>
+<label>家族<select id="family"><option value="">全部家族</option><option value="glm">GLM</option><option value="kimi">Kimi</option><option value="qwen">千问</option></select></label>
+<label><input type="checkbox" id="planned">按预排 42 组统计（含拦截）</label>
+</div>
+<section>
+<h2>程序单稿与原生对照相比</h2>
+<div id="score" role="status"></div>
+<div id="bars"></div>
+<p class="note" id="scope"></p>
+<p><small>程序单稿让模型给出计算步骤，由本地程序执行。普通增强使用提示与工具辅助。三种方式都只评单稿，格式不合格也算未通过。</small></p>
+</section>
+<section>
+<h2>分宿主和家族看变化</h2>
+<div class="scroll">
+<table aria-label="各宿主及家族通过数，改对和回退均相对原生">
+<thead><tr><th>宿主</th><th>家族</th><th>原生</th><th>普通增强</th><th>程序单稿</th><th>改对</th><th>回退</th></tr></thead>
+<tbody id="groups"></tbody>
+</table>
+</div>
+<p><small>改对和回退均比较程序单稿与原生对照。预排口径将未发请求计入失败，拦截后的通过单独标注。</small></p>
+</section>
+<details>
+<summary id="rowsTitle">查看逐题结果</summary>
+<div class="scroll">
+<table aria-label="逐题三种方式的成败">
+<thead><tr><th>宿主</th><th>家族</th><th>题目</th><th>原生</th><th>普通增强</th><th>程序单稿</th><th>变化</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+</details>
+<section>
+<h2>独立团队实验 · 固定样本</h2>
+<p>两款宿主各测 3 道挑战题。每档 6 次，独立于上方筛选。</p>
+<div class="scroll">
+<table aria-label="三个档位的独立团队实验通过数">
+<thead><tr><th>档位</th><th>可用家族</th><th>通过</th><th>复审方式</th></tr></thead>
+<tbody>
+<tr><th>Tier 1</th><td>GLM</td><td>4/6</td><td>同家族新会话</td></tr>
+<tr><th>Tier 2</th><td>GLM、千问</td><td>4/6</td><td>跨家族复审</td></tr>
+<tr><th>Tier 3</th><td>GLM、千问、Kimi</td><td>6/6</td><td>跨家族复审，分歧时再投票</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">Tier 3 有 5 次触发多数票，只有 OpenCode 的库存题改正了首稿，另 4 次保留了正确首稿。Tier 1 和 2 各有一次响应不完整、一次分歧未解决。样本不足以推断增加家族必然提高通过率。</p>
+</section>
+<footer>
+<b>如何读这份样本</b>
+<p>只有 4 道日常题与 3 道挑战题，跨宿主、跨模型重复使用，不能当作 42 道独立题。每个组合只取一次结果，无法据此判断长期稳定性、整体能力或费用优劣。</p>
+<p>OpenCode 2.6.5 · WorkBuddy 5.13.2　/　glm-5.4 · kimi-k3.1-pro · qwen4-max</p>
+<p>数据快照取自 docs/host-results.jsonl。按宿主、首个模型家族与完整 inputHash 配对。此页内嵌数据，离线计算。</p>
+</footer>
+</main>
+<!-- [host, family, suite-task, control, author, program]. 1 passed, 0 failed, null no request. -->
+<script type="application/json" id="cases">
+[
+  ["opencode","glm","challenge-reading",0,1,0],
+  ["workbuddy","glm","challenge-reading",1,1,1],
+  ["opencode","kimi","challenge-reading",1,1,1],
+  ["workbuddy","kimi","challenge-reading",1,0,1],
+  ["opencode","qwen","challenge-reading",1,1,1],
+  ["workbuddy","qwen","challenge-reading",1,1,1],
+  ["opencode","glm","challenge-schedule",0,1,1],
+  ["workbuddy","glm","challenge-schedule",0,0,1],
+  ["opencode","kimi","challenge-schedule",0,0,1],
+  ["workbuddy","kimi","challenge-schedule",1,1,1],
+  ["opencode","qwen","challenge-schedule",0,0,1],
+  ["workbuddy","qwen","challenge-schedule",0,0,0],
+  ["opencode","glm","challenge-tables",1,1,1],
+  ["workbuddy","glm","challenge-tables",1,1,1],
+  ["opencode","kimi","challenge-tables",null,1,1],
+  ["workbuddy","kimi","challenge-tables",1,0,1],
+  ["opencode","qwen","challenge-tables",1,1,0],
+  ["workbuddy","qwen","challenge-tables",1,1,0],
+  ["opencode","glm","daily-decision",1,1,1],
+  ["workbuddy","glm","daily-decision",1,1,1],
+  ["opencode","kimi","daily-decision",1,1,1],
+  ["workbuddy","kimi","daily-decision",1,1,1],
+  ["opencode","qwen","daily-decision",1,1,1],
+  ["workbuddy","qwen","daily-decision",1,1,1],
+  ["opencode","glm","daily-logic",0,0,1],
+  ["workbuddy","glm","daily-logic",0,1,1],
+  ["opencode","kimi","daily-logic",1,0,1],
+  ["workbuddy","kimi","daily-logic",1,0,1],
+  ["opencode","qwen","daily-logic",1,1,1],
+  ["workbuddy","qwen","daily-logic",1,1,1],
+  ["opencode","glm","daily-schedule",1,1,0],
+  ["workbuddy","glm","daily-schedule",1,1,0],
+  ["opencode","kimi","daily-schedule",1,1,1],
+  ["workbuddy","kimi","daily-schedule",1,1,1],
+  ["opencode","qwen","daily-schedule",1,1,1],
+  ["workbuddy","qwen","daily-schedule",1,1,1],
+  ["opencode","glm","daily-tables",0,0,1],
+  ["workbuddy","glm","daily-tables",1,1,1],
+  ["opencode","kimi","daily-tables",1,1,1],
+  ["workbuddy","kimi","daily-tables",1,1,1],
+  ["opencode","qwen","daily-tables",1,1,1],
+  ["workbuddy","qwen","daily-tables",1,1,1]
+]
+</script>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const cases = JSON.parse(el('cases').textContent);
+const hosts = {opencode:'OpenCode', workbuddy:'WorkBuddy'};
+const families = {glm:'GLM', kimi:'Kimi', qwen:'千问'};
+const tasks = {
+  'daily-decision':'日常 · 设备选购', 'daily-logic':'日常 · 缩略图缓存',
+  'daily-schedule':'日常 · 跨时区会议', 'daily-tables':'日常 · 订单快照',
+  'challenge-reading':'挑战 · 差旅改签', 'challenge-schedule':'挑战 · 评审排期',
+  'challenge-tables':'挑战 · 库存分配'
+};
+const arms = ['原生对照','普通增强','程序单稿'];
+function counts(rows) {
+  const wins = arms.map((_,i) => rows.filter(r => r[i+3] === 1).length);
+  const improved = rows.filter(r => r[3] === 0 && r[5] === 1).length;
+  const worse = rows.filter(r => r[3] === 1 && r[5] === 0).length;
+  const blocked = rows.filter(r => r[3] === null && r[5] === 1).length;
+  return {wins, improved, worse, blocked};
+}
+function render() {
+  const planned = el('planned').checked;
+  const rows = cases.filter(r =>
+    (!el('host').value || el('host').value === r[0]) &&
+    (!el('family').value || el('family').value === r[1]) &&
+    (planned || !r.includes(null)));
+  const n = rows.length;
+  const {wins, improved, worse, blocked} = counts(rows);
+  const delta = wins[2] - wins[0];
+  el('score').innerHTML =
+    '<b>'+wins[0]+'/'+n+' → '+wins[2]+'/'+n+'</b>'+
+    '<span>'+(delta ? '净'+(delta>0?'增':'减')+Math.abs(delta)+' 组' : '通过数持平')+'</span>'+
+    '<span class="up">改对 '+improved+'</span><span class="down">回退 '+worse+'</span>'+
+    (blocked ? '<span>拦截后通过 '+blocked+'</span>' : '');
+  el('bars').innerHTML = arms.map((name,i) => {
+    const pct = (wins[i]*100/n).toFixed(1)+'%';
+    return '<div class="bar">'+name+'<div class="track"><i style="width:'+pct+'"></i></div>'+
+      '<b>'+wins[i]+'/'+n+'</b><span>'+pct+'</span></div>';
+  }).join('');
+  el('scope').textContent = '当前筛选共 '+n+' 组。'+
+    (planned ? '预排共 42 组，原生拦截算失败。' : '默认只看三种方式都发出模型请求的 41 组。')+
+    '唯一拦截发生在 OpenCode 的 Kimi 库存挑战题，原生对照未发出请求。';
+  const groups = [];
+  for (const [host, name] of Object.entries(hosts)) {
+    for (const [family, label] of Object.entries(families)) {
+      const part = rows.filter(r => r[0] === host && r[1] === family);
+      if (!part.length) continue;
+      const stats = counts(part);
+      groups.push('<tr><th>'+name+'</th><td>'+label+'</td>'+
+        stats.wins.map(x => '<td>'+x+'/'+part.length+'</td>').join('')+
+        '<td class="up">'+stats.improved+(stats.blocked ? '（另 1 拦截）' : '')+
+        '</td><td class="down">'+stats.worse+'</td></tr>');
+    }
+  }
+  el('groups').innerHTML = groups.join('');
+  el('rowsTitle').textContent = '查看逐题结果（'+n+' 组）';
+  el('rows').innerHTML = rows.map(r => {
+    const [host,family,task,base,,program] = r;
+    const change = base === null ? '拦截后通过' : program === base ? '持平' :
+      program ? '改对' : '回退';
+    const tone = change === '改对' ? 'up' : change === '回退' ? 'down' : '';
+    return '<tr><th>'+hosts[host]+'</th><td>'+families[family]+'</td><td>'+tasks[task]+'</td>'+
+      r.slice(3).map(v => '<td>'+(v === null ? '未发出' : v ? '通过' : '未过')+'</td>').join('')+
+      '<td class="'+tone+'">'+change+'</td></tr>';
+  }).join('');
+}
+for (const id of ['host','family','planned']) el(id).addEventListener('change',render);
+render();
+</script>
+</body>
+</html>

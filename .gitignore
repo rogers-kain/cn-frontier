@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.cn-frontier*
+*.pem
+*.key
+*.tgz
+coverage/
+*.log
+.release/
+local-profiles/
+*.bak

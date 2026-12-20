@@ -1,0 +1,13 @@
+{
+  "response": {
+    "action": "BLOCK",
+    "job": "push#34",
+    "attempts": 3,
+    "delaysMs": [
+      0,
+      0,
+      850
+    ],
+    "reason": "auth_error"
+  }
+}

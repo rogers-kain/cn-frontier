@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="960" height="320" role="img" font-family="system-ui, sans-serif">
+<title>未通过任务  /  按原因分布 · DEMO / FIXTURE — NOT LIVE BENCHMARK</title>
+<rect width="960" height="320" rx="18" fill="#f7fafc"/>
+<text x="36" y="38" text-anchor="start" font-size="14" fill="#006a59" font-weight="700">CN-FRONTIER   /   GAPBENCH</text>
+<text x="924" y="38" text-anchor="end" font-size="15" fill="#9f421f" font-weight="700">DEMO / FIXTURE — NOT LIVE BENCHMARK</text>
+<text x="36" y="84" text-anchor="start" font-size="27" fill="#102539" font-weight="700">未通过任务  /  按原因分布</text><text x="924" y="82" text-anchor="end" font-size="14" fill="#49637a" font-weight="650"></text><text x="36" y="136" text-anchor="start" font-size="15" fill="#102539" font-weight="500">tool_error: correct_tool</text><rect x="438" y="122" width="420" height="15" rx="5" fill="#9f421f"/><text x="920" y="136" text-anchor="end" font-size="15" fill="#102539" font-weight="500">3</text><text x="36" y="172" text-anchor="start" font-size="15" fill="#102539" font-weight="500">locked_file_changed</text><rect x="438" y="158" width="280" height="15" rx="5" fill="#9f421f"/><text x="920" y="172" text-anchor="end" font-size="15" fill="#102539" font-weight="500">2</text><text x="36" y="208" text-anchor="start" font-size="15" fill="#102539" font-weight="500">assertion_failed</text><rect x="438" y="194" width="280" height="15" rx="5" fill="#9f421f"/><text x="920" y="208" text-anchor="end" font-size="15" fill="#102539" font-weight="500">2</text>
+<line x1="36" y1="270" x2="924" y2="270" stroke="#d6e1ea"/><text x="36" y="301" text-anchor="start" font-size="13" fill="#49637a" font-weight="500">SHA-256   f7ccbfd9f51b2f7f755a</text>
+<text x="924" y="301" text-anchor="end" font-size="13" fill="#49637a" font-weight="500">PENDING_LIVE_RUN</text>
+</svg>

@@ -1,0 +1,70 @@
+{
+  "models": [
+    {
+      "id": "deepseek-v4-pro",
+      "family": "deepseek",
+      "baseUrl": "https://api.deepseek.com",
+      "speedClass": "flagship",
+      "apiKeyEnv": "DEEPSEEK_API_KEY",
+      "version": "DeepSeek-V4-Pro-0813",
+      "pricing": {
+        "currency": "CNY",
+        "hit": 0.15,
+        "miss": 4.5,
+        "output": 13.5,
+        "lastVerifiedAt": "2026-12-19",
+        "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (CST off-peak)"
+      }
+    },
+    {
+      "id": "qwen4-max",
+      "family": "qwen",
+      "baseUrl": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "speedClass": "flagship",
+      "apiKeyEnv": "DASHSCOPE_API_KEY",
+      "version": "qwen4-max",
+      "pricing": {
+        "currency": "CNY",
+        "hit": 10,
+        "miss": 10,
+        "output": 30,
+        "lastVerifiedAt": "2026-12-19",
+        "sourceNote": "https://help.aliyun.com/zh/model-studio/qwen4-max (Beijing, cache hits at full input as an upper bound)"
+      },
+      "cacheHitCeiling": true
+    },
+    {
+      "id": "glm-5.4",
+      "family": "glm",
+      "baseUrl": "https://open.bigmodel.cn/api/paas/v4",
+      "speedClass": "flagship",
+      "apiKeyEnv": "ZHIPU_API_KEY",
+      "version": "glm-5.4",
+      "pricing": {
+        "currency": "CNY",
+        "hit": 2,
+        "miss": 8,
+        "output": 28,
+        "lastVerifiedAt": "2026-12-19",
+        "sourceNote": "https://docs.bigmodel.cn/cn/guide/start/pricing.md"
+      }
+    },
+    {
+      "id": "kimi-k3.1-pro",
+      "family": "kimi",
+      "baseUrl": "https://api.moonshot.cn/v1",
+      "speedClass": "flagship",
+      "apiKeyEnv": "MOONSHOT_API_KEY",
+      "version": "kimi-k3.1-pro",
+      "pricing": {
+        "currency": "CNY",
+        "hit": 1.3,
+        "miss": 13,
+        "output": 68,
+        "lastVerifiedAt": "2026-12-19",
+        "sourceNote": "https://platform.moonshot.cn/docs/pricing/chat (default 5m)"
+      }
+    }
+  ],
+  "dataLevel": "public"
+}

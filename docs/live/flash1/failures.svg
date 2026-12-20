@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 212" width="960" height="212" role="img" font-family="system-ui, sans-serif">
+<title>未通过任务  /  按原因分布 · LIVE  /  2026-12-19T21:00:47.958Z</title>
+<rect width="960" height="212" rx="18" fill="#f7fafc"/>
+<text x="36" y="38" text-anchor="start" font-size="14" fill="#006a59" font-weight="700">CN-FRONTIER   /   GAPBENCH</text>
+<text x="924" y="38" text-anchor="end" font-size="15" fill="#006a59" font-weight="700">LIVE  /  2026-12-19T21:00:47.958Z</text>
+<text x="36" y="84" text-anchor="start" font-size="27" fill="#102539" font-weight="700">未通过任务  /  按原因分布</text><text x="924" y="82" text-anchor="end" font-size="14" fill="#49637a" font-weight="650">同家族新会话 · reviewMode: same_family_degraded</text><text x="36" y="136" text-anchor="start" font-size="17" fill="#49637a" font-weight="500">全部任务通过</text>
+<line x1="36" y1="162" x2="924" y2="162" stroke="#d6e1ea"/><text x="36" y="193" text-anchor="start" font-size="13" fill="#49637a" font-weight="500">SHA-256   1f77a58788a934a055f5</text>
+<text x="924" y="193" text-anchor="end" font-size="13" fill="#49637a" font-weight="500">通过率分母包含拒绝与阻塞的任务</text>
+</svg>

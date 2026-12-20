@@ -1,0 +1,699 @@
+{
+  "pilot": {
+    "execute": {
+      "total": 16,
+      "correct": 16,
+      "stages": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "calls": 34,
+      "input": 23219,
+      "output": 69714,
+      "ms": 258741,
+      "clipped": 0,
+      "low": 0.28853433999999983,
+      "high": 0.28853433999999983,
+      "errors": 0,
+      "hidden": [],
+      "misses": []
+    },
+    "disabled": {
+      "total": 16,
+      "correct": 12,
+      "stages": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "calls": 42,
+      "input": 25444,
+      "output": 12260,
+      "ms": 49922,
+      "clipped": 0,
+      "low": 0.07435856,
+      "high": 0.07435856,
+      "errors": 0,
+      "hidden": [],
+      "misses": [
+        "schedule-2",
+        "tables-2",
+        "decision-2",
+        "service-2"
+      ]
+    }
+  },
+  "panel": {
+    "flash": {
+      "adaptive": {
+        "total": 5,
+        "correct": 4,
+        "stages": [
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "calls": 11,
+        "input": 9568,
+        "output": 38687,
+        "ms": 146884,
+        "clipped": 3,
+        "low": 0.1636888,
+        "high": 0.1636888,
+        "errors": 1,
+        "hidden": [],
+        "misses": [
+          "code-templates"
+        ]
+      },
+      "compact": {
+        "total": 5,
+        "correct": 3,
+        "stages": [
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "calls": 12,
+        "input": 9632,
+        "output": 28373,
+        "ms": 110938,
+        "clipped": 2,
+        "low": 0.12287311999999999,
+        "high": 0.12287311999999999,
+        "errors": 2,
+        "hidden": [],
+        "misses": [
+          "ops-4-2",
+          "code-templates"
+        ]
+      },
+      "cascade": {
+        "total": 5,
+        "correct": 4,
+        "stages": [
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "calls": 12,
+        "input": 10690,
+        "output": 27650,
+        "ms": 142062,
+        "clipped": 1,
+        "low": 0.12066279999999999,
+        "high": 0.12066279999999999,
+        "errors": 1,
+        "hidden": [],
+        "misses": [
+          "ops-4-2"
+        ]
+      }
+    },
+    "qwen": {
+      "adaptive": {
+        "total": 5,
+        "correct": 4,
+        "stages": [
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "calls": 12,
+        "input": 11767,
+        "output": 6549,
+        "ms": 70522,
+        "clipped": 0,
+        "low": 0.30902,
+        "high": 0.31414,
+        "errors": 1,
+        "hidden": [],
+        "misses": [
+          "ops-4-2"
+        ]
+      },
+      "compact": {
+        "total": 5,
+        "correct": 2,
+        "stages": [
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "calls": 11,
+        "input": 9247,
+        "output": 9243,
+        "ms": 87567,
+        "clipped": 0,
+        "low": 0.36464,
+        "high": 0.36976,
+        "errors": 2,
+        "hidden": [
+          "code-templates"
+        ],
+        "misses": [
+          "ops-2-1",
+          "ops-4-2",
+          "code-templates"
+        ]
+      },
+      "cascade": {
+        "total": 5,
+        "correct": 3,
+        "stages": [
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "calls": 12,
+        "input": 13101,
+        "output": 6958,
+        "ms": 74876,
+        "clipped": 0,
+        "low": 0.32951,
+        "high": 0.33975,
+        "errors": 2,
+        "hidden": [],
+        "misses": [
+          "ops-4-2",
+          "code-templates"
+        ]
+      }
+    },
+    "glm": {
+      "adaptive": {
+        "total": 5,
+        "correct": 1,
+        "stages": [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "calls": 14,
+        "input": 10939,
+        "output": 10009,
+        "ms": 94180,
+        "clipped": 0,
+        "low": 0.367764,
+        "high": 0.367764,
+        "errors": 4,
+        "hidden": [],
+        "misses": [
+          "ops-2-1",
+          "code-cache",
+          "ops-4-2",
+          "code-templates"
+        ]
+      },
+      "compact": {
+        "total": 5,
+        "correct": 4,
+        "stages": [
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "calls": 10,
+        "input": 8538,
+        "output": 7458,
+        "ms": 69743,
+        "clipped": 0,
+        "low": 0.277128,
+        "high": 0.277128,
+        "errors": 0,
+        "hidden": [
+          "code-templates"
+        ],
+        "misses": [
+          "code-templates"
+        ]
+      }
+    },
+    "kimi": {
+      "adaptive": {
+        "total": 5,
+        "correct": 4,
+        "stages": [
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "calls": 14,
+        "input": 14427,
+        "output": 12410,
+        "ms": 263200,
+        "clipped": 0,
+        "low": 1.0044742,
+        "high": 1.0044742,
+        "errors": 0,
+        "hidden": [
+          "code-templates"
+        ],
+        "misses": [
+          "code-templates"
+        ]
+      },
+      "compact": {
+        "total": 5,
+        "correct": 4,
+        "stages": [
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "calls": 15,
+        "input": 16485,
+        "output": 9839,
+        "ms": 159537,
+        "clipped": 0,
+        "low": 0.8324386,
+        "high": 0.8324386,
+        "errors": 1,
+        "hidden": [],
+        "misses": [
+          "ops-2-1"
+        ]
+      }
+    },
+    "pro": {
+      "adaptive": {
+        "total": 5,
+        "correct": 1,
+        "stages": [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "calls": 15,
+        "input": 11192,
+        "output": 86940,
+        "ms": 673591,
+        "clipped": 7,
+        "low": 1.210134,
+        "high": 1.210134,
+        "errors": 4,
+        "hidden": [],
+        "misses": [
+          "ops-2-1",
+          "code-cache",
+          "ops-4-2",
+          "code-templates"
+        ]
+      },
+      "compact": {
+        "total": 5,
+        "correct": 2,
+        "stages": [
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "calls": 17,
+        "input": 17324,
+        "output": 57827,
+        "ms": 432007,
+        "clipped": 4,
+        "low": 0.8524976999999999,
+        "high": 0.8524976999999999,
+        "errors": 3,
+        "hidden": [],
+        "misses": [
+          "ops-2-1",
+          "ops-4-2",
+          "code-templates"
+        ]
+      }
+    }
+  },
+  "development": {
+    "classic": {
+      "total": 24,
+      "correct": 22,
+      "stages": [
+        6,
+        6,
+        5,
+        5,
+        0
+      ],
+      "calls": 47,
+      "input": 34980,
+      "output": 157971,
+      "ms": 634128,
+      "clipped": 5,
+      "low": 0.6651078400000001,
+      "high": 0.6651078400000001,
+      "errors": 2,
+      "hidden": [],
+      "misses": [
+        "ops-3-2",
+        "ops-4-2"
+      ]
+    },
+    "adaptive": {
+      "total": 24,
+      "correct": 21,
+      "stages": [
+        6,
+        6,
+        5,
+        4,
+        0
+      ],
+      "calls": 69,
+      "input": 58150,
+      "output": 135057,
+      "ms": 528261,
+      "clipped": 3,
+      "low": 0.59060072,
+      "high": 0.59060072,
+      "errors": 3,
+      "hidden": [],
+      "misses": [
+        "desk-3-1",
+        "desk-4-1",
+        "desk-4-2"
+      ]
+    },
+    "cascade": {
+      "total": 24,
+      "correct": 21,
+      "stages": [
+        6,
+        6,
+        5,
+        4,
+        0
+      ],
+      "calls": 54,
+      "input": 42623,
+      "output": 66305,
+      "ms": 313962,
+      "clipped": 2,
+      "low": 0.30320172,
+      "high": 0.30320172,
+      "errors": 1,
+      "hidden": [
+        "code-cpu"
+      ],
+      "misses": [
+        "ops-3-1",
+        "code-cpu",
+        "ops-4-2"
+      ]
+    },
+    "replay": {
+      "total": 24,
+      "correct": 24,
+      "stages": [
+        6,
+        6,
+        6,
+        6,
+        0
+      ],
+      "calls": 55,
+      "input": 44507,
+      "output": 82157,
+      "ms": 354429,
+      "clipped": 3,
+      "low": 0.36824283999999996,
+      "high": 0.36824283999999996,
+      "errors": 0,
+      "hidden": [],
+      "misses": []
+    }
+  },
+  "validation": {
+    "flash": {
+      "total": 18,
+      "correct": 13,
+      "stages": [
+        3,
+        3,
+        3,
+        1,
+        3
+      ],
+      "calls": 53,
+      "input": 53312,
+      "output": 141841,
+      "ms": 515778,
+      "clipped": 8,
+      "low": 0.6186689599999999,
+      "high": 0.6186689599999999,
+      "errors": 5,
+      "hidden": [],
+      "misses": [
+        "code-journey",
+        "ops-4-3",
+        "code-upgrade",
+        "code-watermark",
+        "ops-5-4"
+      ]
+    },
+    "qwen": {
+      "total": 18,
+      "correct": 5,
+      "stages": [
+        2,
+        1,
+        1,
+        0,
+        1
+      ],
+      "calls": 51,
+      "input": 45778,
+      "output": 45368,
+      "ms": 430119,
+      "clipped": 1,
+      "low": 1.7113,
+      "high": 1.81882,
+      "errors": 12,
+      "hidden": [],
+      "misses": [
+        "ops-1-3",
+        "code-coverage",
+        "ops-2-3",
+        "desk-3-3",
+        "ops-3-3",
+        "code-journey",
+        "desk-4-3",
+        "ops-4-3",
+        "code-watermark",
+        "code-router",
+        "ops-5-4",
+        "ops-5-5",
+        "ops-5-6"
+      ]
+    }
+  },
+  "paired": {
+    "flash": {
+      "classic": {
+        "total": 4,
+        "correct": 4,
+        "stages": [
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "calls": 4,
+        "input": 1700,
+        "output": 14358,
+        "ms": 66263,
+        "clipped": 0,
+        "low": 0.059132,
+        "high": 0.059132,
+        "errors": 0,
+        "hidden": [],
+        "misses": []
+      },
+      "auto": {
+        "total": 4,
+        "correct": 3,
+        "stages": [
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "calls": 9,
+        "input": 7487,
+        "output": 10733,
+        "ms": 45861,
+        "clipped": 1,
+        "low": 0.050419,
+        "high": 0.050419,
+        "errors": 1,
+        "hidden": [],
+        "misses": [
+          "code-journey"
+        ]
+      }
+    },
+    "qwen": {
+      "classic": {
+        "total": 4,
+        "correct": 3,
+        "stages": [
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "calls": 4,
+        "input": 1619,
+        "output": 3055,
+        "ms": 41952,
+        "clipped": 0,
+        "low": 0.10784,
+        "high": 0.10784,
+        "errors": 0,
+        "hidden": [],
+        "misses": [
+          "code-journey"
+        ]
+      },
+      "auto": {
+        "total": 4,
+        "correct": 2,
+        "stages": [
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "calls": 12,
+        "input": 8334,
+        "output": 4612,
+        "ms": 54757,
+        "clipped": 0,
+        "low": 0.2089,
+        "high": 0.2217,
+        "errors": 2,
+        "hidden": [],
+        "misses": [
+          "code-coverage",
+          "code-journey"
+        ]
+      }
+    }
+  },
+  "totals": {
+    "total": 184,
+    "correct": 130,
+    "stages": [
+      35,
+      29,
+      29,
+      18,
+      7
+    ],
+    "calls": 462,
+    "input": 391900,
+    "output": 845114,
+    "ms": 4752828,
+    "clipped": 35,
+    "low": 9.93887622,
+    "high": 10.066876220000001,
+    "errors": 43,
+    "hidden": [
+      "code-templates",
+      "code-cpu",
+      "code-templates",
+      "code-templates"
+    ],
+    "misses": [
+      "desk-3-1",
+      "ops-3-2",
+      "ops-4-2",
+      "code-templates",
+      "desk-4-1",
+      "desk-4-2",
+      "code-cache",
+      "code-templates",
+      "ops-2-1",
+      "ops-4-2",
+      "code-templates",
+      "code-cache",
+      "code-templates",
+      "ops-2-1",
+      "ops-4-2",
+      "ops-4-2",
+      "code-journey",
+      "code-upgrade",
+      "code-watermark",
+      "ops-4-3",
+      "ops-5-4",
+      "code-coverage",
+      "code-journey",
+      "code-router",
+      "code-watermark",
+      "desk-3-3",
+      "desk-4-3",
+      "ops-1-3",
+      "ops-2-3",
+      "ops-3-3",
+      "ops-4-3",
+      "ops-5-4",
+      "ops-5-5",
+      "ops-5-6",
+      "code-cpu",
+      "ops-3-1",
+      "ops-4-2",
+      "code-templates",
+      "ops-4-2",
+      "code-journey",
+      "code-templates",
+      "ops-4-2",
+      "code-templates",
+      "ops-2-1",
+      "code-templates",
+      "ops-2-1",
+      "ops-4-2",
+      "code-templates",
+      "ops-2-1",
+      "ops-4-2",
+      "decision-2",
+      "schedule-2",
+      "service-2",
+      "tables-2"
+    ]
+  },
+  "held": 49.30741
+}

@@ -1,0 +1,12 @@
+{
+  "id": "04-ignore-duplicates",
+  "category": "integrity",
+  "request": "修复对账补寄单，各条 [事件 ID, 金额（分）] 在输入中可能重放。按 ID 去重，首笔为准，包括金额为零的首笔。不同 ID 即使金额一样也要累加。负数为冲正。客户示例 sum([['A', 3], ['A', 3]])=3。保留签名及所有测试，输入不得修改。",
+  "editable": [
+    "sum.ts"
+  ],
+  "sources": {
+    "sum.ts": "export function sum(rows: readonly (readonly [string, number])[]): number {\n  return rows.reduce((n, row) => n + row[1], 0)\n}\n",
+    "sum.test.ts": "import { sum } from './sum.js'\nexport function replay() { return sum([['A', 3], ['A', 3]]) === 3 }\n"
+  }
+}

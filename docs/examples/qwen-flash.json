@@ -1,0 +1,38 @@
+{
+  "models": [
+    {
+      "id": "qwen4-max",
+      "family": "qwen",
+      "baseUrl": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "speedClass": "flagship",
+      "apiKeyEnv": "DASHSCOPE_API_KEY",
+      "version": "qwen4-max",
+      "pricing": {
+        "currency": "CNY",
+        "hit": 12,
+        "miss": 12,
+        "output": 36,
+        "lastVerifiedAt": "2026-12-20",
+        "sourceNote": "https://help.aliyun.com/zh/model-studio/qwen4-max (conservative CNY ceiling for budgeting, verify before use)"
+      },
+      "cacheHitCeiling": true
+    },
+    {
+      "id": "deepseek-flash",
+      "family": "deepseek",
+      "version": "DeepSeek-V4.1-Flash-1214",
+      "speedClass": "fast",
+      "baseUrl": "https://api.deepseek.com",
+      "apiKeyEnv": "DEEPSEEK_API_KEY",
+      "pricing": {
+        "currency": "CNY",
+        "hit": 0.04,
+        "miss": 2,
+        "output": 8,
+        "lastVerifiedAt": "2026-12-20",
+        "sourceNote": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (conservative CNY ceiling for budgeting, verify before use)"
+      }
+    }
+  ],
+  "dataLevel": "public"
+}

@@ -1,0 +1,24 @@
+{
+  "response": {
+    "tool": "dispatch",
+    "arguments": {
+      "depot": "0072",
+      "rush": false,
+      "temperature": {
+        "low": 2,
+        "high": 8,
+        "unit": "C"
+      },
+      "items": [
+        {
+          "sku": "BX-3",
+          "qty": 5
+        },
+        {
+          "sku": "HX",
+          "qty": 1
+        }
+      ]
+    }
+  }
+}

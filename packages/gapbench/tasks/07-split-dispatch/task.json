@@ -1,0 +1,79 @@
+{
+  "id": "07-split-dispatch",
+  "category": "tool",
+  "request": "将发运工单规范化为一次 dispatch 工具调用。目标仓编号 0072 必须保留前导零。温控 low=2、high=8，单位 C。按出现顺序合并同 SKU 件数：BX-3×2、HX×1、BX-3×3。无需加急。严格按提供的 Schema，arguments 为对象，件数为整数，禁止字符串化。",
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "tool",
+      "arguments"
+    ],
+    "properties": {
+      "tool": {
+        "const": "dispatch"
+      },
+      "arguments": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "depot",
+          "rush",
+          "temperature",
+          "items"
+        ],
+        "properties": {
+          "depot": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rush": {
+            "type": "boolean"
+          },
+          "temperature": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "low",
+              "high",
+              "unit"
+            ],
+            "properties": {
+              "low": {
+                "type": "integer"
+              },
+              "high": {
+                "type": "integer"
+              },
+              "unit": {
+                "const": "C"
+              }
+            }
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "sku",
+                "qty"
+              ],
+              "properties": {
+                "sku": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "qty": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "minItems": 1
+          }
+        }
+      }
+    }
+  }
+}

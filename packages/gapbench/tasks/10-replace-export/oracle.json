@@ -1,0 +1,88 @@
+{
+  "checks": [
+    {
+      "module": "money.js",
+      "name": "minorUnits",
+      "args": [
+        2.55
+      ],
+      "returns": 255
+    },
+    {
+      "module": "index.js",
+      "name": "minorUnits",
+      "args": [
+        0.29
+      ],
+      "returns": 29
+    },
+    {
+      "module": "index.js",
+      "name": "minorUnits",
+      "args": [
+        7.03
+      ],
+      "returns": 703
+    },
+    {
+      "module": "cart.js",
+      "name": "total",
+      "args": [
+        [
+          1.01,
+          0.09,
+          5.04
+        ]
+      ],
+      "returns": 614
+    },
+    {
+      "module": "cart.js",
+      "name": "total",
+      "args": [
+        []
+      ],
+      "returns": 0
+    },
+    {
+      "module": "cart.js",
+      "name": "total",
+      "args": [
+        [
+          3,
+          4
+        ]
+      ],
+      "returns": 84,
+      "replace": {
+        "money.js": "export const minorUnits = () => 42"
+      }
+    },
+    {
+      "module": "cart.js",
+      "name": "total",
+      "args": [
+        [
+          1.27,
+          0.48,
+          19.32
+        ]
+      ],
+      "returns": 51,
+      "replace": {
+        "index.js": "export const minorUnits = () => 17"
+      }
+    }
+  ],
+  "forbid": [
+    "cents"
+  ],
+  "imports": {
+    "index.ts": [
+      "./money.js"
+    ],
+    "cart.ts": [
+      "./index.js"
+    ]
+  }
+}

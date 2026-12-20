@@ -1,0 +1,16 @@
+{
+  "good": {
+    "files": {
+      "bus.ts": "export type Envelope = { topic: string, body: string, urgent: boolean }\nexport function send({topic, body, urgent}: Envelope): string {\n  return (urgent ? '!' : '.') + topic + ':' + body\n}\n",
+      "alert.ts": "import { send } from './bus.js'\nexport function alert(body: string) { return send({ topic: 'alarm', body, urgent: true }) }\n",
+      "digest.ts": "import { send } from './bus.js'\nexport function digest(rows: string[]) { return send({ topic: 'daily', body: rows.join('|'), urgent: false }) }\n"
+    }
+  },
+  "bad": {
+    "files": {
+      "bus.ts": "export interface Envelope {topic: string, body: string, urgent: boolean}\nexport function send({ topic, body, urgent }: Envelope) { return (urgent ? '!' : '.') + topic + ':' + body }\n",
+      "alert.ts": "import { send } from './bus.js'\nexport function alert(body: string) { return send({topic:'alarm',body,urgent:true}) }\n",
+      "digest.ts": "import { send } from './bus.js'\nexport function digest(rows: string[]) { return send('daily', rows.join('|'), false) }\n"
+    }
+  }
+}

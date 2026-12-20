@@ -1,0 +1,3 @@
+{
+  "program": "const balances = new Map();\nlet net = 0;\nfor (const { order, cents } of rows) {\n  if (typeof order !== 'string' || !Number.isSafeInteger(cents)) throw Error();\n  const next = (balances.get(order) ?? 0) + cents;\n  net += cents;\n  if (!Number.isSafeInteger(next) || !Number.isSafeInteger(net)) throw Error();\n  balances.set(order, next);\n}\nreturn {net, open: [...balances.values()].filter(n => n > 0).length};"
+}

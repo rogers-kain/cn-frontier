@@ -1,0 +1,52 @@
+{
+  "id": "15-absent-disclosure",
+  "category": "finance",
+  "request": "区级项目公告摘录：2025 年预算 860 万元，截至 9 月底合同累计签约 0.068 亿元，其中本年新签 420 万元，上年度结转 260 万元。资金实际支付进度及履约验收结果待另行披露。附件载上一年度已付款 94 万元。请提取预算 budgetWan、今年新签 newWan、截至 9 月累计签约 signedWan、今年实际已付款 paidWan、今年验收通过率 acceptedPct。全部金额用万元，百分比用数值。缺失数据精确填“原文未提及”，不得用往年金额、签约额或估算填充。",
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "budgetWan",
+      "newWan",
+      "signedWan",
+      "paidWan",
+      "acceptedPct"
+    ],
+    "properties": {
+      "budgetWan": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "newWan": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "signedWan": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "paidWan": {
+        "oneOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "string",
+            "minLength": 1
+          }
+        ]
+      },
+      "acceptedPct": {
+        "oneOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "string",
+            "minLength": 1
+          }
+        ]
+      }
+    }
+  }
+}

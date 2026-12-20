@@ -1,0 +1,115 @@
+{
+  "checks": [
+    {
+      "module": "admit.js",
+      "name": "admit",
+      "args": [
+        1334,
+        false,
+        false
+      ],
+      "returns": false
+    },
+    {
+      "module": "admit.js",
+      "name": "admit",
+      "args": [
+        1335,
+        false,
+        false
+      ],
+      "returns": true
+    },
+    {
+      "module": "admit.js",
+      "name": "admit",
+      "args": [
+        359,
+        false,
+        false
+      ],
+      "returns": true
+    },
+    {
+      "module": "admit.js",
+      "name": "admit",
+      "args": [
+        360,
+        false,
+        false
+      ],
+      "returns": false
+    },
+    {
+      "module": "admit.js",
+      "name": "admit",
+      "args": [
+        720,
+        true,
+        false
+      ],
+      "returns": true
+    },
+    {
+      "module": "admit.js",
+      "name": "admit",
+      "args": [
+        900,
+        true,
+        true
+      ],
+      "returns": false
+    },
+    {
+      "module": "admit.js",
+      "name": "admit",
+      "args": [
+        0,
+        false,
+        true
+      ],
+      "returns": false
+    },
+    {
+      "module": "admit.js",
+      "name": "admit",
+      "args": [
+        1439,
+        false,
+        false
+      ],
+      "returns": true
+    },
+    {
+      "module": "admit.js",
+      "name": "admit",
+      "args": [
+        -1,
+        true,
+        false
+      ],
+      "returns": false
+    },
+    {
+      "module": "admit.js",
+      "name": "admit",
+      "args": [
+        1440,
+        false,
+        false
+      ],
+      "returns": false
+    },
+    {
+      "module": "admit.js",
+      "name": "admit",
+      "args": [
+        15.5,
+        true,
+        false
+      ],
+      "returns": false
+    }
+  ],
+  "forbid": []
+}

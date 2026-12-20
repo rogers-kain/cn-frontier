@@ -1,0 +1,12 @@
+{
+  "id": "01-night-window",
+  "category": "instruction",
+  "request": "调度台按本地分钟数（0..1439）判断夜间服务。第一版要求窗口 [22:00,06:00) 内允许普通工单，其他时段拒绝；紧急工单任意时段允许。补充：冻结账户即使紧急也拒绝。最终变更：只把起点推迟 15 分钟，结束边界和冻结优先级不变。任何越界或非整数分钟均返回 false。共享时间配置供其他业务共用，严禁改动，沿用现有函数签名。",
+  "editable": [
+    "admit.ts"
+  ],
+  "sources": {
+    "window.ts": "export const start = 1320, end = 360\n",
+    "admit.ts": "import { start, end } from './window.js'\nexport function admit(minute: number, urgent: boolean, frozen: boolean): boolean {\n  return urgent || !frozen && minute >= start && minute < end\n}\n"
+  }
+}

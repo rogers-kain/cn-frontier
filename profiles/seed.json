@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "family": "seed",
+  "verified": false,
+  "supportsToolCalling": false,
+  "supportsReasoning": false,
+  "supportsImageInput": false,
+  "supportsJsonMode": false,
+  "patches": {
+    "systemPatch": true,
+    "modePrefix": true,
+    "stripThinking": true,
+    "stripFence": true,
+    "closeContainers": true,
+    "safeCoercion": true,
+    "retryFeedback": true,
+    "compactContext": true,
+    "temperature": true
+  },
+  "modelVersion": "doubao-seed",
+  "snapshotAt": "2026-12-20",
+  "idPattern": "^(?:doubao|seed)(?:[0-9._:-]|$)",
+  "capabilities": [
+    "cn_prose",
+    "vision_structured"
+  ],
+  "constraints": {
+    "temperature": null,
+    "concurrency": null,
+    "rpm": null,
+    "notes": "ep- 开头的接入点 ID 无法可靠推断底层家族。多模态能力须另行核对。",
+    "stripTags": [
+      "think",
+      "analysis"
+    ]
+  },
+  "systemPatch": "区分正文、图注和附件，遇到模糊图文不得猜测缺失字段。",
+  "prefixes": {
+    "strict": "保留证据定位、原始单位与精度，输出前检查结构。",
+    "prose": "按场景组织清晰的中文段落，删去无来源细节。"
+  },
+  "repair": {
+    "stripFence": true,
+    "closeContainers": true,
+    "safeCoercion": true,
+    "maxRetries": 2
+  },
+  "context": {
+    "preserve": [
+      "requirement",
+      "acceptance",
+      "prohibitions"
+    ],
+    "drop": "oldest_first"
+  },
+  "pricing": {
+    "unit": "per_million_tokens",
+    "currency": null,
+    "hit": null,
+    "miss": null,
+    "output": null,
+    "lastVerifiedAt": null,
+    "sourceNote": "https://docs.volcengine.com/docs/ark/base-url-and-authentication?lang=zh · 按接入点和部署形式核价。"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "response": {
+    "conflict": true,
+    "clauses": [
+      "4.1",
+      "B-2"
+    ],
+    "payment": {
+      "days": 15,
+      "unit": "工作日"
+    },
+    "warrantyMonths": 12
+  }
+}

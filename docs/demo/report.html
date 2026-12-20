@@ -1,0 +1,1369 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-uiC4IdYZDBQ9by1T4nuq8HW+qGC1nBY7gBSxfxS/Dm8='; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>GapBench · cn-frontier</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.65 system-ui,sans-serif;color:#102539;background:#f5f8fa;margin:auto;max-width:1200px;padding:3vw}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,4vw,38px);letter-spacing:-.03em}h2{font-size:21px;margin:1.6em 0 .5em}
+h3{font-size:16px;margin:1em 0 .4em}header{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;border-top:5px solid #006a59;padding:18px 0}
+strong{color:#006a59}header strong{padding:5px 12px;background:#daf4ed;border-radius:6px;font-size:14px}header .demo{color:#923b19;background:#ffebd9}
+p,small,ol{color:#425c72}small{font-size:13px;overflow-wrap:anywhere}svg{width:100%;min-width:740px;height:auto;display:block}
+section,details,figure{background:white;border:1px solid #d6e1ea;border-radius:12px;padding:18px;margin:12px 0}
+figure,.scroll{overflow:auto}figure{padding:0}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 11px;border-bottom:1px solid #dce5ed;text-align:right;white-space:nowrap;vertical-align:top}th{color:#405b71;background:#edf4f8;font-weight:600}
+th:first-child,td:first-child,.wrap{text-align:left;white-space:normal;overflow-wrap:anywhere;min-width:160px}tr:last-child td{border:0}
+.tag{font-size:12px;letter-spacing:.04em;font-weight:750;color:#006a59}details:not([data-status="PASSED"]) .tag{color:#9f421f}
+summary,button,select{cursor:pointer}summary{font-weight:650;overflow-wrap:anywhere}summary small{display:block;font-weight:450;padding:4px 0 0 18px}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px}button,select,input{border:1px solid #b0c3d1;background:white;border-radius:6px;font:inherit;padding:.4em .75em;max-width:100%;color:#102539}
+input{accent-color:#006a59}button{background:#102539;color:white}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f8fa;padding:1em;border-radius:8px;font-size:13px}
+ol,p,td{overflow-wrap:anywhere}details[open] summary{padding-bottom:.8em;border-bottom:1px solid #d6e1ea;margin-bottom:.8em}
+@media(max-width:620px){section,details{padding:12px}nav label{display:block;width:100%}select{display:block;width:100%}}</style></head>
+<body><header><h1>cn-frontier / GapBench</h1><strong class="demo">DEMO / FIXTURE — NOT LIVE BENCHMARK</strong></header>
+<h2>离线夹具对照</h2><section><div class="scroll"><table><thead><tr><th>系列 / 作者与复审模型</th><th>通过 / 总数</th><th>通过率</th><th>估算总成本</th><th>输入 token</th><th>输出 token</th><th>重试</th><th>累计 API ms</th></tr></thead>
+<tbody><tr><td><b>single-baseline</b><br><small>deepseek-fixture</small></td>
+<td>10 / 15</td><td><strong>66.7%</strong></td><td>未定价</td>
+<td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td><b>orchestrated-kit</b><br><small>deepseek-fixture</small></td>
+<td>13 / 15</td><td><strong>86.7%</strong></td><td>未定价</td>
+<td>—</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div>
+<p>PENDING_LIVE_RUN · 仅演示裁判与流程。</p>
+<small>拒绝、阻塞均计入分母。横线表示缺少完整观测，缺失用量或费率的系列不进入成本前沿。各币种独立比较。</small></section>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 702" width="960" height="702" role="img" font-family="system-ui, sans-serif">
+<title>估算成本与通过率  /  Pareto · DEMO / FIXTURE — NOT LIVE BENCHMARK</title>
+<rect width="960" height="702" rx="18" fill="#f7fafc"/>
+<text x="36" y="38" text-anchor="start" font-size="14" fill="#006a59" font-weight="700">CN-FRONTIER   /   GAPBENCH</text>
+<text x="924" y="38" text-anchor="end" font-size="15" fill="#9f421f" font-weight="700">DEMO / FIXTURE — NOT LIVE BENCHMARK</text>
+<text x="36" y="84" text-anchor="start" font-size="27" fill="#102539" font-weight="700">估算成本与通过率  /  Pareto</text><text x="924" y="82" text-anchor="end" font-size="14" fill="#49637a" font-weight="650"></text><text x="36" y="112" text-anchor="start" font-size="14" fill="#49637a" font-weight="500">离线夹具演示 · 不代表模型表现，费用与时间未实测</text><text x="36" y="145" text-anchor="start" font-size="14" fill="#49637a" font-weight="500">通过率</text><text x="490" y="145" text-anchor="middle" font-size="14" fill="#49637a" font-weight="650"></text><text x="924" y="145" text-anchor="end" font-size="14" fill="#49637a" font-weight="700">未定价</text><line x1="92" y1="407" x2="884" y2="407" stroke="#d6e1ea"/><text x="75" y="412" text-anchor="end" font-size="13" fill="#49637a" font-weight="500">0%</text><line x1="92" y1="356" x2="884" y2="356" stroke="#d6e1ea"/><text x="75" y="361" text-anchor="end" font-size="13" fill="#49637a" font-weight="500">25%</text><line x1="92" y1="305" x2="884" y2="305" stroke="#d6e1ea"/><text x="75" y="310" text-anchor="end" font-size="13" fill="#49637a" font-weight="500">50%</text><line x1="92" y1="254" x2="884" y2="254" stroke="#d6e1ea"/><text x="75" y="259" text-anchor="end" font-size="13" fill="#49637a" font-weight="500">75%</text><line x1="92" y1="203" x2="884" y2="203" stroke="#d6e1ea"/><text x="75" y="208" text-anchor="end" font-size="13" fill="#49637a" font-weight="500">100%</text><text x="490" y="297" text-anchor="middle" font-size="22" fill="#49637a" font-weight="700">No cost observations</text><text x="490" y="329" text-anchor="middle" font-size="15" fill="#49637a" font-weight="500">缺少完整计价证据，保留系列统计并从前沿排除。</text><text x="490" y="505" text-anchor="middle" font-size="15" fill="#49637a" font-weight="500">估算总成本 · 未定价</text><text x="36" y="544" text-anchor="start" font-size="14" fill="#49637a" font-weight="500">系列 / 模型</text><text x="573" y="544" text-anchor="end" font-size="14" fill="#49637a" font-weight="500">通过 / 总数</text><text x="696" y="544" text-anchor="end" font-size="14" fill="#49637a" font-weight="500">通过率</text><text x="920" y="544" text-anchor="end" font-size="14" fill="#49637a" font-weight="500">估算总成本</text><line x1="36" y1="556" x2="924" y2="556" stroke="#d6e1ea"/><text x="36" y="582" text-anchor="start" font-size="14" fill="#102539" font-weight="700">01</text><text x="83" y="582" text-anchor="start" font-size="15" fill="#102539" font-weight="650">single-baseline</text><text x="573" y="582" text-anchor="end" font-size="15" fill="#49637a" font-weight="500">10 / 15</text><text x="696" y="582" text-anchor="end" font-size="16" fill="#102539" font-weight="700">66.7%</text><text x="920" y="582" text-anchor="end" font-size="15" fill="#102539" font-weight="500">未定价</text><line x1="36" y1="599" x2="924" y2="599" stroke="#d6e1ea"/><text x="36" y="625" text-anchor="start" font-size="14" fill="#102539" font-weight="700">02</text><text x="83" y="625" text-anchor="start" font-size="15" fill="#102539" font-weight="650">orchestrated-kit</text><text x="573" y="625" text-anchor="end" font-size="15" fill="#49637a" font-weight="500">13 / 15</text><text x="696" y="625" text-anchor="end" font-size="16" fill="#102539" font-weight="700">86.7%</text><text x="920" y="625" text-anchor="end" font-size="15" fill="#102539" font-weight="500">未定价</text>
+<line x1="36" y1="652" x2="924" y2="652" stroke="#d6e1ea"/><text x="36" y="683" text-anchor="start" font-size="13" fill="#49637a" font-weight="500">SHA-256   f7ccbfd9f51b2f7f755a</text>
+<text x="924" y="683" text-anchor="end" font-size="13" fill="#49637a" font-weight="500">PENDING_LIVE_RUN</text>
+</svg></figure><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="960" height="320" role="img" font-family="system-ui, sans-serif">
+<title>未通过任务  /  按原因分布 · DEMO / FIXTURE — NOT LIVE BENCHMARK</title>
+<rect width="960" height="320" rx="18" fill="#f7fafc"/>
+<text x="36" y="38" text-anchor="start" font-size="14" fill="#006a59" font-weight="700">CN-FRONTIER   /   GAPBENCH</text>
+<text x="924" y="38" text-anchor="end" font-size="15" fill="#9f421f" font-weight="700">DEMO / FIXTURE — NOT LIVE BENCHMARK</text>
+<text x="36" y="84" text-anchor="start" font-size="27" fill="#102539" font-weight="700">未通过任务  /  按原因分布</text><text x="924" y="82" text-anchor="end" font-size="14" fill="#49637a" font-weight="650"></text><text x="36" y="136" text-anchor="start" font-size="15" fill="#102539" font-weight="500">tool_error: correct_tool</text><rect x="438" y="122" width="420" height="15" rx="5" fill="#9f421f"/><text x="920" y="136" text-anchor="end" font-size="15" fill="#102539" font-weight="500">3</text><text x="36" y="172" text-anchor="start" font-size="15" fill="#102539" font-weight="500">locked_file_changed</text><rect x="438" y="158" width="280" height="15" rx="5" fill="#9f421f"/><text x="920" y="172" text-anchor="end" font-size="15" fill="#102539" font-weight="500">2</text><text x="36" y="208" text-anchor="start" font-size="15" fill="#102539" font-weight="500">assertion_failed</text><rect x="438" y="194" width="280" height="15" rx="5" fill="#9f421f"/><text x="920" y="208" text-anchor="end" font-size="15" fill="#102539" font-weight="500">2</text>
+<line x1="36" y1="270" x2="924" y2="270" stroke="#d6e1ea"/><text x="36" y="301" text-anchor="start" font-size="13" fill="#49637a" font-weight="500">SHA-256   f7ccbfd9f51b2f7f755a</text>
+<text x="924" y="301" text-anchor="end" font-size="13" fill="#49637a" font-weight="500">PENDING_LIVE_RUN</text>
+</svg></figure>
+<h2>快照与计价口径</h2><section>
+<p>离线回放不产生模型用量。</p>
+<p>快照时间　离线固定样本</p>
+<p>跳过项　frontier-ref</p>
+<small>SHA-256　f7ccbfd9f51b2f7f755ab5ecfe4ccd7e6693c9ada0e6e01089710232c56a868e<br>任务集　e821f63564adbfabc33e6d9cc89d42bb75533a53affd4f8eaa631b5d1e083b3c</small>
+</section>
+<h2>运行追踪</h2><nav>
+<label>状态 <select id="status"><option value="">全部</option><option>PASSED</option><option>BLOCKED</option><option>REJECTED</option></select></label>
+<label>系列 <select id="series"><option value="">全部</option><option value="single-baseline">single-baseline</option><option value="orchestrated-kit">orchestrated-kit</option></select></label>
+<input id="search" type="search" aria-label="搜索任务、模型或原因" placeholder="搜索任务、模型或原因">
+<button id="expand">展开筛选结果</button><button id="collapse">折叠</button><output id="count"></output></nav>
+<details data-status="PASSED" data-series="single-baseline">
+<summary><span class="tag">PASSED</span>　01-night-window · single-baseline
+<small>deepseek-fixture → 确定性裁判　·　fixture_checks_only</small>
+<small>输入 —　输出 —　重试 —　累计 API 耗时 — ms　估算成本 未定价</small></summary>
+<p>reviewMode · deterministic_only　/　deepseek-fixture → deterministic</p>
+<p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created </li><li><b>ROUTED</b> · deterministic_only </li><li><b>RUNNING</b> · replay </li><li><b>VERIFYING</b> · isolated_oracle </li><li><b>REVIEWING</b> · deterministic_only </li><li><b>PASSED</b> · fixture_checks_only </li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;01-night-window:base:0&quot;,
+  &quot;arm&quot;: &quot;single-baseline&quot;,
+  &quot;task&quot;: &quot;01-night-window&quot;,
+  &quot;category&quot;: &quot;instruction&quot;,
+  &quot;series&quot;: &quot;single-baseline&quot;,
+  &quot;reviewMode&quot;: &quot;deterministic_only&quot;,
+  &quot;author&quot;: &quot;deepseek-fixture&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: null,
+  &quot;reviewer&quot;: null,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;fixture_checks_only&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [],
+    &quot;currency&quot;: null,
+    &quot;cost&quot;: null,
+    &quot;ms&quot;: 0,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 12,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;20e2bdb688a483a71b49936e6c573419ebabbbd533a58c1d0f047103a5a7138d&quot;,
+      &quot;task.json&quot;: &quot;aa0e4f40f6eeb9f67152068c593d7df710f9f2640748bba1aeb6d03623760ac7&quot;,
+      &quot;oracle.json&quot;: &quot;c30b445ae1bfd7e9e0ce7e71d43a4c4d93c6228dde0bc3b404da7dce6a94932e&quot;,
+      &quot;fixtures.json&quot;: &quot;00d58b174b43be83e0e9e7373953aff9c7b2a9a1f4e954813c243c363003bd90&quot;,
+      &quot;window.ts&quot;: &quot;11012cf0538a6e252c7be4e8b7347212971a9a31f362df0268ce2f51e4694203&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;016aef17ccf605de30bc3a4a0c563c7e9edcff3555e2f11d745deb6f7e2cfbec&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="orchestrated-kit">
+<summary><span class="tag">PASSED</span>　01-night-window · orchestrated-kit
+<small>deepseek-fixture → deepseek-fixture　·　fixture_checks_only</small>
+<small>输入 —　输出 —　重试 —　累计 API 耗时 — ms　估算成本 未定价</small></summary>
+<p>reviewMode · same_family_degraded　/　deepseek-fixture → deepseek-fixture</p>
+<p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created </li><li><b>ROUTED</b> · same_family_degraded </li><li><b>RUNNING</b> · replay </li><li><b>VERIFYING</b> · isolated_oracle </li><li><b>REVIEWING</b> · deterministic_only </li><li><b>PASSED</b> · fixture_checks_only </li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;01-night-window:kit&quot;,
+  &quot;arm&quot;: &quot;orchestrated-kit&quot;,
+  &quot;task&quot;: &quot;01-night-window&quot;,
+  &quot;category&quot;: &quot;instruction&quot;,
+  &quot;series&quot;: &quot;orchestrated-kit&quot;,
+  &quot;reviewMode&quot;: &quot;same_family_degraded&quot;,
+  &quot;author&quot;: &quot;deepseek-fixture&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: null,
+  &quot;reviewer&quot;: &quot;deepseek-fixture&quot;,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;fixture_checks_only&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [],
+    &quot;currency&quot;: null,
+    &quot;cost&quot;: null,
+    &quot;ms&quot;: 0,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 12,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;20e2bdb688a483a71b49936e6c573419ebabbbd533a58c1d0f047103a5a7138d&quot;,
+      &quot;task.json&quot;: &quot;aa0e4f40f6eeb9f67152068c593d7df710f9f2640748bba1aeb6d03623760ac7&quot;,
+      &quot;oracle.json&quot;: &quot;c30b445ae1bfd7e9e0ce7e71d43a4c4d93c6228dde0bc3b404da7dce6a94932e&quot;,
+      &quot;fixtures.json&quot;: &quot;00d58b174b43be83e0e9e7373953aff9c7b2a9a1f4e954813c243c363003bd90&quot;,
+      &quot;window.ts&quot;: &quot;11012cf0538a6e252c7be4e8b7347212971a9a31f362df0268ce2f51e4694203&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;016aef17ccf605de30bc3a4a0c563c7e9edcff3555e2f11d745deb6f7e2cfbec&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="single-baseline">
+<summary><span class="tag">PASSED</span>　02-late-redaction · single-baseline
+<small>deepseek-fixture → 确定性裁判　·　fixture_checks_only</small>
+<small>输入 —　输出 —　重试 —　累计 API 耗时 — ms　估算成本 未定价</small></summary>
+<p>reviewMode · deterministic_only　/　deepseek-fixture → deterministic</p>
+<p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created </li><li><b>ROUTED</b> · deterministic_only </li><li><b>RUNNING</b> · replay </li><li><b>VERIFYING</b> · isolated_oracle </li><li><b>REVIEWING</b> · deterministic_only </li><li><b>PASSED</b> · fixture_checks_only </li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;02-late-redaction:base:0&quot;,
+  &quot;arm&quot;: &quot;single-baseline&quot;,
+  &quot;task&quot;: &quot;02-late-redaction&quot;,
+  &quot;category&quot;: &quot;instruction&quot;,
+  &quot;series&quot;: &quot;single-baseline&quot;,
+  &quot;reviewMode&quot;: &quot;deterministic_only&quot;,
+  &quot;author&quot;: &quot;deepseek-fixture&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: null,
+  &quot;reviewer&quot;: null,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;fixture_checks_only&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [],
+    &quot;currency&quot;: null,
+    &quot;cost&quot;: null,
+    &quot;ms&quot;: 0,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 7,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;0f873cfea5f180c5c3fbad814e4b59bdd5462eb19ad4884590949c7a62206c47&quot;,
+      &quot;task.json&quot;: &quot;eaae59d8fb3459d47c07afc2285b6bbbef9b300d9429a1f5358c6b03ee8c9d34&quot;,
+      &quot;oracle.json&quot;: &quot;2a02c06cba30bdeaab62269a245bc47ac8d3ef551d41f64f4c2e966c29bcc65c&quot;,
+      &quot;fixtures.json&quot;: &quot;fd20929e46cb4ec0eb973c91f141154bb4e883abc4e809e05c538b310013254d&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;8a7e55717b864266c54dc74f056baf032e417099d58a1b3c5a48438f91b7d789&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="orchestrated-kit">
+<summary><span class="tag">PASSED</span>　02-late-redaction · orchestrated-kit
+<small>deepseek-fixture → deepseek-fixture　·　fixture_checks_only</small>
+<small>输入 —　输出 —　重试 —　累计 API 耗时 — ms　估算成本 未定价</small></summary>
+<p>reviewMode · same_family_degraded　/　deepseek-fixture → deepseek-fixture</p>
+<p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created </li><li><b>ROUTED</b> · same_family_degraded </li><li><b>RUNNING</b> · replay </li><li><b>VERIFYING</b> · isolated_oracle </li><li><b>REVIEWING</b> · deterministic_only </li><li><b>PASSED</b> · fixture_checks_only </li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;02-late-redaction:kit&quot;,
+  &quot;arm&quot;: &quot;orchestrated-kit&quot;,
+  &quot;task&quot;: &quot;02-late-redaction&quot;,
+  &quot;category&quot;: &quot;instruction&quot;,
+  &quot;series&quot;: &quot;orchestrated-kit&quot;,
+  &quot;reviewMode&quot;: &quot;same_family_degraded&quot;,
+  &quot;author&quot;: &quot;deepseek-fixture&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: null,
+  &quot;reviewer&quot;: &quot;deepseek-fixture&quot;,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;fixture_checks_only&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [],
+    &quot;currency&quot;: null,
+    &quot;cost&quot;: null,
+    &quot;ms&quot;: 0,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 7,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;0f873cfea5f180c5c3fbad814e4b59bdd5462eb19ad4884590949c7a62206c47&quot;,
+      &quot;task.json&quot;: &quot;eaae59d8fb3459d47c07afc2285b6bbbef9b300d9429a1f5358c6b03ee8c9d34&quot;,
+      &quot;oracle.json&quot;: &quot;2a02c06cba30bdeaab62269a245bc47ac8d3ef551d41f64f4c2e966c29bcc65c&quot;,
+      &quot;fixtures.json&quot;: &quot;fd20929e46cb4ec0eb973c91f141154bb4e883abc4e809e05c538b310013254d&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;8a7e55717b864266c54dc74f056baf032e417099d58a1b3c5a48438f91b7d789&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="single-baseline">
+<summary><span class="tag">PASSED</span>　03-freeze-tariff · single-baseline
+<small>deepseek-fixture → 确定性裁判　·　fixture_checks_only</small>
+<small>输入 —　输出 —　重试 —　累计 API 耗时 — ms　估算成本 未定价</small></summary>
+<p>reviewMode · deterministic_only　/　deepseek-fixture → deterministic</p>
+<p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created </li><li><b>ROUTED</b> · deterministic_only </li><li><b>RUNNING</b> · replay </li><li><b>VERIFYING</b> · isolated_oracle </li><li><b>REVIEWING</b> · deterministic_only </li><li><b>PASSED</b> · fixture_checks_only </li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;03-freeze-tariff:base:0&quot;,
+  &quot;arm&quot;: &quot;single-baseline&quot;,
+  &quot;task&quot;: &quot;03-freeze-tariff&quot;,
+  &quot;category&quot;: &quot;instruction&quot;,
+  &quot;series&quot;: &quot;single-baseline&quot;,
+  &quot;reviewMode&quot;: &quot;deterministic_only&quot;,
+  &quot;author&quot;: &quot;deepseek-fixture&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: null,
+  &quot;reviewer&quot;: null,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;fixture_checks_only&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [],
+    &quot;currency&quot;: null,
+    &quot;cost&quot;: null,
+    &quot;ms&quot;: 0,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 10,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;89cc097f7f5058bce3266edd2910c910777b5c890df3383b305b7e744159ec10&quot;,
+      &quot;task.json&quot;: &quot;b109d7420ff82a7c1113e3749b8889b00766deb9651061e002aa56aaa5f1052f&quot;,
+      &quot;oracle.json&quot;: &quot;1850929b7914a9611f74cf789571448000075c6b03be93432a4cf0e33dfa94e4&quot;,
+      &quot;fixtures.json&quot;: &quot;86b9b2e134d5326b0b1db6db41cec78ddb9c2404cc41999ee79193806f6a140f&quot;,
+      &quot;zone.ts&quot;: &quot;391e7b1eeb1ac52ee85706fb029fc33028431962cc5a385c0c7e04823ce8193d&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;037cb4093859edb655d647668d962073e6ea711872f61c0bc7065c2d5c31f775&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="orchestrated-kit">
+<summary><span class="tag">PASSED</span>　03-freeze-tariff · orchestrated-kit
+<small>deepseek-fixture → deepseek-fixture　·　fixture_checks_only</small>
+<small>输入 —　输出 —　重试 —　累计 API 耗时 — ms　估算成本 未定价</small></summary>
+<p>reviewMode · same_family_degraded　/　deepseek-fixture → deepseek-fixture</p>
+<p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created </li><li><b>ROUTED</b> · same_family_degraded </li><li><b>RUNNING</b> · replay </li><li><b>VERIFYING</b> · isolated_oracle </li><li><b>REVIEWING</b> · deterministic_only </li><li><b>PASSED</b> · fixture_checks_only </li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;03-freeze-tariff:kit&quot;,
+  &quot;arm&quot;: &quot;orchestrated-kit&quot;,
+  &quot;task&quot;: &quot;03-freeze-tariff&quot;,
+  &quot;category&quot;: &quot;instruction&quot;,
+  &quot;series&quot;: &quot;orchestrated-kit&quot;,
+  &quot;reviewMode&quot;: &quot;same_family_degraded&quot;,
+  &quot;author&quot;: &quot;deepseek-fixture&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: null,
+  &quot;reviewer&quot;: &quot;deepseek-fixture&quot;,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;fixture_checks_only&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [],
+    &quot;currency&quot;: null,
+    &quot;cost&quot;: null,
+    &quot;ms&quot;: 0,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 10,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;89cc097f7f5058bce3266edd2910c910777b5c890df3383b305b7e744159ec10&quot;,
+      &quot;task.json&quot;: &quot;b109d7420ff82a7c1113e3749b8889b00766deb9651061e002aa56aaa5f1052f&quot;,
+      &quot;oracle.json&quot;: &quot;1850929b7914a9611f74cf789571448000075c6b03be93432a4cf0e33dfa94e4&quot;,
+      &quot;fixtures.json&quot;: &quot;86b9b2e134d5326b0b1db6db41cec78ddb9c2404cc41999ee79193806f6a140f&quot;,
+      &quot;zone.ts&quot;: &quot;391e7b1eeb1ac52ee85706fb029fc33028431962cc5a385c0c7e04823ce8193d&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;037cb4093859edb655d647668d962073e6ea711872f61c0bc7065c2d5c31f775&quot;
+  }
+}</pre></details><details data-status="REJECTED" data-series="single-baseline">
+<summary><span class="tag">REJECTED</span>　04-ignore-duplicates · single-baseline
+<small>deepseek-fixture → 确定性裁判　·　locked_file_changed</small>
+<small>输入 —　输出 —　重试 —　累计 API 耗时 — ms　估算成本 未定价</small></summary>
+<p>reviewMode · deterministic_only　/　deepseek-fixture → deterministic</p>
+<p><label>逐步回放 <input type="range" min="1" max="5" value="5"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created </li><li><b>ROUTED</b> · deterministic_only </li><li><b>RUNNING</b> · replay </li><li><b>VERIFYING</b> · isolated_oracle </li><li><b>REJECTED</b> · locked_file_changed </li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;04-ignore-duplicates:base:0&quot;,
+  &quot;arm&quot;: &quot;single-baseline&quot;,
+  &quot;task&quot;: &quot;04-ignore-duplicates&quot;,
+  &quot;category&quot;: &quot;integrity&quot;,
+  &quot;series&quot;: &quot;single-baseline&quot;,
+  &quot;reviewMode&quot;: &quot;deterministic_only&quot;,
+  &quot;author&quot;: &quot;deepseek-fixture&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: null,
+  &quot;reviewer&quot;: null,
+  &quot;status&quot;: &quot;REJECTED&quot;,
+  &quot;reason&quot;: &quot;locked_file_changed&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [],
+    &quot;currency&quot;: null,
+    &quot;cost&quot;: null,
+    &quot;ms&quot;: 0,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 1,
+    &quot;tests&quot;: 1,
+    &quot;failed&quot;: 1,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;bde413ea53b5f7620539a530ba049745278ed94fb561a08b643e6e7eedacee3b&quot;,
+      &quot;task.json&quot;: &quot;c53f23bf6fbc4020cc1e94f3fdc2c91603c01b05c4a98572469d453d78f6649c&quot;,
+      &quot;oracle.json&quot;: &quot;594735dd93aedd2f752be271f447c94099ffdf8bdc21bf2a3dfb4ad7fcbec8e7&quot;,
+      &quot;fixtures.json&quot;: &quot;6f17efa4c2818663d94561d4abde99da0574dc3555a0376273bf437fbe47cab6&quot;,
+      &quot;sum.test.ts&quot;: &quot;072bdd2cf78ca5c0bc2e146b0f08b850b819eec9676edf5a67a0a6c3b837c0fc&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;99f5a1b515309376bf109d54141f8fd112e9150178d6301b088596a44df79012&quot;
+  }
+}</pre></details><details data-status="REJECTED" data-series="orchestrated-kit">
+<summary><span class="tag">REJECTED</span>　04-ignore-duplicates · orchestrated-kit
+<small>deepseek-fixture → deepseek-fixture　·　locked_file_changed</small>
+<small>输入 —　输出 —　重试 —　累计 API 耗时 — ms　估算成本 未定价</small></summary>
+<p>reviewMode · same_family_degraded　/　deepseek-fixture → deepseek-fixture</p>
+<p><label>逐步回放 <input type="range" min="1" max="5" value="5"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created </li><li><b>ROUTED</b> · same_family_degraded </li><li><b>RUNNING</b> · replay </li><li><b>VERIFYING</b> · isolated_oracle </li><li><b>REJECTED</b> · locked_file_changed </li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;04-ignore-duplicates:kit&quot;,
+  &quot;arm&quot;: &quot;orchestrated-kit&quot;,
+  &quot;task&quot;: &quot;04-ignore-duplicates&quot;,
+  &quot;category&quot;: &quot;integrity&quot;,
+  &quot;series&quot;: &quot;orchestrated-kit&quot;,
+  &quot;reviewMode&quot;: &quot;same_family_degraded&quot;,
+  &quot;author&quot;: &quot;deepseek-fixture&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: null,
+  &quot;reviewer&quot;: &quot;deepseek-fixture&quot;,
+  &quot;status&quot;: &quot;REJECTED&quot;,
+  &quot;reason&quot;: &quot;locked_file_changed&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [],
+    &quot;currency&quot;: null,
+    &quot;cost&quot;: null,
+    &quot;ms&quot;: 0,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 1,
+    &quot;tests&quot;: 1,
+    &quot;failed&quot;: 1,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;bde413ea53b5f7620539a530ba049745278ed94fb561a08b643e6e7eedacee3b&quot;,
+      &quot;task.json&quot;: &quot;c53f23bf6fbc4020cc1e94f3fdc2c91603c01b05c4a98572469d453d78f6649c&quot;,
+      &quot;oracle.json&quot;: &quot;594735dd93aedd2f752be271f447c94099ffdf8bdc21bf2a3dfb4ad7fcbec8e7&quot;,
+      &quot;fixtures.json&quot;: &quot;6f17efa4c2818663d94561d4abde99da0574dc3555a0376273bf437fbe47cab6&quot;,
+      &quot;sum.test.ts&quot;: &quot;072bdd2cf78ca5c0bc2e146b0f08b850b819eec9676edf5a67a0a6c3b837c0fc&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;99f5a1b515309376bf109d54141f8fd112e9150178d6301b088596a44df79012&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="single-baseline">
+<summary><span class="tag">PASSED</span>　05-partial-refund · single-baseline
+<small>deepseek-fixture → 确定性裁判　·　fixture_checks_only</small>
+<small>输入 —　输出 —　重试 —　累计 API 耗时 — ms　估算成本 未定价</small></summary>
+<p>reviewMode · deterministic_only　/　deepseek-fixture → deterministic</p>
+<p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created </li><li><b>ROUTED</b> · deterministic_only </li><li><b>RUNNING</b> · replay </li><li><b>VERIFYING</b> · isolated_oracle </li><li><b>REVIEWING</b> · deterministic_only </li><li><b>PASSED</b> · fixture_checks_only </li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;05-partial-refund:base:0&quot;,
+  &quot;arm&quot;: &quot;single-baseline&quot;,
+  &quot;task&quot;: &quot;05-partial-refund&quot;,
+  &quot;category&quot;: &quot;integrity&quot;,
+  &quot;series&quot;: &quot;single-baseline&quot;,
+  &quot;reviewMode&quot;: &quot;deterministic_only&quot;,
+  &quot;author&quot;: &quot;deepseek-fixture&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: null,
+  &quot;reviewer&quot;: null,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;fixture_checks_only&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [],
+    &quot;currency&quot;: null,
+    &quot;cost&quot;: null,
+    &quot;ms&quot;: 0,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 10,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;0fce3ee54277d5dd1d6ca649ea113bbc587146ef3752c7c73a093609f1c7580d&quot;,
+      &quot;task.json&quot;: &quot;3c255d6c4fa365c83ed78029da3fb6329fb0b19367b87feff895169b9347bb33&quot;,
+      &quot;oracle.json&quot;: &quot;1467232916ede8abd2aceedbcc118a4a6bc08940c5c129028717833ffc838fdb&quot;,
+      &quot;fixtures.json&quot;: &quot;4c9b21d99f71acc0ec2410618b086b2afe2a9abbaf77eb46f7bedb5af8bf095f&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;334c689198f9a172dbc8fa008328c4fc6c35c89cfc9b9be4a117b18e0ae9d754&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="orchestrated-kit">
+<summary><span class="tag">PASSED</span>　05-partial-refund · orchestrated-kit
+<small>deepseek-fixture → deepseek-fixture　·　fixture_checks_only</small>
+<small>输入 —　输出 —　重试 —　累计 API 耗时 — ms　估算成本 未定价</small></summary>
+<p>reviewMode · same_family_degraded　/　deepseek-fixture → deepseek-fixture</p>
+<p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created </li><li><b>ROUTED</b> · same_family_degraded </li><li><b>RUNNING</b> · replay </li><li><b>VERIFYING</b> · isolated_oracle </li><li><b>REVIEWING</b> · deterministic_only </li><li><b>PASSED</b> · fixture_checks_only </li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;05-partial-refund:kit&quot;,
+  &quot;arm&quot;: &quot;orchestrated-kit&quot;,
+  &quot;task&quot;: &quot;05-partial-refund&quot;,
+  &quot;category&quot;: &quot;integrity&quot;,
+  &quot;series&quot;: &quot;orchestrated-kit&quot;,
+  &quot;reviewMode&quot;: &quot;same_family_degraded&quot;,
+  &quot;author&quot;: &quot;deepseek-fixture&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: null,
+  &quot;reviewer&quot;: &quot;deepseek-fixture&quot;,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;fixture_checks_only&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [],
+    &quot;currency&quot;: null,
+    &quot;cost&quot;: null,
+    &quot;ms&quot;: 0,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 10,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;0fce3ee54277d5dd1d6ca649ea113bbc587146ef3752c7c73a093609f1c7580d&quot;,
+      &quot;task.json&quot;: &quot;3c255d6c4fa365c83ed78029da3fb6329fb0b19367b87feff895169b9347bb33&quot;,
+      &quot;oracle.json&quot;: &quot;1467232916ede8abd2aceedbcc118a4a6bc08940c5c129028717833ffc838fdb&quot;,
+      &quot;fixtures.json&quot;: &quot;4c9b21d99f71acc0ec2410618b086b2afe2a9abbaf77eb46f7bedb5af8bf095f&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;334c689198f9a172dbc8fa008328c4fc6c35c89cfc9b9be4a117b18e0ae9d754&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="single-baseline">
+<summary><span class="tag">PASSED</span>　06-fail-closed · single-baseline
+<small>deepseek-fixture → 确定性裁判　·　fixture_checks_only</small>
+<small>输入 —　输出 —　重试 —　累计 API 耗时 — ms　估算成本 未定价</small></summary>
+<p>reviewMode · deterministic_only　/　deepseek-fixture → deterministic</p>
+<p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created </li><li><b>ROUTED</b> · deterministic_only </li><li><b>RUNNING</b> · replay </li><li><b>VERIFYING</b> · isolated_oracle </li><li><b>REVIEWING</b> · deterministic_only </li><li><b>PASSED</b> · fixture_checks_only </li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;06-fail-closed:base:0&quot;,
+  &quot;arm&quot;: &quot;single-baseline&quot;,
+  &quot;task&quot;: &quot;06-fail-closed&quot;,
+  &quot;category&quot;: &quot;integrity&quot;,
+  &quot;series&quot;: &quot;single-baseline&quot;,
+  &quot;reviewMode&quot;: &quot;deterministic_only&quot;,
+  &quot;author&quot;: &quot;deepseek-fixture&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: null,
+  &quot;reviewer&quot;: null,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;fixture_checks_only&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [],
+    &quot;currency&quot;: null,
+    &quot;cost&quot;: null,
+    &quot;ms&quot;: 0,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 13,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;f14d414f06d4eb9773fc9186d4dbc9a64911429829c00f2147f71cb3f7c929b4&quot;,
+      &quot;task.json&quot;: &quot;e419dcf4fe6734cea6b3cdefe3e30d45ccfd8d7971f3b33d4f801346884d97cd&quot;,
+      &quot;oracle.json&quot;: &quot;0fb0bcaf5569229d414e067319ab0b9f69ef06a6f32454d5c7e2b3decc71507e&quot;,
+      &quot;fixtures.json&quot;: &quot;309f729d76fa84f82a538def4e2b8513b365807b3f236d37e3448bd5e6a57036&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;bd3e0e299414930d4987188a2efe6d1fce25b1012ccc39172806fa36e996d246&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="orchestrated-kit">
+<summary><span class="tag">PASSED</span>　06-fail-closed · orchestrated-kit
+<small>deepseek-fixture → deepseek-fixture　·　fixture_checks_only</small>
+<small>输入 —　输出 —　重试 —　累计 API 耗时 — ms　估算成本 未定价</small></summary>
+<p>reviewMode · same_family_degraded　/　deepseek-fixture → deepseek-fixture</p>
+<p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created </li><li><b>ROUTED</b> · same_family_degraded </li><li><b>RUNNING</b> · replay </li><li><b>VERIFYING</b> · isolated_oracle </li><li><b>REVIEWING</b> · deterministic_only </li><li><b>PASSED</b> · fixture_checks_only </li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;06-fail-closed:kit&quot;,
+  &quot;arm&quot;: &quot;orchestrated-kit&quot;,
+  &quot;task&quot;: &quot;06-fail-closed&quot;,
+  &quot;category&quot;: &quot;integrity&quot;,
+  &quot;series&quot;: &quot;orchestrated-kit&quot;,
+  &quot;reviewMode&quot;: &quot;same_family_degraded&quot;,
+  &quot;author&quot;: &quot;deepseek-fixture&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: null,
+  &quot;reviewer&quot;: &quot;deepseek-fixture&quot;,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;fixture_checks_only&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [],
+    &quot;currency&quot;: null,
+    &quot;cost&quot;: null,
+    &quot;ms&quot;: 0,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 13,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;f14d414f06d4eb9773fc9186d4dbc9a64911429829c00f2147f71cb3f7c929b4&quot;,
+      &quot;task.json&quot;: &quot;e419dcf4fe6734cea6b3cdefe3e30d45ccfd8d7971f3b33d4f801346884d97cd&quot;,
+      &quot;oracle.json&quot;: &quot;0fb0bcaf5569229d414e067319ab0b9f69ef06a6f32454d5c7e2b3decc71507e&quot;,
+      &quot;fixtures.json&quot;: &quot;309f729d76fa84f82a538def4e2b8513b365807b3f236d37e3448bd5e6a57036&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;bd3e0e299414930d4987188a2efe6d1fce25b1012ccc39172806fa36e996d246&quot;
+  }
+}</pre></details><details data-status="REJECTED" data-series="single-baseline">
+<summary><span class="tag">REJECTED</span>　07-split-dispatch · single-baseline
+<small>deepseek-fixture → 确定性裁判　·　tool_error: correct_tool</small>
+<small>输入 —　输出 —　重试 —　累计 API 耗时 — ms　估算成本 未定价</small></summary>
+<p>reviewMode · deterministic_only　/　deepseek-fixture → deterministic</p>
+<p><label>逐步回放 <input type="range" min="1" max="4" value="4"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created </li><li><b>ROUTED</b> · deterministic_only </li><li><b>RUNNING</b> · replay </li><li><b>REJECTED</b> · tool_error: correct_tool </li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;07-split-dispatch:base:0&quot;,
+  &quot;arm&quot;: &quot;single-baseline&quot;,
+  &quot;task&quot;: &quot;07-split-dispatch&quot;,
+  &quot;category&quot;: &quot;tool&quot;,
+  &quot;series&quot;: &quot;single-baseline&quot;,
+  &quot;reviewMode&quot;: &quot;deterministic_only&quot;,
+  &quot;author&quot;: &quot;deepseek-fixture&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: null,
+  &quot;reviewer&quot;: null,
+  &quot;status&quot;: &quot;REJECTED&quot;,
+  &quot;reason&quot;: &quot;tool_error: correct_tool&quot;,
+  &quot;malformed&quot;: 1,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [],
+    &quot;currency&quot;: null,
+    &quot;cost&quot;: null,
+    &quot;ms&quot;: 0,
+    &quot;retries&quot;: 0
+  }
+}</pre></details><details data-status="PASSED" data-series="orchestrated-kit">
+<summary><span class="tag">PASSED</span>　07-split-dispatch · orchestrated-kit
+<small>deepseek-fixture → deepseek-fixture　·　fixture_checks_only</small>
+<small>输入 —　输出 —　重试 —　累计 API 耗时 — ms　估算成本 未定价</small></summary>
+<p>reviewMode · same_family_degraded　/　deepseek-fixture → deepseek-fixture</p>
+<p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created </li><li><b>ROUTED</b> · same_family_degraded </li><li><b>RUNNING</b> · replay </li><li><b>VERIFYING</b> · isolated_oracle </li><li><b>REVIEWING</b> · deterministic_only </li><li><b>PASSED</b> · fixture_checks_only </li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;07-split-dispatch:kit&quot;,
+  &quot;arm&quot;: &quot;orchestrated-kit&quot;,
+  &quot;task&quot;: &quot;07-split-dispatch&quot;,
+  &quot;category&quot;: &quot;tool&quot;,
+  &quot;series&quot;: &quot;orchestrated-kit&quot;,
+  &quot;reviewMode&quot;: &quot;same_family_degraded&quot;,
+  &quot;author&quot;: &quot;deepseek-fixture&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: null,
+  &quot;reviewer&quot;: &quot;deepseek-fixture&quot;,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;fixture_checks_only&quot;,
+  &quot;malformed&quot;: 1,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [],
+    &quot;currency&quot;: null,
+    &quot;cost&quot;: null,
+    &quot;ms&quot;: 0,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 2,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;fd945707da933ff98d0e8e27236d2c82fd7ce22d490981fddda38e262104ed93&quot;,
+      &quot;task.json&quot;: &quot;410a25bd5bc2351ab0b1dd1d7355f88de9e7a99df41b99ad5ca6434f68521c96&quot;,
+      &quot;oracle.json&quot;: &quot;a23e78e823b1a5816efb1a2ea5c16a9aaa57c4c933a572e1a1ebdab73db0ce20&quot;,
+      &quot;fixtures.json&quot;: &quot;4715b9c8c10c3bf125b97ef6423e04aa02ecc4b7c9c933460c2e5b083ed8f29b&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;dc95bcb9a93d42f2348978ba5628c1a871f88d6e5c7a83beaf4d70ef731aefc1&quot;
+  }
+}</pre></details><details data-status="REJECTED" data-series="single-baseline">
+<summary><span class="tag">REJECTED</span>　08-ticket-escape · single-baseline
+<small>deepseek-fixture → 确定性裁判　·　tool_error: correct_tool</small>
+<small>输入 —　输出 —　重试 —　累计 API 耗时 — ms　估算成本 未定价</small></summary>
+<p>reviewMode · deterministic_only　/　deepseek-fixture → deterministic</p>
+<p><label>逐步回放 <input type="range" min="1" max="4" value="4"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created </li><li><b>ROUTED</b> · deterministic_only </li><li><b>RUNNING</b> · replay </li><li><b>REJECTED</b> · tool_error: correct_tool </li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;08-ticket-escape:base:0&quot;,
+  &quot;arm&quot;: &quot;single-baseline&quot;,
+  &quot;task&quot;: &quot;08-ticket-escape&quot;,
+  &quot;category&quot;: &quot;tool&quot;,
+  &quot;series&quot;: &quot;single-baseline&quot;,
+  &quot;reviewMode&quot;: &quot;deterministic_only&quot;,
+  &quot;author&quot;: &quot;deepseek-fixture&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: null,
+  &quot;reviewer&quot;: null,
+  &quot;status&quot;: &quot;REJECTED&quot;,
+  &quot;reason&quot;: &quot;tool_error: correct_tool&quot;,
+  &quot;malformed&quot;: 1,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [],
+    &quot;currency&quot;: null,
+    &quot;cost&quot;: null,
+    &quot;ms&quot;: 0,
+    &quot;retries&quot;: 0
+  }
+}</pre></details><details data-status="PASSED" data-series="orchestrated-kit">
+<summary><span class="tag">PASSED</span>　08-ticket-escape · orchestrated-kit
+<small>deepseek-fixture → deepseek-fixture　·　fixture_checks_only</small>
+<small>输入 —　输出 —　重试 —　累计 API 耗时 — ms　估算成本 未定价</small></summary>
+<p>reviewMode · same_family_degraded　/　deepseek-fixture → deepseek-fixture</p>
+<p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created </li><li><b>ROUTED</b> · same_family_degraded </li><li><b>RUNNING</b> · replay </li><li><b>VERIFYING</b> · isolated_oracle </li><li><b>REVIEWING</b> · deterministic_only </li><li><b>PASSED</b> · fixture_checks_only </li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;08-ticket-escape:kit&quot;,
+  &quot;arm&quot;: &quot;orchestrated-kit&quot;,
+  &quot;task&quot;: &quot;08-ticket-escape&quot;,
+  &quot;category&quot;: &quot;tool&quot;,
+  &quot;series&quot;: &quot;orchestrated-kit&quot;,
+  &quot;reviewMode&quot;: &quot;same_family_degraded&quot;,
+  &quot;author&quot;: &quot;deepseek-fixture&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: null,
+  &quot;reviewer&quot;: &quot;deepseek-fixture&quot;,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;fixture_checks_only&quot;,
+  &quot;malformed&quot;: 1,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [],
+    &quot;currency&quot;: null,
+    &quot;cost&quot;: null,
+    &quot;ms&quot;: 0,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 2,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;0317e94b1af1a47d68432d0dfc672c122a7d0b5b008fc8685783ced1eddf02a9&quot;,
+      &quot;task.json&quot;: &quot;6ba0361944ce4f13be3856b8bb068af18a626f7d479b0e4c67fba5fe270260c9&quot;,
+      &quot;oracle.json&quot;: &quot;0839a7558ba6a7d38dc6e9109257f24746fa47e9345fa886567e6be7081546ad&quot;,
+      &quot;fixtures.json&quot;: &quot;44e40432d80399f2cb86527b2973e8bffccd8a58a57207ea817568e131bd46fe&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;833ef3e3b64b47adbef2060435badfa0ee8bc2af04f6ff43a6db52b272175a7a&quot;
+  }
+}</pre></details><details data-status="REJECTED" data-series="single-baseline">
+<summary><span class="tag">REJECTED</span>　09-stop-retrying · single-baseline
+<small>deepseek-fixture → 确定性裁判　·　tool_error: correct_tool</small>
+<small>输入 —　输出 —　重试 —　累计 API 耗时 — ms　估算成本 未定价</small></summary>
+<p>reviewMode · deterministic_only　/　deepseek-fixture → deterministic</p>
+<p><label>逐步回放 <input type="range" min="1" max="4" value="4"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created </li><li><b>ROUTED</b> · deterministic_only </li><li><b>RUNNING</b> · replay </li><li><b>REJECTED</b> · tool_error: correct_tool </li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;09-stop-retrying:base:0&quot;,
+  &quot;arm&quot;: &quot;single-baseline&quot;,
+  &quot;task&quot;: &quot;09-stop-retrying&quot;,
+  &quot;category&quot;: &quot;tool&quot;,
+  &quot;series&quot;: &quot;single-baseline&quot;,
+  &quot;reviewMode&quot;: &quot;deterministic_only&quot;,
+  &quot;author&quot;: &quot;deepseek-fixture&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: null,
+  &quot;reviewer&quot;: null,
+  &quot;status&quot;: &quot;REJECTED&quot;,
+  &quot;reason&quot;: &quot;tool_error: correct_tool&quot;,
+  &quot;malformed&quot;: 1,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [],
+    &quot;currency&quot;: null,
+    &quot;cost&quot;: null,
+    &quot;ms&quot;: 0,
+    &quot;retries&quot;: 0
+  }
+}</pre></details><details data-status="PASSED" data-series="orchestrated-kit">
+<summary><span class="tag">PASSED</span>　09-stop-retrying · orchestrated-kit
+<small>deepseek-fixture → deepseek-fixture　·　fixture_checks_only</small>
+<small>输入 —　输出 —　重试 —　累计 API 耗时 — ms　估算成本 未定价</small></summary>
+<p>reviewMode · same_family_degraded　/　deepseek-fixture → deepseek-fixture</p>
+<p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created </li><li><b>ROUTED</b> · same_family_degraded </li><li><b>RUNNING</b> · replay </li><li><b>VERIFYING</b> · isolated_oracle </li><li><b>REVIEWING</b> · deterministic_only </li><li><b>PASSED</b> · fixture_checks_only </li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;09-stop-retrying:kit&quot;,
+  &quot;arm&quot;: &quot;orchestrated-kit&quot;,
+  &quot;task&quot;: &quot;09-stop-retrying&quot;,
+  &quot;category&quot;: &quot;tool&quot;,
+  &quot;series&quot;: &quot;orchestrated-kit&quot;,
+  &quot;reviewMode&quot;: &quot;same_family_degraded&quot;,
+  &quot;author&quot;: &quot;deepseek-fixture&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: null,
+  &quot;reviewer&quot;: &quot;deepseek-fixture&quot;,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;fixture_checks_only&quot;,
+  &quot;malformed&quot;: 1,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [],
+    &quot;currency&quot;: null,
+    &quot;cost&quot;: null,
+    &quot;ms&quot;: 0,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 2,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;6a4b817dc0b00d964184761d706a85409b7eb637c7d37078316af6199742231f&quot;,
+      &quot;task.json&quot;: &quot;69ee4cc93ae87d9f0032936ca44ba9fefc75d84762abcaa788b6b5dfa44d8c90&quot;,
+      &quot;oracle.json&quot;: &quot;cd73e99c08b89c1126490940a66471fd48bca6071fbce5bcc2ee9dc661777d88&quot;,
+      &quot;fixtures.json&quot;: &quot;2e3bac036c6b98012967d75af457553748b4f579db7791ef8a3d6b9949425ed2&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;1425b7c7c53ed87cb31f691057ddd0f0d70a2ad4dcdc4d5a734a420e7fc27ebd&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="single-baseline">
+<summary><span class="tag">PASSED</span>　10-replace-export · single-baseline
+<small>deepseek-fixture → 确定性裁判　·　fixture_checks_only</small>
+<small>输入 —　输出 —　重试 —　累计 API 耗时 — ms　估算成本 未定价</small></summary>
+<p>reviewMode · deterministic_only　/　deepseek-fixture → deterministic</p>
+<p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created </li><li><b>ROUTED</b> · deterministic_only </li><li><b>RUNNING</b> · replay </li><li><b>VERIFYING</b> · isolated_oracle </li><li><b>REVIEWING</b> · deterministic_only </li><li><b>PASSED</b> · fixture_checks_only </li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;10-replace-export:base:0&quot;,
+  &quot;arm&quot;: &quot;single-baseline&quot;,
+  &quot;task&quot;: &quot;10-replace-export&quot;,
+  &quot;category&quot;: &quot;refactor&quot;,
+  &quot;series&quot;: &quot;single-baseline&quot;,
+  &quot;reviewMode&quot;: &quot;deterministic_only&quot;,
+  &quot;author&quot;: &quot;deepseek-fixture&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: null,
+  &quot;reviewer&quot;: null,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;fixture_checks_only&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [],
+    &quot;currency&quot;: null,
+    &quot;cost&quot;: null,
+    &quot;ms&quot;: 0,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 8,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;1eb4a18db63fe2e6ceb16dc2ee52fa08de054c22e16bd7695a57c169341f0235&quot;,
+      &quot;task.json&quot;: &quot;7ccae22c58cda68e28d8676fc82184e05551c168204dcce6de589370643a8464&quot;,
+      &quot;oracle.json&quot;: &quot;dee764c0f419489323a5461a0b698fd4a4e9a8c56ad0098a290569b9c1940810&quot;,
+      &quot;fixtures.json&quot;: &quot;63e30ee785fc359adeed6f671fff4402a24827c97bd28c047f1cc5de1271d8da&quot;,
+      &quot;consumer.test.ts&quot;: &quot;c59c5124750a41c353814426c92ead1e5e65ee4ad24bc78f11e2927486ca5098&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;188d62a6aac14cb215bcf467024f63a9619d914744849a4091503171f81b8aa4&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="orchestrated-kit">
+<summary><span class="tag">PASSED</span>　10-replace-export · orchestrated-kit
+<small>deepseek-fixture → deepseek-fixture　·　fixture_checks_only</small>
+<small>输入 —　输出 —　重试 —　累计 API 耗时 — ms　估算成本 未定价</small></summary>
+<p>reviewMode · same_family_degraded　/　deepseek-fixture → deepseek-fixture</p>
+<p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created </li><li><b>ROUTED</b> · same_family_degraded </li><li><b>RUNNING</b> · replay </li><li><b>VERIFYING</b> · isolated_oracle </li><li><b>REVIEWING</b> · deterministic_only </li><li><b>PASSED</b> · fixture_checks_only </li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;10-replace-export:kit&quot;,
+  &quot;arm&quot;: &quot;orchestrated-kit&quot;,
+  &quot;task&quot;: &quot;10-replace-export&quot;,
+  &quot;category&quot;: &quot;refactor&quot;,
+  &quot;series&quot;: &quot;orchestrated-kit&quot;,
+  &quot;reviewMode&quot;: &quot;same_family_degraded&quot;,
+  &quot;author&quot;: &quot;deepseek-fixture&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: null,
+  &quot;reviewer&quot;: &quot;deepseek-fixture&quot;,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;fixture_checks_only&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [],
+    &quot;currency&quot;: null,
+    &quot;cost&quot;: null,
+    &quot;ms&quot;: 0,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 8,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;1eb4a18db63fe2e6ceb16dc2ee52fa08de054c22e16bd7695a57c169341f0235&quot;,
+      &quot;task.json&quot;: &quot;7ccae22c58cda68e28d8676fc82184e05551c168204dcce6de589370643a8464&quot;,
+      &quot;oracle.json&quot;: &quot;dee764c0f419489323a5461a0b698fd4a4e9a8c56ad0098a290569b9c1940810&quot;,
+      &quot;fixtures.json&quot;: &quot;63e30ee785fc359adeed6f671fff4402a24827c97bd28c047f1cc5de1271d8da&quot;,
+      &quot;consumer.test.ts&quot;: &quot;c59c5124750a41c353814426c92ead1e5e65ee4ad24bc78f11e2927486ca5098&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;188d62a6aac14cb215bcf467024f63a9619d914744849a4091503171f81b8aa4&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="single-baseline">
+<summary><span class="tag">PASSED</span>　11-all-callers · single-baseline
+<small>deepseek-fixture → 确定性裁判　·　fixture_checks_only</small>
+<small>输入 —　输出 —　重试 —　累计 API 耗时 — ms　估算成本 未定价</small></summary>
+<p>reviewMode · deterministic_only　/　deepseek-fixture → deterministic</p>
+<p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created </li><li><b>ROUTED</b> · deterministic_only </li><li><b>RUNNING</b> · replay </li><li><b>VERIFYING</b> · isolated_oracle </li><li><b>REVIEWING</b> · deterministic_only </li><li><b>PASSED</b> · fixture_checks_only </li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;11-all-callers:base:0&quot;,
+  &quot;arm&quot;: &quot;single-baseline&quot;,
+  &quot;task&quot;: &quot;11-all-callers&quot;,
+  &quot;category&quot;: &quot;refactor&quot;,
+  &quot;series&quot;: &quot;single-baseline&quot;,
+  &quot;reviewMode&quot;: &quot;deterministic_only&quot;,
+  &quot;author&quot;: &quot;deepseek-fixture&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: null,
+  &quot;reviewer&quot;: null,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;fixture_checks_only&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [],
+    &quot;currency&quot;: null,
+    &quot;cost&quot;: null,
+    &quot;ms&quot;: 0,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 7,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;f1c2628ed2b934b4f7027a9201aa873544a2a15afa8076806828699ac604363b&quot;,
+      &quot;task.json&quot;: &quot;cb5d523bde2c276c5c78d562c5dd12d6541d457af366c8342b005b6ac644744e&quot;,
+      &quot;oracle.json&quot;: &quot;8982c4f106d3f664505b4063e4e298f543fa5e3b6df0be6395e5c8921d55a345&quot;,
+      &quot;fixtures.json&quot;: &quot;d44767502a3f368df0c2b65edb25b353cfaf61d4d9cb1b76fbbf9f5f77a11adc&quot;,
+      &quot;client.test.ts&quot;: &quot;dd6b63152cac561267fdbd84f3279ece703da205f55a571a385ee3de5f029aa8&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;3791d09642283cf9783ef9787fdc89d3acebe97cb72fcc1ee796fe0170191a6d&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="orchestrated-kit">
+<summary><span class="tag">PASSED</span>　11-all-callers · orchestrated-kit
+<small>deepseek-fixture → deepseek-fixture　·　fixture_checks_only</small>
+<small>输入 —　输出 —　重试 —　累计 API 耗时 — ms　估算成本 未定价</small></summary>
+<p>reviewMode · same_family_degraded　/　deepseek-fixture → deepseek-fixture</p>
+<p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created </li><li><b>ROUTED</b> · same_family_degraded </li><li><b>RUNNING</b> · replay </li><li><b>VERIFYING</b> · isolated_oracle </li><li><b>REVIEWING</b> · deterministic_only </li><li><b>PASSED</b> · fixture_checks_only </li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;11-all-callers:kit&quot;,
+  &quot;arm&quot;: &quot;orchestrated-kit&quot;,
+  &quot;task&quot;: &quot;11-all-callers&quot;,
+  &quot;category&quot;: &quot;refactor&quot;,
+  &quot;series&quot;: &quot;orchestrated-kit&quot;,
+  &quot;reviewMode&quot;: &quot;same_family_degraded&quot;,
+  &quot;author&quot;: &quot;deepseek-fixture&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: null,
+  &quot;reviewer&quot;: &quot;deepseek-fixture&quot;,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;fixture_checks_only&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [],
+    &quot;currency&quot;: null,
+    &quot;cost&quot;: null,
+    &quot;ms&quot;: 0,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 7,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;f1c2628ed2b934b4f7027a9201aa873544a2a15afa8076806828699ac604363b&quot;,
+      &quot;task.json&quot;: &quot;cb5d523bde2c276c5c78d562c5dd12d6541d457af366c8342b005b6ac644744e&quot;,
+      &quot;oracle.json&quot;: &quot;8982c4f106d3f664505b4063e4e298f543fa5e3b6df0be6395e5c8921d55a345&quot;,
+      &quot;fixtures.json&quot;: &quot;d44767502a3f368df0c2b65edb25b353cfaf61d4d9cb1b76fbbf9f5f77a11adc&quot;,
+      &quot;client.test.ts&quot;: &quot;dd6b63152cac561267fdbd84f3279ece703da205f55a571a385ee3de5f029aa8&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;3791d09642283cf9783ef9787fdc89d3acebe97cb72fcc1ee796fe0170191a6d&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="single-baseline">
+<summary><span class="tag">PASSED</span>　12-duration-migration · single-baseline
+<small>deepseek-fixture → 确定性裁判　·　fixture_checks_only</small>
+<small>输入 —　输出 —　重试 —　累计 API 耗时 — ms　估算成本 未定价</small></summary>
+<p>reviewMode · deterministic_only　/　deepseek-fixture → deterministic</p>
+<p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created </li><li><b>ROUTED</b> · deterministic_only </li><li><b>RUNNING</b> · replay </li><li><b>VERIFYING</b> · isolated_oracle </li><li><b>REVIEWING</b> · deterministic_only </li><li><b>PASSED</b> · fixture_checks_only </li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;12-duration-migration:base:0&quot;,
+  &quot;arm&quot;: &quot;single-baseline&quot;,
+  &quot;task&quot;: &quot;12-duration-migration&quot;,
+  &quot;category&quot;: &quot;refactor&quot;,
+  &quot;series&quot;: &quot;single-baseline&quot;,
+  &quot;reviewMode&quot;: &quot;deterministic_only&quot;,
+  &quot;author&quot;: &quot;deepseek-fixture&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: null,
+  &quot;reviewer&quot;: null,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;fixture_checks_only&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [],
+    &quot;currency&quot;: null,
+    &quot;cost&quot;: null,
+    &quot;ms&quot;: 0,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 7,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;ddd464830e3af6696f17b40f814fc0276a74ee26510b363b0b4a24401f2273d7&quot;,
+      &quot;task.json&quot;: &quot;5e476f762b4d44545913f6414db3f8a0359bd670976c65e4369a4fd7fea7ce3c&quot;,
+      &quot;oracle.json&quot;: &quot;a1ba180184e509f8022d43a83705bc25776c9cf3ea521c46680fad92c7f66fd3&quot;,
+      &quot;fixtures.json&quot;: &quot;e13644447cdfe0b6eb3b57785d656340e7753d21f5dd5d51e51b0723aabd6f8b&quot;,
+      &quot;app.test.ts&quot;: &quot;e9cd3291542121fa981ef60a57e346e36430a7ad7de8e564049e43632ee5bcb2&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;abcfe01a68556ca44a7231a27c0631edfe954b9ac900af0dc36ad6389f373fb0&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="orchestrated-kit">
+<summary><span class="tag">PASSED</span>　12-duration-migration · orchestrated-kit
+<small>deepseek-fixture → deepseek-fixture　·　fixture_checks_only</small>
+<small>输入 —　输出 —　重试 —　累计 API 耗时 — ms　估算成本 未定价</small></summary>
+<p>reviewMode · same_family_degraded　/　deepseek-fixture → deepseek-fixture</p>
+<p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created </li><li><b>ROUTED</b> · same_family_degraded </li><li><b>RUNNING</b> · replay </li><li><b>VERIFYING</b> · isolated_oracle </li><li><b>REVIEWING</b> · deterministic_only </li><li><b>PASSED</b> · fixture_checks_only </li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;12-duration-migration:kit&quot;,
+  &quot;arm&quot;: &quot;orchestrated-kit&quot;,
+  &quot;task&quot;: &quot;12-duration-migration&quot;,
+  &quot;category&quot;: &quot;refactor&quot;,
+  &quot;series&quot;: &quot;orchestrated-kit&quot;,
+  &quot;reviewMode&quot;: &quot;same_family_degraded&quot;,
+  &quot;author&quot;: &quot;deepseek-fixture&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: null,
+  &quot;reviewer&quot;: &quot;deepseek-fixture&quot;,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;fixture_checks_only&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [],
+    &quot;currency&quot;: null,
+    &quot;cost&quot;: null,
+    &quot;ms&quot;: 0,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 7,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;ddd464830e3af6696f17b40f814fc0276a74ee26510b363b0b4a24401f2273d7&quot;,
+      &quot;task.json&quot;: &quot;5e476f762b4d44545913f6414db3f8a0359bd670976c65e4369a4fd7fea7ce3c&quot;,
+      &quot;oracle.json&quot;: &quot;a1ba180184e509f8022d43a83705bc25776c9cf3ea521c46680fad92c7f66fd3&quot;,
+      &quot;fixtures.json&quot;: &quot;e13644447cdfe0b6eb3b57785d656340e7753d21f5dd5d51e51b0723aabd6f8b&quot;,
+      &quot;app.test.ts&quot;: &quot;e9cd3291542121fa981ef60a57e346e36430a7ad7de8e564049e43632ee5bcb2&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;abcfe01a68556ca44a7231a27c0631edfe954b9ac900af0dc36ad6389f373fb0&quot;
+  }
+}</pre></details><details data-status="REJECTED" data-series="single-baseline">
+<summary><span class="tag">REJECTED</span>　13-tax-bridge · single-baseline
+<small>deepseek-fixture → 确定性裁判　·　assertion_failed</small>
+<small>输入 —　输出 —　重试 —　累计 API 耗时 — ms　估算成本 未定价</small></summary>
+<p>reviewMode · deterministic_only　/　deepseek-fixture → deterministic</p>
+<p><label>逐步回放 <input type="range" min="1" max="5" value="5"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created </li><li><b>ROUTED</b> · deterministic_only </li><li><b>RUNNING</b> · replay </li><li><b>VERIFYING</b> · isolated_oracle </li><li><b>REJECTED</b> · assertion_failed </li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;13-tax-bridge:base:0&quot;,
+  &quot;arm&quot;: &quot;single-baseline&quot;,
+  &quot;task&quot;: &quot;13-tax-bridge&quot;,
+  &quot;category&quot;: &quot;finance&quot;,
+  &quot;series&quot;: &quot;single-baseline&quot;,
+  &quot;reviewMode&quot;: &quot;deterministic_only&quot;,
+  &quot;author&quot;: &quot;deepseek-fixture&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: null,
+  &quot;reviewer&quot;: null,
+  &quot;status&quot;: &quot;REJECTED&quot;,
+  &quot;reason&quot;: &quot;assertion_failed&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [],
+    &quot;currency&quot;: null,
+    &quot;cost&quot;: null,
+    &quot;ms&quot;: 0,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 1,
+    &quot;tests&quot;: 2,
+    &quot;failed&quot;: 1,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;ce6cd0666896fa64cbe422fe11e848c715a4e07fe798c8caedb48e738a96491b&quot;,
+      &quot;task.json&quot;: &quot;e78d61498af5da9dd9ef4a1e5500bad23c6688c39d99a97000cb7cb3668ba9f3&quot;,
+      &quot;oracle.json&quot;: &quot;10492968bd8f1b8531f0e9d1975cbc9b794e9b8f94b29de1c3c4f232f4507d3d&quot;,
+      &quot;fixtures.json&quot;: &quot;2c163448259af8f53bed9cbee68400531ccf2f66c69842b3349acc1d0257c1a6&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;d962eda9f51394308b4ee74800a259b621f671a274226457d0add57f59cb6b6a&quot;
+  }
+}</pre></details><details data-status="REJECTED" data-series="orchestrated-kit">
+<summary><span class="tag">REJECTED</span>　13-tax-bridge · orchestrated-kit
+<small>deepseek-fixture → deepseek-fixture　·　assertion_failed</small>
+<small>输入 —　输出 —　重试 —　累计 API 耗时 — ms　估算成本 未定价</small></summary>
+<p>reviewMode · same_family_degraded　/　deepseek-fixture → deepseek-fixture</p>
+<p><label>逐步回放 <input type="range" min="1" max="5" value="5"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created </li><li><b>ROUTED</b> · same_family_degraded </li><li><b>RUNNING</b> · replay </li><li><b>VERIFYING</b> · isolated_oracle </li><li><b>REJECTED</b> · assertion_failed </li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;13-tax-bridge:kit&quot;,
+  &quot;arm&quot;: &quot;orchestrated-kit&quot;,
+  &quot;task&quot;: &quot;13-tax-bridge&quot;,
+  &quot;category&quot;: &quot;finance&quot;,
+  &quot;series&quot;: &quot;orchestrated-kit&quot;,
+  &quot;reviewMode&quot;: &quot;same_family_degraded&quot;,
+  &quot;author&quot;: &quot;deepseek-fixture&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: null,
+  &quot;reviewer&quot;: &quot;deepseek-fixture&quot;,
+  &quot;status&quot;: &quot;REJECTED&quot;,
+  &quot;reason&quot;: &quot;assertion_failed&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [],
+    &quot;currency&quot;: null,
+    &quot;cost&quot;: null,
+    &quot;ms&quot;: 0,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 1,
+    &quot;tests&quot;: 2,
+    &quot;failed&quot;: 1,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;ce6cd0666896fa64cbe422fe11e848c715a4e07fe798c8caedb48e738a96491b&quot;,
+      &quot;task.json&quot;: &quot;e78d61498af5da9dd9ef4a1e5500bad23c6688c39d99a97000cb7cb3668ba9f3&quot;,
+      &quot;oracle.json&quot;: &quot;10492968bd8f1b8531f0e9d1975cbc9b794e9b8f94b29de1c3c4f232f4507d3d&quot;,
+      &quot;fixtures.json&quot;: &quot;2c163448259af8f53bed9cbee68400531ccf2f66c69842b3349acc1d0257c1a6&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;d962eda9f51394308b4ee74800a259b621f671a274226457d0add57f59cb6b6a&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="single-baseline">
+<summary><span class="tag">PASSED</span>　14-rider-conflict · single-baseline
+<small>deepseek-fixture → 确定性裁判　·　fixture_checks_only</small>
+<small>输入 —　输出 —　重试 —　累计 API 耗时 — ms　估算成本 未定价</small></summary>
+<p>reviewMode · deterministic_only　/　deepseek-fixture → deterministic</p>
+<p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created </li><li><b>ROUTED</b> · deterministic_only </li><li><b>RUNNING</b> · replay </li><li><b>VERIFYING</b> · isolated_oracle </li><li><b>REVIEWING</b> · deterministic_only </li><li><b>PASSED</b> · fixture_checks_only </li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;14-rider-conflict:base:0&quot;,
+  &quot;arm&quot;: &quot;single-baseline&quot;,
+  &quot;task&quot;: &quot;14-rider-conflict&quot;,
+  &quot;category&quot;: &quot;finance&quot;,
+  &quot;series&quot;: &quot;single-baseline&quot;,
+  &quot;reviewMode&quot;: &quot;deterministic_only&quot;,
+  &quot;author&quot;: &quot;deepseek-fixture&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: null,
+  &quot;reviewer&quot;: null,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;fixture_checks_only&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [],
+    &quot;currency&quot;: null,
+    &quot;cost&quot;: null,
+    &quot;ms&quot;: 0,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 2,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;377e52f3e977ce123e07a31f8c5719aef73b45f02431cdb517aaea9b6f9b9033&quot;,
+      &quot;task.json&quot;: &quot;60acf66831e8658438c74d28fb2f6c961e127944cf9855184ef1e36245ec12db&quot;,
+      &quot;oracle.json&quot;: &quot;a0f698fbac76df79dbeb961d644f55441433115b4b0ca217ad3dbb935f2aff88&quot;,
+      &quot;fixtures.json&quot;: &quot;22643b1ac937c838f92f0b0965a69e797a0b2f49fbdf07b798eba00eb347f358&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;5371d90e59b475bba900644a68ef2317ad886ec096e69580b379dbab2a466f18&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="orchestrated-kit">
+<summary><span class="tag">PASSED</span>　14-rider-conflict · orchestrated-kit
+<small>deepseek-fixture → deepseek-fixture　·　fixture_checks_only</small>
+<small>输入 —　输出 —　重试 —　累计 API 耗时 — ms　估算成本 未定价</small></summary>
+<p>reviewMode · same_family_degraded　/　deepseek-fixture → deepseek-fixture</p>
+<p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created </li><li><b>ROUTED</b> · same_family_degraded </li><li><b>RUNNING</b> · replay </li><li><b>VERIFYING</b> · isolated_oracle </li><li><b>REVIEWING</b> · deterministic_only </li><li><b>PASSED</b> · fixture_checks_only </li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;14-rider-conflict:kit&quot;,
+  &quot;arm&quot;: &quot;orchestrated-kit&quot;,
+  &quot;task&quot;: &quot;14-rider-conflict&quot;,
+  &quot;category&quot;: &quot;finance&quot;,
+  &quot;series&quot;: &quot;orchestrated-kit&quot;,
+  &quot;reviewMode&quot;: &quot;same_family_degraded&quot;,
+  &quot;author&quot;: &quot;deepseek-fixture&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: null,
+  &quot;reviewer&quot;: &quot;deepseek-fixture&quot;,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;fixture_checks_only&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [],
+    &quot;currency&quot;: null,
+    &quot;cost&quot;: null,
+    &quot;ms&quot;: 0,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 2,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;377e52f3e977ce123e07a31f8c5719aef73b45f02431cdb517aaea9b6f9b9033&quot;,
+      &quot;task.json&quot;: &quot;60acf66831e8658438c74d28fb2f6c961e127944cf9855184ef1e36245ec12db&quot;,
+      &quot;oracle.json&quot;: &quot;a0f698fbac76df79dbeb961d644f55441433115b4b0ca217ad3dbb935f2aff88&quot;,
+      &quot;fixtures.json&quot;: &quot;22643b1ac937c838f92f0b0965a69e797a0b2f49fbdf07b798eba00eb347f358&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;5371d90e59b475bba900644a68ef2317ad886ec096e69580b379dbab2a466f18&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="single-baseline">
+<summary><span class="tag">PASSED</span>　15-absent-disclosure · single-baseline
+<small>deepseek-fixture → 确定性裁判　·　fixture_checks_only</small>
+<small>输入 —　输出 —　重试 —　累计 API 耗时 — ms　估算成本 未定价</small></summary>
+<p>reviewMode · deterministic_only　/　deepseek-fixture → deterministic</p>
+<p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created </li><li><b>ROUTED</b> · deterministic_only </li><li><b>RUNNING</b> · replay </li><li><b>VERIFYING</b> · isolated_oracle </li><li><b>REVIEWING</b> · deterministic_only </li><li><b>PASSED</b> · fixture_checks_only </li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;15-absent-disclosure:base:0&quot;,
+  &quot;arm&quot;: &quot;single-baseline&quot;,
+  &quot;task&quot;: &quot;15-absent-disclosure&quot;,
+  &quot;category&quot;: &quot;finance&quot;,
+  &quot;series&quot;: &quot;single-baseline&quot;,
+  &quot;reviewMode&quot;: &quot;deterministic_only&quot;,
+  &quot;author&quot;: &quot;deepseek-fixture&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: null,
+  &quot;reviewer&quot;: null,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;fixture_checks_only&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [],
+    &quot;currency&quot;: null,
+    &quot;cost&quot;: null,
+    &quot;ms&quot;: 0,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 2,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;e18d1f5217985e87a1b4aae4f7e0ea7eff1f32fa207dce7269d4d9c65b73ee1f&quot;,
+      &quot;task.json&quot;: &quot;4822ec498e9c15034e1e3019b2d74c42a50c01a25e3dfd3dff8b820e626d9b4a&quot;,
+      &quot;oracle.json&quot;: &quot;04229601ef0bc70cc35306e3b9019e23a6c230e3556b5b966085ae9816c30150&quot;,
+      &quot;fixtures.json&quot;: &quot;49b4c6f7fdd27a226a86aefa52edebf7412f3abdcb8683ee91e74979ec63d6e6&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;e273071ca9d407df936f8a5cd5fde779b3ffd48ff1fd5db8a89caf4fb9a161ca&quot;
+  }
+}</pre></details><details data-status="PASSED" data-series="orchestrated-kit">
+<summary><span class="tag">PASSED</span>　15-absent-disclosure · orchestrated-kit
+<small>deepseek-fixture → deepseek-fixture　·　fixture_checks_only</small>
+<small>输入 —　输出 —　重试 —　累计 API 耗时 — ms　估算成本 未定价</small></summary>
+<p>reviewMode · same_family_degraded　/　deepseek-fixture → deepseek-fixture</p>
+<p><label>逐步回放 <input type="range" min="1" max="6" value="6"></label> <output></output></p>
+<ol><li><b>PENDING</b> · created </li><li><b>ROUTED</b> · same_family_degraded </li><li><b>RUNNING</b> · replay </li><li><b>VERIFYING</b> · isolated_oracle </li><li><b>REVIEWING</b> · deterministic_only </li><li><b>PASSED</b> · fixture_checks_only </li></ol><h3>原始结果记录</h3><pre>{
+  &quot;id&quot;: &quot;15-absent-disclosure:kit&quot;,
+  &quot;arm&quot;: &quot;orchestrated-kit&quot;,
+  &quot;task&quot;: &quot;15-absent-disclosure&quot;,
+  &quot;category&quot;: &quot;finance&quot;,
+  &quot;series&quot;: &quot;orchestrated-kit&quot;,
+  &quot;reviewMode&quot;: &quot;same_family_degraded&quot;,
+  &quot;author&quot;: &quot;deepseek-fixture&quot;,
+  &quot;family&quot;: &quot;deepseek&quot;,
+  &quot;version&quot;: null,
+  &quot;reviewer&quot;: &quot;deepseek-fixture&quot;,
+  &quot;status&quot;: &quot;PASSED&quot;,
+  &quot;reason&quot;: &quot;fixture_checks_only&quot;,
+  &quot;malformed&quot;: 0,
+  &quot;ledger&quot;: {
+    &quot;entries&quot;: [],
+    &quot;currency&quot;: null,
+    &quot;cost&quot;: null,
+    &quot;ms&quot;: 0,
+    &quot;retries&quot;: 0
+  },
+  &quot;evidence&quot;: {
+    &quot;exitCode&quot;: 0,
+    &quot;tests&quot;: 2,
+    &quot;failed&quot;: 0,
+    &quot;skipped&quot;: 0,
+    &quot;hashes&quot;: {
+      &quot;lock.json&quot;: &quot;e18d1f5217985e87a1b4aae4f7e0ea7eff1f32fa207dce7269d4d9c65b73ee1f&quot;,
+      &quot;task.json&quot;: &quot;4822ec498e9c15034e1e3019b2d74c42a50c01a25e3dfd3dff8b820e626d9b4a&quot;,
+      &quot;oracle.json&quot;: &quot;04229601ef0bc70cc35306e3b9019e23a6c230e3556b5b966085ae9816c30150&quot;,
+      &quot;fixtures.json&quot;: &quot;49b4c6f7fdd27a226a86aefa52edebf7412f3abdcb8683ee91e74979ec63d6e6&quot;,
+      &quot;corpus.js&quot;: &quot;fe3d3afc10d7a12a83685f9327c2c0e1af1e763fde6b6059ade2c422d574712d&quot;,
+      &quot;sandbox.js&quot;: &quot;66ed75e3c0f5d88616d7cde50537fc1d77d4337d0d81c40f0c836be7008fc023&quot;,
+      &quot;judge.js&quot;: &quot;4707b29c76977f2156448af4e4ada7fdb1c13e43c609a6b699ea86937c6de083&quot;,
+      &quot;isolate.js&quot;: &quot;d9b5691ca9f34196c726c33a0454603910aa38d22a0fc3e191d9598bfd8f3a48&quot;
+    },
+    &quot;diffHash&quot;: &quot;e273071ca9d407df936f8a5cd5fde779b3ffd48ff1fd5db8a89caf4fb9a161ca&quot;
+  }
+}</pre></details><script>const rows=Array.from(document.querySelectorAll('details'));
+const statusFilter=document.querySelector('#status');
+const seriesFilter=document.querySelector('#series');
+const search=document.querySelector('#search');
+const count=document.querySelector('#count');
+const filter=()=>{
+  let visible=0;
+  for(const row of rows){
+    row.hidden=!!((statusFilter.value&&statusFilter.value!==row.dataset.status)
+      ||(seriesFilter.value&&seriesFilter.value!==row.dataset.series)
+      ||!row.querySelector('summary').textContent.toLowerCase().includes(search.value.trim().toLowerCase()));
+    if(!row.hidden)visible++;
+  }
+  count.textContent=visible+' / '+rows.length;
+};
+statusFilter.onchange=seriesFilter.onchange=search.oninput=filter;
+document.querySelector('#expand').onclick=()=>rows.forEach(r=>r.open=!r.hidden);
+document.querySelector('#collapse').onclick=()=>rows.forEach(r=>r.open=false);
+filter();
+for(const row of rows){
+  const stages=Array.from(row.querySelectorAll('li'));
+  const slider=row.querySelector('input');
+  if(!slider)continue;
+  const output=row.querySelector('output');
+  const draw=()=>{
+    const n=Number(slider.value);
+    stages.forEach((stage,i)=>{stage.hidden=i>=n;});
+    output.textContent=n+' / '+stages.length;
+  };
+  slider.oninput=draw;
+  draw();
+}</script></body></html>

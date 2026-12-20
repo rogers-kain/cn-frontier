@@ -1,0 +1,130 @@
+# cn-frontier
+
+A TypeScript toolkit for teams using Chinese model families in existing coding and office workflows. Compile host rules, route tasks, check a Git diff against locked tests, request a fresh review and replay 15 deterministic engineering exercises.
+
+[中文](README.md) · [Architecture](docs/ARCHITECTURE.md) · [Security](SECURITY.md) · [Verification](docs/VERIFICATION.md)
+
+## 0.4.0 · Run tasks in WorkBuddy and OpenCode
+
+[Guide and costs](docs/HOST_FINAL.md) · [Seven family configurations](docs/HOST_CONFIRM.md) · [Interactive comparison](docs/host-final.html) · [Release checks](docs/FINAL_ACCEPTANCE.md)
+
+**Full CLI runs.** The `host-run` command launched WorkBuddy and OpenCode on applications for subsidies, support tickets, refunds and scheduling. Across 56 combinations, all 39 automatically delivered answers passed independent grading. Ten disagreements went to a person and seven runs stopped. With three families the team passed 7/8, correcting two wrong initial answers. Follow-up runs are reported separately.
+
+The bundled Windows engines ran Qwen, GLM and Kimi on four new synthetic tasks locked before testing. In 24 matched single-draft comparisons, the controlled baseline passed **8/24** and the enhanced strategy passed **22/24**. Loading plans improved from 0/6 to 6/6 and electricity scheduling from 0/6 to 5/6. Each combination ran once per arm. The test covered the headless engines only.
+
+Estimated cost at conservative rates fell 37.6% across the 22 pairs with complete usage receipts, including five truncated controls. In the 17 pairs where both answers could be graded, passes rose from 8 to 16 and cost fell 14.2%. Independent review in quality mode can add calls.
+
+After installing dependencies and running `pnpm build`, try these offline commands.
+
+```sh
+pnpm cn-frontier host-run --target workbuddy --brief docs/examples/public-brief.txt --config docs/examples/host-team.json
+pnpm cn-frontier host-run --target opencode --input docs/host-holdout/decision.json --config docs/examples/host-team.json --goal efficiency
+pnpm check:final
+```
+
+Use `--brief` for public text drafts with human sign-off. Use `--input` for a task with explicit answer fields. The plan shows available families, call counts and a worst-case ceiling. Live mode accepts `--runtime auto` for tested Windows installations.
+
+## Earlier study · One, two and three families
+
+[Paired results](docs/host-comparison.html) · [Windows usage, costs and limitations](docs/HOST_TEAMS.md) · [Public receipts](docs/host-results.jsonl)
+
+The bundled Windows engines drove Qwen4 Max, GLM-5.4 and Kimi K3.1 Pro on public synthetic tasks. In 41 pairs where both providers received requests, the control passed 32, added rules passed 31 and isolated execution passed 35. Execution corrected seven cases and regressed on four. WorkBuddy was flat and OpenCode gained three. The GUI remains untested.
+
+| Available families | Quality mode | Three challenges on both hosts | Requests |
+| --- | --- | ---: | ---: |
+| 1 | Fresh session, explicitly degraded same-family check | GLM 4/6 | 11 |
+| 2 | Blind independent solution, unresolved disagreements need a person | GLM + Qwen 4/6 | 13 |
+| 3+ | A third solver joins only on disagreement over closed answers | GLM + Qwen + Kimi 6/6 | 20 |
+
+One aggregator credential can expose three distinct families. Five votes involved a third family and one corrected the initial answer. These are small samples. The earlier compact WorkBuddy strategy passed 6/9. Updated parsing and a fallback restored 9/9 in ten calls, costing 43.5% less than the earlier full instructions. WorkBuddy now shortens prompts automatically for program tasks with `--goal efficiency` and `--strategy auto`. Quality mode keeps full instructions by default.
+
+```sh
+pnpm cn-frontier host-run --target opencode --input docs/host-challenge/schedule.json --config docs/examples/host-team.json
+pnpm check:hosts
+```
+
+These commands preview routing and replay evidence offline. Paid runs require public input, trusted CNY price cards, an explicit installed runtime, `--mode live`, `--max-budget` and `--max-calls`. Review the local plan first.
+
+## Harder tasks and cost · 0.3.0
+
+[Paired runs and failures](docs/limits/index.html) · [Method, prices and reproduction](docs/LIMITS.md)
+
+The [desktop pilot](docs/DESKTOP_HOSTS.md) used the bundled engines of WorkBuddy 5.13.2 and OpenCode 2.6.5. On first attempts, exact amount and output format passed together in 0/10 control and 8/10 enhanced Flash sessions, and 0/5 control and 1/5 enhanced Qwen sessions. Extra calls increased costs. The pilot covered only synthetic accounting tasks and did not exercise the graphical interfaces.
+
+The tuning results below measure direct provider calls through cn-frontier. With Beijing Qwen4 Max, `--strategy focus --draft 2048` passed 10/10 on the tuning set and 3/4 on a repeat of its hardest items. The 1,024-token setting passed 8/10. Changing the first draft leaves the review budget unchanged.
+
+Keep the default `execute` for everyday work. Try `pnpm cn-frontier assist --strategy focus --input docs/examples/returns.json` after building to preview a program contract. On ten new synthetic tasks, Qwen4 Max improved from 5 to 8 passes and GLM-5.4 from 6 to 9. Both cost more in total. DeepSeek V4.1 Flash passed 8 with each workflow, at an estimated ¥0.485 and ¥0.245 respectively. On a separate set of 18 tasks, Flash fell from 17 to 13. The earlier workflow used one generation for code and execution-first assistance elsewhere. These are single runs and different verification budgets.
+
+Use `reuse` for an approved program and fresh input rows. It verifies a pinned digest, reruns public examples and processes the new table in a local sandbox. The offline test covers 12 batches with 6,000 rows and zero model calls. Run `pnpm check:limits` to verify the evidence and fixtures.
+
+With Qwen as author and Flash as reviewer, the first run passed 10/10. Repeating the four hardest items yielded only 2/4. Preview this setup with `pnpm cn-frontier assist --input docs/examples/returns.json --config docs/examples/qwen-flash.json --strategy focus --require-cross-family`. Live mode checks availability before sending requests.
+
+## Everyday work in Chinese · 0.2.0
+
+[48-task dashboard](docs/daily/main.html) · [12 fresh tasks](docs/daily/held.html) · [Methods and costs](docs/DAILY.md)
+
+Use `pnpm cn-frontier assist --brief docs/examples/brief.txt` for a local preview after building. For an explicit contract, use `--input docs/examples/stock.json`. Live requests require a configured rate card, `--mode live`, `--max-budget` and `--max-calls`. The execution-first strategy runs short computations in an isolated QuickJS WASM process. A fresh model session independently solves the task. In quality mode, disagreement triggers a third call. Run `pnpm check:daily` to verify both reports offline.
+
+| System | 48 tasks, direct → assisted | 12 fresh tasks, direct → assisted |
+| --- | ---: | ---: |
+| DeepSeek V4.1 Flash | 47 → 48 | 12 → 12 |
+| GLM-5.4 | 41 → 48 | 10 → 10 |
+| Qwen4 Max, native thinking disabled | 14 → 46 | 1 → 12 |
+| Codex client, batched | 48 | 12 |
+| Antigravity client, batched | 48 | 12 |
+
+The Qwen main result retains 34 submissions and reruns 14 missing responses after account recovery. The only Flash difference concerns an ambiguous licensing condition. All enhanced runs used same-family sessions. Client controls used batches with different tool and call budgets. These exact-field exercises give limited evidence about open-ended writing, software projects and overall model ability.
+
+## Earlier 15-task engineering study
+
+**DeepSeek V4.1 Flash** uses the official ID `deepseek-flash` (1214 snapshot). On two additional 15-task runs, Flash passed 15/15 alone and 15/15 with a fresh same-family reviewer. Direct calls cost about CNY 0.041 per run. [Flash chart](docs/live/flash1/pareto.svg) · [Repeat](docs/live/flash2/report.html). The chart below covers the earlier four-provider run.
+
+<!-- cn-frontier:start -->
+LIVE · 2026-12-19T20:15:53.363Z · SHA-256 8eb7a2c963f6076551a6d8958ec2d56534e87be8cff3af969654486b7deb5269
+
+![GapBench cost and pass rate](docs/live/round1/pareto.svg)
+<!-- cn-frontier:end -->
+
+| 15 tasks per series | [First run](docs/live/round1/report.html) | [Repeat](docs/live/round2/report.html) | [Tuning experiment](docs/live/round3/report.html) |
+| --- | ---: | ---: | ---: |
+| DeepSeek V4 Pro | 14 | 13 | 14 |
+| Qwen4 Max | 15 | 15 | 14 |
+| GLM-5.4 | 14 | 13 | 14 |
+| Kimi K3.1 Pro | 15 | 15 | 14 |
+| Cross-family review kit | 15 | 15 | **3** |
+| V4.1 Flash, separate batch | [15](docs/live/flash1/report.html) | [15](docs/live/flash2/report.html) | — |
+| Flash, same-family review | 15 | 15 | — |
+
+Qwen, Kimi and the kit tied on both comparable runs. First-run estimates for all 15 tasks were CNY 0.099 for Qwen and CNY 0.510–0.546 for the kit. A separate experiment changed output limits, reviewer instructions and JSON options together. Twelve reviews failed schema validation after retry. We reverted the experiment and retained the results. Unknown cache discounts are bounded. Only fully priced series enter the frontier.
+
+Run `pnpm check:live` after building to verify all five archives offline. [Study details](docs/LIVE_RUN.md) include estimates and limitations. [Fixture output](docs/demo/pareto.svg) carries the **DEMO / FIXTURE — NOT LIVE BENCHMARK** watermark.
+
+## 30-second setup
+
+Use Node 22+, Git and pnpm. From a source checkout run `pnpm install --frozen-lockfile` and `pnpm build`. Set process environment variables listed in [.env.example](.env.example). Pick one path.
+
+| One model | One aggregator key | Multiple direct providers |
+| --- | --- | --- |
+| `pnpm cn-frontier init --single --model deepseek-flash` or use `pnpm cn-frontier init --single` with `--local --model qwen3:8b` | Set the aggregator URL and key, then `pnpm cn-frontier init --aggregator --probe` | `pnpm cn-frontier init --multi` uses available credentials |
+| Tier 1 runs independent fresh review with `same_family_degraded` | Two families unlock `cross_family`. Three or more unlock Tier 3 | Missing credentials never require buying another key |
+
+Family identity is independent of the endpoint, alias size and key. Discovery calls the model directory. Inspect deployment names when discovery is disabled. Run `pnpm cn-frontier doctor` and `pnpm cn-frontier bench run --mode fixture`. Open `.cn-frontier/fixture/report.html` locally. No model API is called in fixture mode.
+
+## Use your existing host
+
+| Host | Entry |
+| --- | --- |
+| dsh | [Native bundle and isolated host smoke](docs/DSH_E2E_CHECKLIST.md) |
+| WorkBuddy | `pnpm cn-frontier compile --target workbuddy --dry-run` |
+| OpenCode, Cline, Claude Code | `pnpm cn-frontier compile --target opencode --out .cn-frontier/open` or choose `cline` or `claude-code` |
+| Generic, Cursor, Trae, Qoder | `pnpm cn-frontier compile --target generic` |
+| MCP stdio | `node dist/packages/adapters/src/cli.js mcp` exposes seven tools and five prompts |
+| Trusted Git / CI | `cn-frontier review --mode live --base HEAD --requirement "Preserve invoice totals"` |
+
+Run `pnpm cn-frontier update --dry-run` to inspect the offline release. Drop the flag to activate a supported profile pack. Use `rollback` to restore the previous version. Unknown host majors produce drafts only.
+
+Paid calls require explicit live execution or budgeted probes. Review executes trusted repository tests and can transmit a redacted diff. Use a trusted loopback deployment without cloud forwarding for confidential work. The dsh smoke uses a real host with synthetic model responses. Run `pnpm check:desktop` to audit saved desktop results offline. See [compatibility](docs/COMPATIBILITY.md) for remaining host and UI checks.
+
+After checking model aliases, CNY price cards and authorization, set your own limits with `pnpm cn-frontier bench run --mode live --max-budget 5 --max-calls 120 --max-output 4096 --budget-file .cn-frontier/spend.json`. The ledger covers retries and reviews across runs. Use `pnpm cn-frontier report --mode live --out docs/latest --readme README.en.md` to refresh the chart. Pin an independent Ed25519 public key for release verification.
+
+[Contribute](CONTRIBUTING.md) · [Apache-2.0](LICENSE)

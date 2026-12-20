@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "family": "hunyuan",
+  "verified": false,
+  "supportsToolCalling": false,
+  "supportsReasoning": false,
+  "supportsImageInput": false,
+  "supportsJsonMode": false,
+  "patches": {
+    "systemPatch": true,
+    "modePrefix": true,
+    "stripThinking": true,
+    "stripFence": true,
+    "closeContainers": true,
+    "safeCoercion": true,
+    "retryFeedback": true,
+    "compactContext": true,
+    "temperature": true
+  },
+  "modelVersion": "hunyuan",
+  "snapshotAt": "2026-12-20",
+  "idPattern": "^(?:hunyuan|hy)(?:[0-9._:-]|$)",
+  "capabilities": [
+    "cn_prose",
+    "extract"
+  ],
+  "constraints": {
+    "temperature": null,
+    "concurrency": null,
+    "rpm": null,
+    "notes": "仅为可编辑模板，接入前核对具体区域、模型 ID 和限额。",
+    "stripTags": [
+      "think",
+      "analysis"
+    ]
+  },
+  "systemPatch": "对齐政企材料中的主体、时效、口径和例外，避免混淆同名实体。",
+  "prefixes": {
+    "strict": "逐字段复核原文，区分缺失、零值与冲突。",
+    "prose": "使用准确的中文公文措辞，保留原有层级和主体。"
+  },
+  "repair": {
+    "stripFence": true,
+    "closeContainers": true,
+    "safeCoercion": true,
+    "maxRetries": 2
+  },
+  "context": {
+    "preserve": [
+      "requirement",
+      "acceptance",
+      "prohibitions"
+    ],
+    "drop": "oldest_first"
+  },
+  "pricing": {
+    "unit": "per_million_tokens",
+    "currency": null,
+    "hit": null,
+    "miss": null,
+    "output": null,
+    "lastVerifiedAt": null,
+    "sourceNote": "待部署方提供腾讯云实际价目与模型版本。"
+  }
+}

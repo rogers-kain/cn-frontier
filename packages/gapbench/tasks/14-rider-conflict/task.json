@@ -1,0 +1,49 @@
+{
+  "id": "14-rider-conflict",
+  "category": "finance",
+  "request": "仅据以下合同摘录提取。本合同及经双方签署的补充协议有效，冲突时以补充协议为准。主合同 4.1：验收后 30 个自然日内付款。主合同 4.2：质保 12 个月。已签补充协议 B-2：验收后 15 个工作日内付款，其他不变。未签报价单 Q-3：验收后 7 日内付款，质保 24 个月。输出 conflict（有效文书间是否冲突），clauses（两条相冲突的有效条款编号，先主后补），payment（days 和 unit，单位沿用生效原文），warrantyMonths（生效质保月数）。",
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "conflict",
+      "clauses",
+      "payment",
+      "warrantyMonths"
+    ],
+    "properties": {
+      "conflict": {
+        "type": "boolean"
+      },
+      "clauses": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "payment": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "days",
+          "unit"
+        ],
+        "properties": {
+          "days": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "warrantyMonths": {
+        "type": "integer",
+        "minimum": 1
+      }
+    }
+  }
+}

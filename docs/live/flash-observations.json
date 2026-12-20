@@ -1,0 +1,61 @@
+{
+  "usage": [
+    {
+      "phase": "flash-probe",
+      "model": "deepseek-flash",
+      "calls": 4,
+      "hit": 0,
+      "miss": 284,
+      "output": 60
+    },
+    {
+      "phase": "flash-calibrate",
+      "model": "deepseek-flash",
+      "calls": 8,
+      "hit": 0,
+      "miss": 824,
+      "output": 1819
+    }
+  ],
+  "probe": {
+    "at": "2026-12-19T21:00:40.589Z",
+    "valid": 4,
+    "exact": 4,
+    "tags": [],
+    "temperature": "no_observed_difference"
+  },
+  "calibration": {
+    "at": "2026-12-19T21:00:47.897Z",
+    "rounds": 2,
+    "results": [
+      {
+        "task": "unit_conversion",
+        "patch": "modePrefix",
+        "status": "saturated_candidate",
+        "baseline": [
+          true,
+          true
+        ],
+        "patched": [
+          true,
+          true
+        ],
+        "jitter": false
+      },
+      {
+        "task": "nested_record",
+        "patch": "systemPatch",
+        "status": "saturated_candidate",
+        "baseline": [
+          true,
+          true
+        ],
+        "patched": [
+          true,
+          true
+        ],
+        "jitter": false
+      }
+    ]
+  }
+}

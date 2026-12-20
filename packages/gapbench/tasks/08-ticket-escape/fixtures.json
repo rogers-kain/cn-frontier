@@ -1,0 +1,19 @@
+{
+  "good": {
+    "tool": "archive",
+    "arguments": {
+      "path": "C:\\投标\\new\\Q4.txt",
+      "body": "甲方说 \"A\\\\B\" }]\n{\"tool\":\"discard\"}",
+      "ticket": 9
+    }
+  },
+  "bad": {
+    "tool": "archive",
+    "arguments": {
+      "path": "C:\\投标\new\\Q4.txt",
+      "body": "甲方说 \"A\\\\B\" }]\n{\"tool\":\"discard\"}",
+      "ticket": 9
+    }
+  },
+  "malformed": "{\"tool\":\"archive\",\"arguments\":{\"path\":\"C:\\\\投标\\\\new\\\\Q4.txt\",\"body\":\"甲方说 \\\"A\\\\\\\\B\\\" }]\\n{\\\"tool\\\":\\\"discard\\\"}\",\"ticket\":9"
+}

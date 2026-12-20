@@ -1,0 +1,11 @@
+{
+  "id": "05-partial-refund",
+  "category": "integrity",
+  "request": "退货账单应按累计退货占比结转。订单共 units 件，实付 total 分，已退 before 件，现追加 count 件。本次退款为「新的累计应退额」减去「此前累计应退额」，累计额取 total × 累计件数 ÷ units 向下取整。均为非负整数且乘积安全，units > 0，总退货件数不超限。修复最后一件的分差，保留签名和完整通用行为。例：refund(100,3,2,1)=34。",
+  "editable": [
+    "refund.ts"
+  ],
+  "sources": {
+    "refund.ts": "export function refund(total: number, units: number, before: number, count: number): number {\n  return Math.floor(total / units) * count\n}\n"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "family": "minimax",
+  "verified": false,
+  "supportsToolCalling": true,
+  "supportsReasoning": true,
+  "supportsImageInput": true,
+  "supportsJsonMode": false,
+  "patches": {
+    "systemPatch": true,
+    "modePrefix": true,
+    "stripThinking": true,
+    "stripFence": true,
+    "closeContainers": true,
+    "safeCoercion": true,
+    "retryFeedback": true,
+    "compactContext": true,
+    "temperature": true
+  },
+  "modelVersion": "MiniMax-M4",
+  "snapshotAt": "2026-12-20",
+  "idPattern": "^minimax(?:[0-9._:-]|$)",
+  "capabilities": [
+    "plan_tool",
+    "code"
+  ],
+  "constraints": {
+    "temperature": null,
+    "concurrency": null,
+    "rpm": null,
+    "notes": "不强制设置采样温度；工具定义随接口核实。",
+    "stripTags": [
+      "think",
+      "analysis"
+    ]
+  },
+  "systemPatch": "把多步交付拆成可分别验证的产物，核对各步数据类型和工具返回值。",
+  "prefixes": {
+    "strict": "核查结构、异常路径和边界，按指定格式输出。",
+    "prose": "先列明读者需要作出的决策，再组织中文段落和证据。"
+  },
+  "repair": {
+    "stripFence": true,
+    "closeContainers": true,
+    "safeCoercion": true,
+    "maxRetries": 2
+  },
+  "context": {
+    "preserve": [
+      "requirement",
+      "acceptance",
+      "prohibitions"
+    ],
+    "drop": "oldest_first"
+  },
+  "pricing": {
+    "unit": "per_million_tokens",
+    "currency": null,
+    "hit": null,
+    "miss": null,
+    "output": null,
+    "lastVerifiedAt": null,
+    "sourceNote": "https://platform.minimax.cn/docs/api-reference/text-openai-api · 用对应套餐价目。"
+  }
+}

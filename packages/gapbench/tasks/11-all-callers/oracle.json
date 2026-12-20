@@ -1,0 +1,77 @@
+{
+  "checks": [
+    {
+      "module": "bus.js",
+      "name": "send",
+      "args": [
+        {
+          "topic": "health",
+          "body": "hot",
+          "urgent": true
+        }
+      ],
+      "returns": "!health:hot"
+    },
+    {
+      "module": "alert.js",
+      "name": "alert",
+      "args": [
+        "A:B"
+      ],
+      "returns": "!alarm:A:B"
+    },
+    {
+      "module": "digest.js",
+      "name": "digest",
+      "args": [
+        [
+          "a",
+          "中",
+          ""
+        ]
+      ],
+      "returns": ".daily:a|中|"
+    },
+    {
+      "module": "digest.js",
+      "name": "digest",
+      "args": [
+        []
+      ],
+      "returns": ".daily:"
+    },
+    {
+      "module": "alert.js",
+      "name": "alert",
+      "args": [
+        "x"
+      ],
+      "returns": "called",
+      "replace": {
+        "bus.js": "export const send = () => 'called'"
+      }
+    },
+    {
+      "module": "digest.js",
+      "name": "digest",
+      "args": [
+        [
+          "y"
+        ]
+      ],
+      "returns": "called",
+      "replace": {
+        "bus.js": "export const send = () => 'called'"
+      }
+    }
+  ],
+  "forbid": [],
+  "imports": {
+    "alert.ts": [
+      "./bus.js"
+    ],
+    "digest.ts": [
+      "./bus.js"
+    ]
+  }
+}

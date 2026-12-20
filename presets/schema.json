@@ -1,0 +1,87 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "mapping",
+    "presets"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "mapping": {
+      "const": {
+        "source": "profiles/*.json#idPattern",
+        "segment": "last",
+        "caseInsensitive": true,
+        "opaqueIds": "explicit_family_required"
+      }
+    },
+    "presets": {
+      "type": "object",
+      "required": [
+        "bailian",
+        "ark",
+        "siliconflow",
+        "oneapi",
+        "newapi"
+      ],
+      "properties": {
+        "bailian": {
+          "$ref": "#/definitions/gateway"
+        },
+        "ark": {
+          "$ref": "#/definitions/gateway"
+        },
+        "siliconflow": {
+          "$ref": "#/definitions/gateway"
+        },
+        "oneapi": {
+          "$ref": "#/definitions/gateway"
+        },
+        "newapi": {
+          "$ref": "#/definitions/gateway"
+        }
+      },
+      "additionalProperties": {
+        "$ref": "#/definitions/gateway"
+      }
+    }
+  },
+  "definitions": {
+    "gateway": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "baseUrl",
+        "models"
+      ],
+      "properties": {
+        "baseUrl": {
+          "type": "string",
+          "pattern": "^https://[A-Za-z0-9{}._-]+(?::[0-9]+)?(?:/[A-Za-z0-9._/-]*)?$"
+        },
+        "models": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "enum": [
+              "deepseek",
+              "qwen",
+              "glm",
+              "kimi",
+              "minimax",
+              "seed",
+              "hunyuan"
+            ]
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9./_:+@-]{0,255}$"
+          }
+        }
+      }
+    }
+  }
+}

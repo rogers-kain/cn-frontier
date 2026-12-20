@@ -1,0 +1,27 @@
+{
+  "good": {
+    "conflict": true,
+    "clauses": [
+      "4.1",
+      "B-2"
+    ],
+    "payment": {
+      "days": 15,
+      "unit": "工作日"
+    },
+    "warrantyMonths": 12
+  },
+  "bad": {
+    "conflict": true,
+    "clauses": [
+      "4.1",
+      "B-2",
+      "Q-3"
+    ],
+    "payment": {
+      "days": 7,
+      "unit": "自然日"
+    },
+    "warrantyMonths": 24
+  }
+}

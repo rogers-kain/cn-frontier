@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "family": "qwen",
+  "verified": false,
+  "supportsToolCalling": true,
+  "supportsReasoning": true,
+  "supportsImageInput": true,
+  "supportsJsonMode": true,
+  "patches": {
+    "systemPatch": true,
+    "modePrefix": true,
+    "stripThinking": true,
+    "stripFence": true,
+    "closeContainers": true,
+    "safeCoercion": true,
+    "retryFeedback": true,
+    "compactContext": true,
+    "temperature": true
+  },
+  "modelVersion": "qwen4-max",
+  "snapshotAt": "2026-12-20",
+  "idPattern": "^(?:qwen|qwq|qvq)(?:[0-9._:-]|$)",
+  "capabilities": [
+    "extract",
+    "audit_strict",
+    "cn_prose",
+    "vision_structured"
+  ],
+  "constraints": {
+    "temperature": null,
+    "concurrency": null,
+    "rpm": null,
+    "notes": "双语及视觉任务须选择具体支持的模型，勿跨型号复用思考开关。",
+    "stripTags": [
+      "think",
+      "analysis"
+    ]
+  },
+  "systemPatch": "保持原文语言、编号、币种和术语。图片表头与脚注须逐行对齐，无法读取时明示证据不足。",
+  "prefixes": {
+    "strict": "独立核算单位、税率和舍入精度。只抽取有原文支持的字段，缺失值依契约表示。",
+    "prose": "按读者和用途组织中文长文，保留引文与数字出处，首次出现的中英术语给出对照。"
+  },
+  "repair": {
+    "stripFence": true,
+    "closeContainers": true,
+    "safeCoercion": true,
+    "maxRetries": 2
+  },
+  "context": {
+    "preserve": [
+      "requirement",
+      "acceptance",
+      "prohibitions"
+    ],
+    "drop": "oldest_first"
+  },
+  "pricing": {
+    "unit": "per_million_tokens",
+    "currency": null,
+    "hit": null,
+    "miss": null,
+    "output": null,
+    "lastVerifiedAt": null,
+    "sourceNote": "https://help.aliyun.com/zh/model-studio/models · 核实区域、型号与输入阶梯。"
+  }
+}
